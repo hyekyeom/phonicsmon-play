@@ -548,8 +548,15 @@
 
       <!-- Sub-panel: Monsters & Pets -->
       <div id="dex-panel-monsters" class="space-y-3">
-        <div class="text-xs text-[var(--muted-foreground)]">
-          펫을 터치해서 장착하면 배틀 공격력과 코인 보너스가 올라가요!
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-xs text-[var(--muted-foreground)]">
+            포획한 포켓몬을 터치해 펫으로 장착하세요!
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" data-dexfilter="all" class="dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]">전체</button>
+            <button type="button" data-dexfilter="owned" class="dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--card)] border border-[var(--border)]">포획</button>
+            <button type="button" data-dexfilter="missing" class="dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--card)] border border-[var(--border)]">미포획 ?</button>
+          </div>
         </div>
         <div id="dex-monsters-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </div>
@@ -661,32 +668,84 @@
   'use strict';
 
   /* =========================================================
-     1. OFFICIAL POKEMON ARTWORK + FALLBACK SVG ENGINE
+     1. 60-POKEMON MASTER CATALOG + OFFICIAL ARTWORK ENGINE
      ========================================================= */
-  const POKEMON_META = {
-    pyrodino_1:   { dex: 4,   name: '파이리' },
-    pyrodino_2:   { dex: 5,   name: '리자드' },
-    pyrodino_3:   { dex: 6,   name: '리자몽' },
-    voltkid_1:    { dex: 172, name: '피츄' },
-    voltkid_2:    { dex: 25,  name: '피카츄' },
-    voltkid_3:    { dex: 26,  name: '라이츄' },
-    aquafin_1:    { dex: 7,   name: '꼬부기' },
-    aquafin_2:    { dex: 8,   name: '어니부기' },
-    aquafin_3:    { dex: 9,   name: '거북왕' },
-    leafhopper:   { dex: 1,   name: '이상해씨' },
-    magmacrab:    { dex: 58,  name: '가디' },
-    sparkowl:     { dex: 133, name: '이브이' },
-    astrocub:     { dex: 143, name: '잠만보' },
-    shadowknight: { dex: 94,  name: '팬텀' },
-    cyberrex:     { dex: 448, name: '루카리오' },
-    mythicdragon: { dex: 384, name: '레쿠쟈' },
-    greninja:     { dex: 658, name: '개굴닌자' },
-    dragonite:    { dex: 149, name: '망나뇽' },
-    mewtwo:       { dex: 150, name: '뮤츠' },
-    bulba_1:      { dex: 1,   name: '이상해씨' },
-    bulba_2:      { dex: 2,   name: '이상해풀' },
-    bulba_3:      { dex: 3,   name: '이상해꽃' }
-  };
+  const ALL_DEX_POKEMON = [
+    // 4 Starters + Evolutions (12)
+    { id: 'pyrodino_1',   dex: 4,    name: '파이리',     rarity: 'RARE',      world: 'volcano', isStarter: true, hint: '파트너 / 불의 화산' },
+    { id: 'pyrodino_2',   dex: 5,    name: '리자드',     rarity: 'EPIC',      world: null,      isStarter: true, hint: '파이리 Lv.3 진화' },
+    { id: 'pyrodino_3',   dex: 6,    name: '리자몽',     rarity: 'LEGENDARY', world: null,      isStarter: true, hint: '파이리 Lv.6 진화' },
+    { id: 'voltkid_1',    dex: 172,  name: '피츄',       rarity: 'RARE',      world: null,      isStarter: true, hint: '파트너 선택' },
+    { id: 'voltkid_2',    dex: 25,   name: '피카츄',     rarity: 'RARE',      world: 'thunder', isStarter: true, hint: '피츄 Lv.3 / 번개 기지' },
+    { id: 'voltkid_3',    dex: 26,   name: '라이츄',     rarity: 'LEGENDARY', world: null,      isStarter: true, hint: '피츄 Lv.6 진화' },
+    { id: 'aquafin_1',    dex: 7,    name: '꼬부기',     rarity: 'RARE',      world: null,      isStarter: true, hint: '파트너 선택' },
+    { id: 'aquafin_2',    dex: 8,    name: '어니부기',   rarity: 'EPIC',      world: null,      isStarter: true, hint: '꼬부기 Lv.3 진화' },
+    { id: 'aquafin_3',    dex: 9,    name: '거북왕',     rarity: 'LEGENDARY', world: null,      isStarter: true, hint: '꼬부기 Lv.6 진화' },
+    { id: 'bulba_1',      dex: 1,    name: '이상해씨',   rarity: 'COMMON',    world: 'forest',  isStarter: true, hint: '파트너 / 풀의 숲' },
+    { id: 'bulba_2',      dex: 2,    name: '이상해풀',   rarity: 'EPIC',      world: null,      isStarter: true, hint: '이상해씨 Lv.3 진화' },
+    { id: 'bulba_3',      dex: 3,    name: '이상해꽃',   rarity: 'LEGENDARY', world: null,      isStarter: true, hint: '이상해씨 Lv.6 진화' },
+
+    // Volcano Wild & Bosses (12)
+    { id: 'magmacrab',    dex: 58,   name: '가디',       rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'vulpix',       dex: 37,   name: '식스테일',   rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'cyndaquil',    dex: 155,  name: '브케인',     rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'torchic',      dex: 255,  name: '아차모',     rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'chimchar',     dex: 390,  name: '불꽃숭이',   rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'scorbunny',    dex: 813,  name: '염버니',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'fuecoco',      dex: 909,  name: '뜨아거',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'flareon',      dex: 136,  name: '부스터',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'ninetales',    dex: 38,   name: '나인테일',   rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'arcanine',     dex: 59,   name: '윈디',       rarity: 'EPIC',      world: 'volcano', isBoss: true, hint: '불의 화산 보스 / 알' },
+    { id: 'cinderace',    dex: 815,  name: '에이스번',   rarity: 'EPIC',      world: 'volcano', isBoss: true, hint: '불의 화산 보스 / 알' },
+    { id: 'shadowknight', dex: 94,   name: '팬텀',       rarity: 'EPIC',      world: 'volcano', isBoss: true, hint: '불의 화산 보스 / 알' },
+
+    // Thunder Base Wild & Bosses (11)
+    { id: 'magnemite',    dex: 81,   name: '코일',       rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'mareep',       dex: 179,  name: '메리프',     rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'shinx',        dex: 403,  name: '꼬링크',     rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'sparkowl',     dex: 133,  name: '이브이',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'jolteon',      dex: 135,  name: '쥬피썬더',   rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'dedenne',      dex: 702,  name: '데덴네',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'luxray',       dex: 405,  name: '렌트라',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'magnezone',    dex: 462,  name: '자포코일',   rarity: 'EPIC',      world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
+    { id: 'electivire',   dex: 466,  name: '에레키블',   rarity: 'EPIC',      world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
+    { id: 'zeraora',      dex: 807,  name: '제라오라',   rarity: 'LEGENDARY', world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
+    { id: 'cyberrex',     dex: 448,  name: '루카리오',   rarity: 'LEGENDARY', world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
+
+    // Forest Wild & Bosses (12)
+    { id: 'caterpie',     dex: 10,   name: '캐터피',     rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'treecko',      dex: 252,  name: '나무지기',   rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'rowlet',       dex: 722,  name: '나몰빼미',   rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'sprigatito',   dex: 906,  name: '나오하',     rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'froakie',      dex: 656,  name: '개구마르',   rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'piplup',       dex: 393,  name: '팽도리',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'astrocub',     dex: 143,  name: '잠만보',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'vaporeon',     dex: 134,  name: '샤미드',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'leafeon',      dex: 470,  name: '리피아',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'sceptile',     dex: 254,  name: '나무킹',     rarity: 'EPIC',      world: 'forest',  isBoss: true, hint: '풀의 숲 보스 / 알' },
+    { id: 'greninja',     dex: 658,  name: '개굴닌자',   rarity: 'EPIC',      world: 'forest',  isBoss: true, hint: '풀의 숲 보스 / 알' },
+    { id: 'dragonite',    dex: 149,  name: '망나뇽',     rarity: 'EPIC',      world: 'forest',  isBoss: true, hint: '풀의 숲 보스 / 알' },
+
+    // Legend Castle & Mythics (13)
+    { id: 'garchomp',     dex: 445,  name: '한카리아스', rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'tyranitar',    dex: 248,  name: '마기라스',   rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'metagross',    dex: 376,  name: '메타그로스', rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'articuno',     dex: 144,  name: '프리져',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'zapdos',       dex: 145,  name: '썬더',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'moltres',      dex: 146,  name: '파이어',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'mewtwo',       dex: 150,  name: '뮤츠',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'lugia',        dex: 249,  name: '루기아',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'mew',          dex: 151,  name: '뮤',         rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
+    { id: 'mythicdragon', dex: 384,  name: '레쿠쟈',     rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
+    { id: 'arceus',       dex: 493,  name: '아르세우스', rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
+    { id: 'koraidon',     dex: 1007, name: '코라이돈',   rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
+    { id: 'miraidon',     dex: 1008, name: '미라이돈',   rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' }
+  ];
+
+  const POKEMON_META = Object.fromEntries([
+    ...ALL_DEX_POKEMON.map(p => [p.id, { dex: p.dex, name: p.name }]),
+    ['leafhopper', { dex: 1, name: '이상해씨' }]
+  ]);
 
   function pokeArtUrl(dex) {
     return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dex}.png`;
@@ -1065,29 +1124,20 @@
     }
   ];
 
-  const PET_POOL = {
-    COMMON: [
-      { id: 'leafhopper', name: '이상해씨', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 },
-      { id: 'magmacrab', name: '가디', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 }
-    ],
-    RARE: [
-      { id: 'sparkowl', name: '이브이', rarity: 'RARE', coinBonus: 30, atkBonus: 10 },
-      { id: 'astrocub', name: '잠만보', rarity: 'RARE', coinBonus: 30, atkBonus: 10 },
-      { id: 'voltkid_2', name: '피카츄', rarity: 'RARE', coinBonus: 35, atkBonus: 12 }
-    ],
-    EPIC: [
-      { id: 'shadowknight', name: '팬텀', rarity: 'EPIC', coinBonus: 50, atkBonus: 18 },
-      { id: 'greninja', name: '개굴닌자', rarity: 'EPIC', coinBonus: 55, atkBonus: 20 },
-      { id: 'dragonite', name: '망나뇽', rarity: 'EPIC', coinBonus: 55, atkBonus: 20 }
-    ],
-    LEGENDARY: [
-      { id: 'cyberrex', name: '루카리오', rarity: 'LEGENDARY', coinBonus: 80, atkBonus: 28 },
-      { id: 'mewtwo', name: '뮤츠', rarity: 'LEGENDARY', coinBonus: 95, atkBonus: 34 }
-    ],
-    MYTHIC: [
-      { id: 'mythicdragon', name: '레쿠쟈', rarity: 'MYTHIC', coinBonus: 150, atkBonus: 45 }
-    ]
+  const PET_BONUS_BY_RARITY = {
+    COMMON:    { coinBonus: 15,  atkBonus: 5  },
+    RARE:      { coinBonus: 30,  atkBonus: 10 },
+    EPIC:      { coinBonus: 55,  atkBonus: 20 },
+    LEGENDARY: { coinBonus: 90,  atkBonus: 32 },
+    MYTHIC:    { coinBonus: 150, atkBonus: 45 }
   };
+
+  const PET_POOL = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'].reduce((acc, rarity) => {
+    acc[rarity] = ALL_DEX_POKEMON
+      .filter(p => !p.isStarter && p.rarity === rarity)
+      .map(p => ({ id: p.id, name: p.name, rarity: p.rarity, ...PET_BONUS_BY_RARITY[rarity] }));
+    return acc;
+  }, {});
 
   const RARITY_STYLES = {
     COMMON:    'bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30',
@@ -1273,10 +1323,26 @@
     setupEncounter();
   }
 
+  function pickWorldEncounter(worldId, stageIdx) {
+    const isBossStage = (stageIdx % 3) === 2 || battle.isWeaknessMode;
+    const pool = ALL_DEX_POKEMON.filter(p => p.world === worldId && (isBossStage ? Boolean(p.isBoss) : !p.isBoss));
+    const fallbackPool = pool.length ? pool : ALL_DEX_POKEMON.filter(p => p.world === worldId);
+    // Prefer uncaught Pokémon so kids keep discovering new silhouettes!
+    const uncaught = fallbackPool.filter(p => !findOwnedEntry(p));
+    const candidates = (uncaught.length && Math.random() < 0.78) ? uncaught : fallbackPool;
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    return {
+      id: picked.id,
+      name: isBossStage ? `${picked.name} (보스)` : picked.name,
+      rarity: picked.rarity,
+      isBoss: isBossStage
+    };
+  }
+
   function setupEncounter() {
     const w = battle.world;
-    const monTemplate = w.monsters[battle.stageIdx % w.monsters.length];
-    const isBoss = Boolean(monTemplate.isBoss) || battle.isWeaknessMode;
+    const monTemplate = pickWorldEncounter(w.id, battle.stageIdx);
+    const isBoss = Boolean(monTemplate.isBoss);
     battle.enemy = { ...monTemplate, isBoss };
     const hpByRarity = { COMMON: 100, RARE: 140, EPIC: 200, LEGENDARY: 260, MYTHIC: 320 };
     battle.enemyMaxHp = (hpByRarity[monTemplate.rarity] || 120) + (isBoss && monTemplate.rarity === 'COMMON' ? 40 : 0);
@@ -2116,35 +2182,13 @@
     });
   }
 
-  const ALL_DEX_POKEMON = [
-    { id: 'pyrodino_1',   dex: 4,   name: '파이리',   rarity: 'RARE',      hint: '파트너 / 불의 화산' },
-    { id: 'pyrodino_2',   dex: 5,   name: '리자드',   rarity: 'EPIC',      hint: '파이리 Lv.3 진화' },
-    { id: 'pyrodino_3',   dex: 6,   name: '리자몽',   rarity: 'LEGENDARY', hint: '파이리 Lv.6 진화' },
-    { id: 'voltkid_1',    dex: 172, name: '피츄',     rarity: 'RARE',      hint: '파트너 선택' },
-    { id: 'voltkid_2',    dex: 25,  name: '피카츄',   rarity: 'RARE',      hint: '피츄 Lv.3 / 번개 기지' },
-    { id: 'voltkid_3',    dex: 26,  name: '라이츄',   rarity: 'LEGENDARY', hint: '피츄 Lv.6 진화' },
-    { id: 'aquafin_1',    dex: 7,   name: '꼬부기',   rarity: 'RARE',      hint: '파트너 선택' },
-    { id: 'aquafin_2',    dex: 8,   name: '어니부기', rarity: 'EPIC',      hint: '꼬부기 Lv.3 진화' },
-    { id: 'aquafin_3',    dex: 9,   name: '거북왕',   rarity: 'LEGENDARY', hint: '꼬부기 Lv.6 진화' },
-    { id: 'bulba_1',      dex: 1,   name: '이상해씨', rarity: 'COMMON',    hint: '파트너 / 풀의 숲' },
-    { id: 'bulba_2',      dex: 2,   name: '이상해풀', rarity: 'EPIC',      hint: '이상해씨 Lv.3 진화' },
-    { id: 'bulba_3',      dex: 3,   name: '이상해꽃', rarity: 'LEGENDARY', hint: '이상해씨 Lv.6 진화' },
-    { id: 'magmacrab',    dex: 58,  name: '가디',     rarity: 'COMMON',    hint: '불의 화산 / 알 부화' },
-    { id: 'sparkowl',     dex: 133, name: '이브이',   rarity: 'RARE',      hint: '번개 기지 / 알 부화' },
-    { id: 'astrocub',     dex: 143, name: '잠만보',   rarity: 'RARE',      hint: '풀의 숲 / 알 부화' },
-    { id: 'shadowknight', dex: 94,  name: '팬텀',     rarity: 'EPIC',      hint: '불의 화산 보스 / 알' },
-    { id: 'greninja',     dex: 658, name: '개굴닌자', rarity: 'EPIC',      hint: '풀의 숲 보스 / 알' },
-    { id: 'dragonite',    dex: 149, name: '망나뇽',   rarity: 'EPIC',      hint: '전설의 성 / 알 부화' },
-    { id: 'cyberrex',     dex: 448, name: '루카리오', rarity: 'LEGENDARY', hint: '번개 기지 보스 / 알' },
-    { id: 'mewtwo',       dex: 150, name: '뮤츠',     rarity: 'LEGENDARY', hint: '전설의 성 / 알 부화' },
-    { id: 'mythicdragon', dex: 384, name: '레쿠쟈',   rarity: 'MYTHIC',    hint: '전설의 성 보스 / 알' }
-  ];
-
   function findOwnedEntry(dexEntry) {
     return state.collection.find(m =>
       m.id === dexEntry.id || (POKEMON_META[m.id] && POKEMON_META[m.id].dex === dexEntry.dex)
     ) || null;
   }
+
+  let dexFilter = 'all';
 
   function renderDex() {
     const ownedCount = ALL_DEX_POKEMON.filter(entry => Boolean(findOwnedEntry(entry))).length;
@@ -2154,9 +2198,12 @@
 
     // Full Pokédex Grid (Owned = full color + equippable, Uncaught = silhouette + '?')
     const mGrid = document.getElementById('dex-monsters-grid');
-    mGrid.innerHTML = ALL_DEX_POKEMON.map((entry, idx) => {
-      const owned = findOwnedEntry(entry);
-      const numLabel = `No.${String(idx + 1).padStart(2, '0')}`;
+    const filteredList = ALL_DEX_POKEMON
+      .map((entry, idx) => ({ entry, num: idx + 1, owned: findOwnedEntry(entry) }))
+      .filter(item => dexFilter === 'all' ? true : dexFilter === 'owned' ? Boolean(item.owned) : !item.owned);
+
+    mGrid.innerHTML = filteredList.map(({ entry, num, owned }) => {
+      const numLabel = `No.${String(num).padStart(2, '0')}`;
 
       if (owned) {
         const isEquipped = state.equippedPetId === owned.id;
@@ -2348,7 +2395,21 @@
     document.getElementById('egg-hatch-stage').classList.add('hidden');
   });
 
-  // Dex Sub-tabs
+  // Dex Sub-tabs & Filter buttons
+  document.querySelectorAll('.dex-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      SFX.tap();
+      dexFilter = btn.dataset.dexfilter;
+      document.querySelectorAll('.dex-filter-btn').forEach(b => {
+        const act = b.dataset.dexfilter === dexFilter;
+        b.className = act
+          ? 'dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--card)] border border-[var(--border)]';
+      });
+      renderDex();
+    });
+  });
+
   document.querySelectorAll('.dex-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       SFX.tap();
