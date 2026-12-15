@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phonicsmon-v11';
+const CACHE_NAME = 'phonicsmon-v12';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg', '/pokedex_ko.json'];
 
 self.addEventListener('install', (event) => {

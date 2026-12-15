@@ -350,6 +350,7 @@
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
           몬스터볼을 던져 내 파닉스몬 도감에 포획하세요!
         </p>
+        <div id="cap-rate-info" class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-extrabold text-amber-700 dark:text-amber-300"></div>
         <button id="btn-throw-ball" type="button"
           class="btn-press w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-base flex items-center justify-center gap-2 mx-auto">
           <span class="inline-flex items-center"><svg viewBox="0 0 36 36" class="w-5 h-5 inline-block align-middle"><circle cx="18" cy="18" r="15" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/><path d="M3 18a15 15 0 0 1 30 0z" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/><line x1="3" y1="18" x2="33" y2="18" stroke="#1e293b" stroke-width="3"/><circle cx="18" cy="18" r="5" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/><circle cx="18" cy="18" r="2" fill="#f59e0b"/></svg></span>
@@ -676,15 +677,15 @@
      1. 60-POKEMON MASTER CATALOG + OFFICIAL ARTWORK ENGINE
      ========================================================= */
   const DEX_REGIONS = [
-    { id: 'kanto',  name: '관동',   lo: 1,   hi: 151  },
-    { id: 'johto',  name: '성도',   lo: 152, hi: 251  },
-    { id: 'hoenn',  name: '호연',   lo: 252, hi: 386  },
-    { id: 'sinnoh', name: '신오',   lo: 387, hi: 493  },
-    { id: 'unova',  name: '하나',   lo: 494, hi: 649  },
-    { id: 'kalos',  name: '칼로스', lo: 650, hi: 721  },
-    { id: 'alola',  name: '알로라', lo: 722, hi: 809  },
-    { id: 'galar',  name: '가라르', lo: 810, hi: 905  },
-    { id: 'paldea', name: '팔데아', lo: 906, hi: 1025 }
+    { id: 'kanto',  name: '관동',   lo: 1,   hi: 151,  unlockCaught: 0,   unlockWords: 0   },
+    { id: 'johto',  name: '성도',   lo: 152, hi: 251,  unlockCaught: 15,  unlockWords: 30  },
+    { id: 'hoenn',  name: '호연',   lo: 252, hi: 386,  unlockCaught: 35,  unlockWords: 80  },
+    { id: 'sinnoh', name: '신오',   lo: 387, hi: 493,  unlockCaught: 60,  unlockWords: 150 },
+    { id: 'unova',  name: '하나',   lo: 494, hi: 649,  unlockCaught: 90,  unlockWords: 240 },
+    { id: 'kalos',  name: '칼로스', lo: 650, hi: 721,  unlockCaught: 125, unlockWords: 350 },
+    { id: 'alola',  name: '알로라', lo: 722, hi: 809,  unlockCaught: 160, unlockWords: 480 },
+    { id: 'galar',  name: '가라르', lo: 810, hi: 905,  unlockCaught: 200, unlockWords: 630 },
+    { id: 'paldea', name: '팔데아', lo: 906, hi: 1025, unlockCaught: 250, unlockWords: 800 }
   ];
 
   let ALL_DEX_POKEMON = [
@@ -1163,45 +1164,63 @@
 
   const EGG_TIERS = [
     {
-      id: 'poke', name: '몬스터볼', cost: 50,
-      desc: '커먼 60% · 레어 30% · 에픽 9% · 전설 1%',
-      weights: { COMMON: 60, RARE: 30, EPIC: 9, LEGENDARY: 1, MYTHIC: 0 }
+      id: 'poke', name: '몬스터볼', cost: 80,
+      desc: '커먼 68% · 레어 26% · 에픽 5.5% · 전설 0.5%',
+      weights: { COMMON: 68, RARE: 26, EPIC: 5.5, LEGENDARY: 0.5, MYTHIC: 0 }
     },
     {
-      id: 'great', name: '수퍼볼', cost: 120,
-      desc: '레어 50% · 에픽 35% · 전설 12% · 신화 3%',
-      weights: { COMMON: 0, RARE: 50, EPIC: 35, LEGENDARY: 12, MYTHIC: 3 }
+      id: 'great', name: '수퍼볼', cost: 220,
+      desc: '레어 55% · 에픽 36% · 전설 8% · 신화 1%',
+      weights: { COMMON: 0, RARE: 55, EPIC: 36, LEGENDARY: 8, MYTHIC: 1 }
     },
     {
-      id: 'ultra', name: '하이퍼볼', cost: 250,
-      desc: '에픽 45% · 전설 40% · 신화 15%',
-      weights: { COMMON: 0, RARE: 0, EPIC: 45, LEGENDARY: 40, MYTHIC: 15 }
+      id: 'ultra', name: '하이퍼볼', cost: 500,
+      desc: '에픽 58% · 전설 35% · 신화 7%',
+      weights: { COMMON: 0, RARE: 0, EPIC: 58, LEGENDARY: 35, MYTHIC: 7 }
     },
     {
-      id: 'master', name: '마스터볼', cost: 500,
-      desc: '전설 55% · 신화 45% (전설·신화 확정!)',
-      weights: { COMMON: 0, RARE: 0, EPIC: 0, LEGENDARY: 55, MYTHIC: 45 }
+      id: 'master', name: '마스터볼', cost: 1500,
+      desc: '전설 70% · 신화 30% (전설·신화 확정!)',
+      weights: { COMMON: 0, RARE: 0, EPIC: 0, LEGENDARY: 70, MYTHIC: 30 }
     }
   ];
 
   const PET_BONUS_BY_RARITY = {
-    COMMON:    { coinBonus: 15,  atkBonus: 5  },
-    RARE:      { coinBonus: 30,  atkBonus: 10 },
-    EPIC:      { coinBonus: 55,  atkBonus: 20 },
-    LEGENDARY: { coinBonus: 90,  atkBonus: 32 },
-    MYTHIC:    { coinBonus: 150, atkBonus: 45 }
+    COMMON:    { coinBonus: 10, atkBonus: 5  },
+    RARE:      { coinBonus: 20, atkBonus: 10 },
+    EPIC:      { coinBonus: 30, atkBonus: 18 },
+    LEGENDARY: { coinBonus: 45, atkBonus: 28 },
+    MYTHIC:    { coinBonus: 60, atkBonus: 40 }
   };
+
+  function getTotalOwnedCount() {
+    return ALL_DEX_POKEMON.filter(entry => Boolean(findOwnedEntry(entry))).length;
+  }
+
+  function isRegionUnlocked(reg) {
+    if (reg.unlockCaught === 0 && reg.unlockWords === 0) return true;
+    const owned = getTotalOwnedCount();
+    return owned >= reg.unlockCaught && (state.totalCorrect || 0) >= reg.unlockWords;
+  }
+
+  function getUnlockedPokemonPool() {
+    const unlockedRegs = DEX_REGIONS.filter(r => isRegionUnlocked(r));
+    return ALL_DEX_POKEMON.filter(p => unlockedRegs.some(r => p.dex >= r.lo && p.dex <= r.hi));
+  }
 
   let PET_POOL = {};
   function rebuildPetPool() {
+    const unlocked = getUnlockedPokemonPool();
     PET_POOL = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'].reduce((acc, rarity) => {
-      acc[rarity] = ALL_DEX_POKEMON
+      const list = unlocked
+        .filter(p => !p.isStarter && p.rarity === rarity)
+        .map(p => ({ id: p.id, name: p.name, rarity: p.rarity, ...PET_BONUS_BY_RARITY[rarity] }));
+      acc[rarity] = list.length ? list : ALL_DEX_POKEMON
         .filter(p => !p.isStarter && p.rarity === rarity)
         .map(p => ({ id: p.id, name: p.name, rarity: p.rarity, ...PET_BONUS_BY_RARITY[rarity] }));
       return acc;
     }, {});
   }
-  rebuildPetPool();
 
   const WORLD_HINT_NAME = { volcano: '불의 화산', thunder: '번개 기지', forest: '풀의 숲', castle: '전설의 성' };
   const RARITY_BY_IDX = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'];
@@ -1334,7 +1353,8 @@
     wordStats: {}, // { word: { correct: 0, wrong: 0, rule: '...' } }
     totalCorrect: 0,
     totalAttempts: 0,
-    micCrits: 0
+    micCrits: 0,
+    capturePity: 0
   };
 
   function loadState() {
@@ -1360,6 +1380,7 @@
   }
 
   let state = loadState();
+  rebuildPetPool();
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   }
@@ -1429,11 +1450,12 @@
 
   function pickWorldEncounter(worldId, stageIdx) {
     const isBossStage = (stageIdx % 3) === 2 || battle.isWeaknessMode;
-    const pool = ALL_DEX_POKEMON.filter(p => p.world === worldId && (isBossStage ? Boolean(p.isBoss) : !p.isBoss));
-    const fallbackPool = pool.length ? pool : ALL_DEX_POKEMON.filter(p => p.world === worldId);
-    // Prefer uncaught Pokémon so kids keep discovering new silhouettes!
-    const uncaught = fallbackPool.filter(p => !findOwnedEntry(p));
-    const candidates = (uncaught.length && Math.random() < 0.78) ? uncaught : fallbackPool;
+    const unlocked = getUnlockedPokemonPool();
+    const pool = unlocked.filter(p => p.world === worldId && (isBossStage ? Boolean(p.isBoss) : !p.isBoss));
+    const fallbackPool = pool.length ? pool : unlocked.filter(p => p.world === worldId);
+    const finalPool = fallbackPool.length ? fallbackPool : unlocked;
+    const uncaught = finalPool.filter(p => !findOwnedEntry(p));
+    const candidates = (uncaught.length && Math.random() < 0.55) ? uncaught : finalPool;
     const picked = candidates[Math.floor(Math.random() * candidates.length)];
     return {
       id: picked.id,
@@ -1453,6 +1475,7 @@
     battle.enemyHp = battle.enemyMaxHp;
     battle.partnerHp = 100;
     battle.locked = false;
+    battle.usedMicCrit = false;
 
     document.getElementById('battle-world-badge').textContent =
       battle.isWeaknessMode ? '🎯 AI 약점 특훈' : `${w.icon} ${w.name}`;
@@ -1683,7 +1706,10 @@
       state.totalCorrect += 1;
       state.streak += 1;
       if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-      if (isMicCrit) state.micCrits += 1;
+      if (isMicCrit) {
+        state.micCrits += 1;
+        battle.usedMicCrit = true;
+      }
 
       if (clickedBtn) {
         clickedBtn.classList.add('border-emerald-500', 'bg-emerald-500/15');
@@ -1802,11 +1828,28 @@
     setBattleLog(`${partner.name}의 체력이 0이 되었어요! 포켓몬센터에서 회복하세요!`);
   }
 
+  const BASE_CAPTURE_RATE = { COMMON: 90, RARE: 72, EPIC: 52, LEGENDARY: 32, MYTHIC: 18 };
+
+  function computeCaptureRate() {
+    const base = BASE_CAPTURE_RATE[battle.enemy.rarity] || 75;
+    const micBonus = battle.usedMicCrit ? 15 : 0;
+    const streakBonus = Math.min(15, state.streak * 2);
+    const pityBonus = Math.min(30, (state.capturePity || 0) * 10);
+    const total = Math.min(98, base + micBonus + streakBonus + pityBonus);
+    return { base, micBonus, streakBonus, pityBonus, total };
+  }
+
   function enterCapturePhase() {
     document.getElementById('panel-question').classList.add('hidden');
     document.getElementById('panel-capture').classList.remove('hidden');
     document.getElementById('cap-monster-name').textContent = battle.enemy.name;
-    setBattleLog(`지금이야! 몬스터볼을 던져 ${battle.enemy.name}을(를) 잡자!`);
+    const rate = computeCaptureRate();
+    const parts = [`기본 ${rate.base}%`];
+    if (rate.micBonus) parts.push(`마이크 +${rate.micBonus}%`);
+    if (rate.streakBonus) parts.push(`콤보 +${rate.streakBonus}%`);
+    if (rate.pityBonus) parts.push(`보정 +${rate.pityBonus}%`);
+    document.getElementById('cap-rate-info').textContent = `🎯 포획 확률 ${rate.total}% (${parts.join(' · ')})`;
+    setBattleLog(`지금이야! 몬스터볼을 던져 ${battle.enemy.name}을(를) 잡자! (확률 ${rate.total}%)`);
   }
 
   function throwPokeball() {
@@ -1834,10 +1877,22 @@
     }, 650);
 
     setTimeout(() => {
-      core.setAttribute('fill', '#10b981');
-      SFX.capture();
+      const rate = computeCaptureRate();
+      const caught = Math.random() * 100 < rate.total;
       btn.disabled = false;
-      completeCapture();
+      if (caught) {
+        core.setAttribute('fill', '#10b981');
+        SFX.capture();
+        state.capturePity = 0;
+        completeCapture(true);
+      } else {
+        core.setAttribute('fill', '#ef4444');
+        overlay.classList.add('hidden');
+        enemyArt.classList.remove('opacity-0');
+        SFX.wrong();
+        state.capturePity = (state.capturePity || 0) + 1;
+        completeCapture(false);
+      }
     }, 1950);
   }
 
@@ -1883,12 +1938,13 @@
     }, 2300);
   }
 
-  function completeCapture() {
+  function completeCapture(caught = true) {
+    const prevUnlockedCount = DEX_REGIONS.filter(r => isRegionUnlocked(r)).length;
     const pet = getEquippedPet();
     const coinMult = 1 + (pet ? pet.coinBonus / 100 : 0);
-    const baseCoins = battle.enemy.isBoss ? 70 : 35;
+    const baseCoins = caught ? (battle.enemy.isBoss ? 45 : 20) : 12;
     const earnedCoins = Math.round(baseCoins * coinMult);
-    const earnedXp = battle.enemy.isBoss ? 65 : 40;
+    const earnedXp = caught ? (battle.enemy.isBoss ? 60 : 35) : 20;
 
     state.coins += earnedCoins;
 
@@ -1914,40 +1970,47 @@
         id: newPartner.art,
         name: newPartner.name,
         rarity: newPartner.stageIdx === 2 ? 'LEGENDARY' : 'EPIC',
-        coinBonus: newPartner.stageIdx === 2 ? 60 : 35,
-        atkBonus: newPartner.stageIdx === 2 ? 25 : 15,
+        coinBonus: newPartner.stageIdx === 2 ? 45 : 30,
+        atkBonus: newPartner.stageIdx === 2 ? 28 : 18,
         source: '진화'
       });
     }
 
-    // Register caught monster in collection if new
+    // Register caught monster in collection if caught & new
     const alreadyOwned = state.collection.some(m => m.id === battle.enemy.id);
-    if (!alreadyOwned) {
-      const bonusMap = { COMMON: [15, 5], RARE: [25, 10], EPIC: [45, 16], LEGENDARY: [75, 25], MYTHIC: [140, 40] };
-      const [cb, ab] = bonusMap[battle.enemy.rarity] || [15, 5];
+    if (caught && !alreadyOwned) {
+      const bonus = PET_BONUS_BY_RARITY[battle.enemy.rarity] || PET_BONUS_BY_RARITY.COMMON;
       state.collection.push({
         id: battle.enemy.id,
         name: battle.enemy.name.replace(' (보스)', ''),
         rarity: battle.enemy.rarity,
-        coinBonus: cb,
-        atkBonus: ab,
+        coinBonus: bonus.coinBonus,
+        atkBonus: bonus.atkBonus,
         source: '포획'
       });
     }
+
+    rebuildPetPool();
+    const nowUnlockedRegs = DEX_REGIONS.filter(r => isRegionUnlocked(r));
+    const newlyUnlockedReg = nowUnlockedRegs.length > prevUnlockedCount ? nowUnlockedRegs[nowUnlockedRegs.length - 1] : null;
 
     saveState();
     updateHeader();
 
     document.getElementById('panel-capture').classList.add('hidden');
     document.getElementById('panel-victory').classList.remove('hidden');
-    document.getElementById('vic-title').textContent = alreadyOwned
-      ? `✨ ${battle.enemy.name} 포획 성공! (보너스 획득)`
-      : `🎉 신난다! ${battle.enemy.name} 도감 신규 등록!`;
+    document.getElementById('vic-title').textContent = !caught
+      ? `💨 앗! ${battle.enemy.name}이(가) 볼에서 튀어나와 도망쳤어요!`
+      : alreadyOwned
+        ? `✨ ${battle.enemy.name} 포획 성공! (중복 보너스 획득)`
+        : `🎉 신난다! ${battle.enemy.name} 도감 신규 등록!`;
     document.getElementById('vic-monster-art').innerHTML = monsterSVG(battle.enemy.id);
     document.getElementById('vic-rewards').innerHTML = `
       <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">🪙 +${earnedCoins} 코인</span>
       <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">⭐ +${earnedXp} XP</span>
+      ${!caught ? `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">🎯 다음 포획률 +10%!</span>` : ''}
       ${leveledUp ? `<span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400">🆙 Lv.${prog.lv} 레벨업!</span>` : ''}
+      ${newlyUnlockedReg ? `<span class="px-3 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400">🗺️ ${newlyUnlockedReg.name} 지방 해금!</span>` : ''}
     `;
 
     // Partner XP Progress inside Victory
@@ -2124,6 +2187,7 @@
       r -= val;
       if (r <= 0) { rarity = k; break; }
     }
+    rebuildPetPool();
     const pool = PET_POOL[rarity] || PET_POOL.COMMON;
     const pet = { ...pool[Math.floor(Math.random() * pool.length)], source: '몬스터볼' };
 
@@ -2301,16 +2365,17 @@
     const learnedWords = Object.entries(state.wordStats);
     document.getElementById('dex-count-words').textContent = learnedWords.length;
 
-    // Render 9 Region Tabs
+    // Render 9 Region Tabs (with lock status)
     const regionTabsEl = document.getElementById('dex-region-tabs');
     regionTabsEl.innerHTML = DEX_REGIONS.map(reg => {
       const regList = ALL_DEX_POKEMON.filter(p => p.dex >= reg.lo && p.dex <= reg.hi);
       const regOwned = regList.filter(p => Boolean(findOwnedEntry(p))).length;
+      const unlocked = isRegionUnlocked(reg);
       const active = dexRegion === reg.id;
       return `
         <button type="button" data-dexregion="${reg.id}"
-          class="btn-press shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${active ? 'bg-rose-500 text-white border-rose-500' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]'}">
-          ${reg.name} <span class="opacity-85 tabular-nums">${regOwned}/${regList.length}</span>
+          class="btn-press shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${active ? 'bg-rose-500 text-white border-rose-500' : unlocked ? 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] opacity-75'}">
+          ${unlocked ? '' : '🔒 '}${reg.name} <span class="opacity-85 tabular-nums">${regOwned}/${regList.length}</span>
         </button>
       `;
     }).join('');
@@ -2325,26 +2390,52 @@
 
     // Current region Pokémon sorted strictly by National Pokédex number
     const activeReg = DEX_REGIONS.find(r => r.id === dexRegion) || DEX_REGIONS[0];
+    const activeUnlocked = isRegionUnlocked(activeReg);
     const regionList = ALL_DEX_POKEMON
       .filter(p => p.dex >= activeReg.lo && p.dex <= activeReg.hi)
       .sort((a, b) => a.dex - b.dex);
     const regionOwnedCount = regionList.filter(p => Boolean(findOwnedEntry(p))).length;
 
-    document.getElementById('dex-region-summary').textContent =
-      `${activeReg.name} 지방 (#${String(activeReg.lo).padStart(4, '0')}~#${String(activeReg.hi).padStart(4, '0')}) · ${regionOwnedCount}/${regionList.length} 포획`;
+    document.getElementById('dex-region-summary').textContent = activeUnlocked
+      ? `${activeReg.name} 지방 (#${String(activeReg.lo).padStart(4, '0')}~#${String(activeReg.hi).padStart(4, '0')}) · ${regionOwnedCount}/${regionList.length} 포획`
+      : `🔒 ${activeReg.name} 지방 잠김 — 해금 조건을 달성하면 야생/몬스터볼에 등장해요!`;
 
     // Full Pokédex Grid (Owned = full color + equippable, Uncaught = silhouette + '?')
     const mGrid = document.getElementById('dex-monsters-grid');
+    const lockBannerHtml = !activeUnlocked ? `
+      <div class="col-span-full bg-[var(--card)] border-2 border-amber-500/40 rounded-2xl p-4 space-y-2.5 text-left">
+        <div class="text-sm font-black">🔒 ${activeReg.name} 지방 해금 목표</div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold">
+            <span>포켓몬 누적 포획</span>
+            <span class="tabular-nums">${ownedCount} / ${activeReg.unlockCaught} 마리</span>
+          </div>
+          <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full bg-emerald-500 rounded-full" style="width:${Math.min(100, Math.round((ownedCount / activeReg.unlockCaught) * 100))}%"></div>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold">
+            <span>영어 파닉스 누적 정답</span>
+            <span class="tabular-nums">${state.totalCorrect || 0} / ${activeReg.unlockWords} 회</span>
+          </div>
+          <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full bg-amber-500 rounded-full" style="width:${Math.min(100, Math.round(((state.totalCorrect || 0) / activeReg.unlockWords) * 100))}%"></div>
+          </div>
+        </div>
+      </div>
+    ` : '';
+
     const filteredList = regionList
       .map(entry => ({ entry, owned: findOwnedEntry(entry) }))
       .filter(item => dexFilter === 'all' ? true : dexFilter === 'owned' ? Boolean(item.owned) : !item.owned);
 
     if (!filteredList.length) {
-      mGrid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">
+      mGrid.innerHTML = lockBannerHtml + `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">
         ${dexFilter === 'owned' ? `${activeReg.name} 지방에서 아직 포획한 포켓몬이 없어요! 배틀이나 몬스터볼로 모아보세요.` : `${activeReg.name} 지방 포켓몬을 모두 포획했어요! 🎉`}
       </div>`;
     } else {
-      mGrid.innerHTML = filteredList.map(({ entry, owned }) => {
+      mGrid.innerHTML = lockBannerHtml + filteredList.map(({ entry, owned }) => {
         const numLabel = `No.${String(entry.dex).padStart(4, '0')}`;
 
         if (owned) {
