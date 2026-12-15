@@ -242,13 +242,13 @@
         </div>
       </div>
 
-      <!-- Gym Badges Showcase (8 Worlds) -->
+      <!-- Gym Badges Showcase (10 Worlds) -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs sm:text-sm font-extrabold">🏅 파닉스 체육관 배지 (80% 마스터 시 획득)</span>
-          <span id="home-badge-count" class="text-xs font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0 / 8</span>
+          <span id="home-badge-count" class="text-xs font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0 / 10</span>
         </div>
-        <div id="home-badge-case" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+        <div id="home-badge-case" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -256,7 +256,7 @@
       <!-- World Selection Grid -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold">탐험할 파닉스 월드를 선택하세요 (1~8단계)</h2>
+          <h2 class="text-sm font-extrabold">탐험할 모험 월드를 선택하세요 (1~10단계)</h2>
           <span class="text-xs text-[var(--muted-foreground)]">규칙 먼저 보기 지원</span>
         </div>
 
@@ -397,10 +397,34 @@
           <!-- Sentence Display (World 4) -->
           <div id="q-sentence" class="hidden text-lg sm:text-2xl font-extrabold tracking-wide leading-relaxed flex flex-wrap justify-center gap-1.5"></div>
 
-          <!-- Listen Only Prompt -->
+          <!-- Listen Only Prompt (Hear word -> pick spelling) -->
           <div id="q-listen-prompt" class="hidden py-2 space-y-2">
             <div id="q-listen-emoji" class="text-4xl sm:text-5xl">🚢</div>
             <div id="q-listen-meaning" class="text-sm font-extrabold text-[var(--muted-foreground)]">배</div>
+          </div>
+
+          <!-- World 9: Audio-Only Listen -> Pick Meaning -->
+          <div id="q-listen-only-box" class="hidden py-2 space-y-2">
+            <button id="btn-big-listen" type="button"
+              class="btn-press mx-auto w-24 h-24 rounded-full bg-teal-500/15 border-2 border-teal-500/50 flex flex-col items-center justify-center gap-1 hover:bg-teal-500/25">
+              <span class="text-4xl leading-none">🎧</span>
+              <span class="text-[11px] font-black text-teal-700 dark:text-teal-300">다시 듣기</span>
+            </button>
+            <div id="q-listen-only-sub" class="text-xs font-bold text-[var(--muted-foreground)]">
+              영어 소리를 잘 듣고 아래에서 알맞은 뜻을 고르세요!
+            </div>
+          </div>
+
+          <!-- World 10: Sentence Scramble Ordering Tray -->
+          <div id="q-order-box" class="hidden space-y-2.5">
+            <div class="flex items-center justify-center gap-1.5 text-sm sm:text-base font-black text-fuchsia-700 dark:text-fuchsia-300">
+              <span id="q-order-emoji">⚡</span>
+              <span id="q-order-meaning">"너로 정했다!"</span>
+            </div>
+            <div id="q-order-tray"
+              class="min-h-[60px] p-2.5 rounded-2xl bg-[var(--card)] border-2 border-dashed border-fuchsia-500/45 flex flex-wrap items-center justify-center gap-1.5">
+              <span class="text-xs text-[var(--muted-foreground)]">아래 단어 카드를 순서대로 눌러 문장을 완성하세요!</span>
+            </div>
           </div>
 
           <!-- Audio & Hint Controls -->
@@ -454,6 +478,23 @@
         <!-- Touch Answer Choices (2x2 Grid) -->
         <div id="q-choices" class="grid grid-cols-2 gap-2.5">
           <!-- Populated by JS -->
+        </div>
+
+        <!-- World 10: Shuffled Word Bank & Submit Controls -->
+        <div id="q-order-controls" class="hidden space-y-3">
+          <div id="q-order-bank" class="flex flex-wrap items-center justify-center gap-2">
+            <!-- Populated by JS -->
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-order-clear" type="button"
+              class="btn-press px-4 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-extrabold">
+              ↩️ 지우기
+            </button>
+            <button id="btn-order-submit" type="button" disabled
+              class="btn-press flex-1 py-3 rounded-2xl bg-fuchsia-600 hover:bg-fuchsia-700 disabled:opacity-45 text-white text-sm font-black">
+              ⚔️ 문장 완성! 공격하기
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1876,6 +1917,70 @@
     });
   }
 
+  let orderState = { tokens: [], selectedIds: [] };
+
+  function renderOrderPuzzle() {
+    const trayEl = document.getElementById('q-order-tray');
+    const bankEl = document.getElementById('q-order-bank');
+    const submitBtn = document.getElementById('btn-order-submit');
+
+    if (!orderState.selectedIds.length) {
+      trayEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">아래 단어 카드를 순서대로 눌러 문장을 완성하세요!</span>`;
+    } else {
+      trayEl.innerHTML = orderState.selectedIds.map(tid => {
+        const tok = orderState.tokens.find(t => t.id === tid);
+        return `<button type="button" data-remove-tok="${tid}"
+          class="btn-press px-3 py-2 rounded-xl bg-fuchsia-500/15 border-2 border-fuchsia-500/50 text-fuchsia-700 dark:text-fuchsia-200 font-black text-sm sm:text-base">
+          ${tok.text}
+        </button>`;
+      }).join('');
+      trayEl.querySelectorAll('[data-remove-tok]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (battle.locked) return;
+          SFX.tap();
+          const tid = Number(btn.dataset.removeTok);
+          orderState.selectedIds = orderState.selectedIds.filter(x => x !== tid);
+          renderOrderPuzzle();
+        });
+      });
+    }
+
+    bankEl.innerHTML = orderState.tokens.map(tok => {
+      const used = orderState.selectedIds.includes(tok.id);
+      return `<button type="button" data-add-tok="${tok.id}" ${used ? 'disabled' : ''}
+        class="btn-press px-3.5 py-2.5 rounded-2xl border-2 font-black text-sm sm:text-base transition-all ${used ? 'opacity-25 border-[var(--border)] bg-[var(--background)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-fuchsia-500 text-[var(--foreground)]'}">
+        ${tok.text}
+      </button>`;
+    }).join('');
+
+    bankEl.querySelectorAll('[data-add-tok]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (battle.locked) return;
+        const tid = Number(btn.dataset.addTok);
+        if (orderState.selectedIds.includes(tid)) return;
+        const tok = orderState.tokens.find(t => t.id === tid);
+        SFX.tap();
+        speakEnglish(tok.text, 0.92);
+        orderState.selectedIds.push(tid);
+        renderOrderPuzzle();
+      });
+    });
+
+    submitBtn.disabled = orderState.selectedIds.length !== orderState.tokens.length;
+  }
+
+  function setupOrderPuzzle(item) {
+    const raw = item.chunks.map((text, idx) => ({ id: idx, text }));
+    let shuffled = shuffle(raw);
+    if (raw.length >= 3 && shuffled.every((t, i) => t.text === raw[i].text)) {
+      shuffled = [...shuffled.slice(1), shuffled[0]];
+    }
+    orderState = { tokens: shuffled, selectedIds: [] };
+    document.getElementById('q-order-emoji').textContent = item.emoji || '⚡';
+    document.getElementById('q-order-meaning').textContent = `"${item.meaning}"`;
+    renderOrderPuzzle();
+  }
+
   function nextQuestion() {
     battle.locked = false;
     stopMicIfRunning();
@@ -1885,14 +1990,27 @@
     const item = pickNextWord();
     battle.currentWord = item;
 
+    const worldMode = battle.isWeaknessMode ? null : battle.world.worldMode;
     const isSentence = Boolean(battle.world.isSentenceWorld) && !battle.isWeaknessMode;
-    battle.questionMode = isSentence ? 'sentence' : (Math.random() < 0.72 ? 'blend' : 'listen');
+    if (worldMode === 'listen_meaning') {
+      battle.questionMode = 'listen_meaning';
+    } else if (worldMode === 'sentence_order') {
+      battle.questionMode = 'sentence_order';
+    } else if (isSentence) {
+      battle.questionMode = 'sentence';
+    } else {
+      battle.questionMode = Math.random() < 0.72 ? 'blend' : 'listen';
+    }
 
     const modeLabel = document.getElementById('q-mode-label');
     const ruleBadge = document.getElementById('q-rule-badge');
     const tilesEl = document.getElementById('q-tiles');
     const sentenceEl = document.getElementById('q-sentence');
     const listenEl = document.getElementById('q-listen-prompt');
+    const listenOnlyEl = document.getElementById('q-listen-only-box');
+    const orderBoxEl = document.getElementById('q-order-box');
+    const orderControlsEl = document.getElementById('q-order-controls');
+    const choicesEl = document.getElementById('q-choices');
     const tipBox = document.getElementById('q-tip-box');
     const storyQEl = document.getElementById('q-story-question');
 
@@ -1904,19 +2022,40 @@
     tilesEl.classList.add('hidden');
     sentenceEl.classList.add('hidden');
     listenEl.classList.add('hidden');
+    listenOnlyEl.classList.add('hidden');
+    orderBoxEl.classList.add('hidden');
+    orderControlsEl.classList.add('hidden');
+    choicesEl.classList.remove('hidden');
 
     const step1 = document.getElementById('q-step1-guide');
     const step2 = document.getElementById('q-step2-guide');
     document.getElementById('btn-blend-demo').classList.toggle('hidden', battle.questionMode !== 'blend');
     document.getElementById('btn-toggle-phonetic').classList.toggle('hidden', battle.questionMode !== 'blend');
 
-    if (battle.questionMode === 'blend') {
+    if (battle.questionMode === 'listen_meaning') {
+      modeLabel.textContent = '🎧 듣고 단어 뜻 맞히기 모험';
+      step1.textContent = '① 🎧 버튼을 눌러 영어 단어를 귀로 잘 들어보세요!';
+      step2.textContent = '👇 ② 방금 들은 영어 단어의 뜻을 아래에서 골라 공격하세요!';
+      listenOnlyEl.classList.remove('hidden');
+      document.getElementById('q-listen-only-sub').textContent = '영어 소리를 잘 듣고 아래에서 알맞은 뜻을 고르세요!';
+      renderMeaningChoices(item, true);
+      setTimeout(() => speakEnglish(item.word, 0.85), 250);
+    } else if (battle.questionMode === 'sentence_order') {
+      modeLabel.textContent = '🧩 포켓몬 문장 순서 조합 모험';
+      step1.textContent = '① 🔊 문장을 잘 듣고, 아래 단어 카드를 순서대로 눌러 문장을 완성하세요!';
+      step2.textContent = '👇 ② 섞인 단어 카드를 맨 앞 단어부터 차례대로 터치하세요!';
+      orderBoxEl.classList.remove('hidden');
+      orderControlsEl.classList.remove('hidden');
+      choicesEl.classList.add('hidden');
+      setupOrderPuzzle(item);
+      setTimeout(() => speakEnglish(item.word, 0.84), 250);
+    } else if (battle.questionMode === 'blend') {
       modeLabel.textContent = '🔤 소리 블록 합쳐 읽기 공격';
       step1.textContent = '① 글자 블록이나 [▶ 이어서 읽기]를 눌러 소리를 따라 읽어보세요!';
       step2.textContent = '👇 ② 아래에서 알맞은 뜻(해석) 카드를 골라 공격하세요!';
       tilesEl.classList.remove('hidden');
       renderBlendTiles(item);
-      renderMeaningChoices(item);
+      renderMeaningChoices(item, false);
     } else if (battle.questionMode === 'listen') {
       modeLabel.textContent = '👂 듣고 알맞은 영어 단어 찾기';
       step1.textContent = '① 🔊 버튼을 눌러 영어 발음을 잘 들어보세요!';
@@ -1960,8 +2099,23 @@
     return a;
   }
 
-  function renderMeaningChoices(target) {
-    const others = shuffle(allWordsList().filter(w => w.word !== target.word && !w.word.includes(' '))).slice(0, 3);
+  function renderMeaningChoices(target, preferSameWorld = false) {
+    let pool = preferSameWorld && battle.world
+      ? battle.world.words.filter(w => w.word !== target.word && w.meaning !== target.meaning)
+      : [];
+    if (pool.length < 3) {
+      pool = allWordsList().filter(w => w.word !== target.word && w.meaning !== target.meaning && !w.word.includes(' '));
+    }
+    // Deduplicate meanings so no two choice buttons share identical Korean meaning
+    const uniquePool = [];
+    const seenM = new Set([target.meaning]);
+    shuffle(pool).forEach(w => {
+      if (!seenM.has(w.meaning)) {
+        seenM.add(w.meaning);
+        uniquePool.push(w);
+      }
+    });
+    const others = uniquePool.slice(0, 3);
     const options = shuffle([target, ...others]);
     const container = document.getElementById('q-choices');
     container.innerHTML = options.map(opt => `
@@ -3008,6 +3162,30 @@
   });
   document.getElementById('btn-speak-normal').addEventListener('click', () => {
     if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.88);
+  });
+  document.getElementById('btn-big-listen').addEventListener('click', () => {
+    SFX.tap();
+    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.84);
+  });
+  document.getElementById('btn-order-clear').addEventListener('click', () => {
+    if (battle.locked) return;
+    SFX.tap();
+    orderState.selectedIds = [];
+    renderOrderPuzzle();
+  });
+  document.getElementById('btn-order-submit').addEventListener('click', () => {
+    if (battle.locked || !battle.currentWord) return;
+    const built = orderState.selectedIds.map(id => orderState.tokens.find(t => t.id === id)?.text || '').join(' ').trim();
+    const expected = battle.currentWord.chunks.join(' ').trim();
+    const isCorrect = built.toLowerCase() === expected.toLowerCase();
+    if (!isCorrect) {
+      // Clear selection after wrong attempt so child can immediately re-arrange cleanly
+      setTimeout(() => {
+        orderState.selectedIds = [];
+        renderOrderPuzzle();
+      }, 650);
+    }
+    handleAnswer(isCorrect, false, null);
   });
   document.getElementById('btn-speak-slow').addEventListener('click', () => {
     if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.58);
