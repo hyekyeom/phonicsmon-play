@@ -1,5 +1,5 @@
-const CACHE_NAME = 'phonicsmon-v9';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'phonicsmon-v10';
+const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg', '/pokedex_ko.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
