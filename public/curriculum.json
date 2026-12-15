@@ -343,6 +343,28 @@
           "cut",
           "pup"
         ]
+      },
+      {
+        "word": "bat",
+        "chunks": [
+          "b",
+          "a",
+          "t"
+        ],
+        "hints": [
+          "브",
+          "애",
+          "트"
+        ],
+        "meaning": "박쥐 · 방망이",
+        "emoji": "🦇",
+        "rule": "단모음 a",
+        "tip": "b(브) + a(애) + t(트) → bat!",
+        "distractors": [
+          "bag",
+          "bad",
+          "bit"
+        ]
       }
     ]
   },
@@ -2570,6 +2592,26 @@
           "watch",
           "winter",
           "waiter"
+        ]
+      },
+      {
+        "word": "panda",
+        "chunks": [
+          "pan",
+          "da"
+        ],
+        "hints": [
+          "팬",
+          "다"
+        ],
+        "meaning": "판다",
+        "emoji": "🐼",
+        "rule": "2음절",
+        "tip": "pan(팬) + da(다) → panda!",
+        "distractors": [
+          "pencil",
+          "planet",
+          "paper"
         ]
       }
     ]

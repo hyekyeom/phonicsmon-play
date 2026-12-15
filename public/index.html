@@ -1446,19 +1446,10 @@
 
   function getLeagueWorlds(regionId = state.activeLeagueId || 'kanto') {
     if (regionId === 'kanto' || !LEAGUE_PACKS) return WORLDS;
-    const johtoW = LEAGUE_PACKS.johto?.worlds || {};
-    const hoennW = LEAGUE_PACKS.hoenn?.worlds || {};
+    const regWorlds = LEAGUE_PACKS[regionId]?.worlds;
+    if (!regWorlds) return WORLDS;
     return WORLDS.map(w => {
-      let packWords = null;
-      if (regionId === 'johto') {
-        packWords = johtoW[w.id];
-      } else if (regionId === 'hoenn') {
-        packWords = hoennW[w.id];
-      } else if (['sinnoh', 'alola'].includes(regionId)) {
-        packWords = [...(johtoW[w.id] || []), ...(hoennW[w.id] || [])];
-      } else {
-        packWords = [...(hoennW[w.id] || []), ...(johtoW[w.id] || [])];
-      }
+      const packWords = regWorlds[w.id];
       return {
         ...w,
         words: (packWords && packWords.length) ? packWords : w.words
@@ -1802,7 +1793,7 @@
       });
     };
     addFromWorlds(WORLDS);
-    ['johto', 'hoenn'].forEach(packKey => {
+    Object.keys(LEAGUE_PACKS || {}).forEach(packKey => {
       const packW = LEAGUE_PACKS?.[packKey]?.worlds;
       if (!packW) return;
       WORLDS.forEach(w => {
@@ -2934,15 +2925,15 @@
     unova: '레시라무', kalos: '지가르데', alola: '솔가레오', galar: '자시안', paldea: '미라이돈'
   };
   const REGION_LEAGUE_SUBTITLES = {
-    kanto:  '관동 리그 · 초2 핵심 파닉스 & 포켓몬 문장',
-    johto:  '성도 리그 · 신규 영단어·문장 78문제 확장팩',
-    hoenn:  '호연 리그 · 신규 영단어·문장 59문제 확장팩',
-    sinnoh: '신오 리그 · 성도+호연 통합 마스터 챌린지',
-    unova:  '하나 리그 · 호연+성도 심화 마스터 챌린지',
-    kalos:  '칼로스 리그 · 정예 파닉스 마스터 챌린지',
-    alola:  '알로라 리그 · 아일랜드 마스터 챌린지',
-    galar:  '가라르 리그 · 챔피언 컵 마스터 챌린지',
-    paldea: '팔데아 리그 · 최종 그랜드 마스터 챌린지'
+    kanto:  '관동 리그 · 핵심 파닉스 & 포켓몬 150문제 (100% 신규)',
+    johto:  '성도 리그 · 신규 영단어·문장 150문제 (100% 신규)',
+    hoenn:  '호연 리그 · 신규 영단어·문장 150문제 (100% 신규)',
+    sinnoh: '신오 리그 · 관·성·호 복습 20% + 신규 80% (150문제)',
+    unova:  '하나 리그 · 관·성·호 복습 20% + 신규 80% (150문제)',
+    kalos:  '칼로스 리그 · 신·하 복습 40% + 신규 60% (150문제)',
+    alola:  '알로라 리그 · 신·하 20% + 칼로스 20% + 신규 60%',
+    galar:  '가라르 리그 · 칼로스 20% + 알로라 20% + 신규 60%',
+    paldea: '팔데아 리그 · 알로라 20% + 가라르 20% + 신규 60%'
   };
 
   function getLeagueMasterySummary(regionId) {
