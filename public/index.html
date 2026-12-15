@@ -557,9 +557,41 @@
   'use strict';
 
   /* =========================================================
-     1. CUSTOM SVG MONSTER & EGG ART ENGINE
+     1. OFFICIAL POKEMON ARTWORK + FALLBACK SVG ENGINE
      ========================================================= */
+  const POKEMON_META = {
+    pyrodino_1:   { dex: 4,   name: '파이리' },
+    pyrodino_2:   { dex: 5,   name: '리자드' },
+    pyrodino_3:   { dex: 6,   name: '리자몽' },
+    voltkid_1:    { dex: 172, name: '피츄' },
+    voltkid_2:    { dex: 25,  name: '피카츄' },
+    voltkid_3:    { dex: 26,  name: '라이츄' },
+    aquafin_1:    { dex: 7,   name: '꼬부기' },
+    aquafin_2:    { dex: 8,   name: '어니부기' },
+    aquafin_3:    { dex: 9,   name: '거북왕' },
+    leafhopper:   { dex: 1,   name: '이상해씨' },
+    magmacrab:    { dex: 58,  name: '가디' },
+    sparkowl:     { dex: 133, name: '이브이' },
+    astrocub:     { dex: 143, name: '잠만보' },
+    shadowknight: { dex: 94,  name: '팬텀' },
+    cyberrex:     { dex: 448, name: '루카리오' },
+    mythicdragon: { dex: 384, name: '레쿠쟈' },
+    greninja:     { dex: 658, name: '개굴닌자' },
+    dragonite:    { dex: 149, name: '망나뇽' },
+    mewtwo:       { dex: 150, name: '뮤츠' }
+  };
+
+  function pokeArtUrl(dex) {
+    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dex}.png`;
+  }
+
   function monsterSVG(id, sizeClass = 'w-full h-full') {
+    const meta = POKEMON_META[id];
+    if (meta) {
+      return `<img src="${pokeArtUrl(meta.dex)}" alt="${meta.name}" loading="eager" decoding="async" draggable="false"
+        class="${sizeClass} object-contain drop-shadow-md select-none pointer-events-none"
+        onerror="this.style.display='none'" />`;
+    }
     const arts = {
       // Starter 1: Fire Dino Line
       pyrodino_1: `<svg viewBox="0 0 100 100" class="${sizeClass}">
@@ -779,9 +811,9 @@
       accentBg: 'bg-orange-500/15 text-orange-600 dark:text-orange-400',
       borderCls: 'border-orange-500/40',
       monsters: [
-        { id: 'magmacrab', name: '마그마랩', rarity: 'COMMON' },
-        { id: 'pyrodino_1', name: '야생 파이리노', rarity: 'RARE' },
-        { id: 'shadowknight', name: '화산 기사 (보스)', rarity: 'EPIC', isBoss: true }
+        { id: 'magmacrab', name: '가디', rarity: 'COMMON' },
+        { id: 'pyrodino_1', name: '야생 파이리', rarity: 'RARE' },
+        { id: 'shadowknight', name: '팬텀 (보스)', rarity: 'EPIC', isBoss: true }
       ],
       words: [
         { word: 'ship', chunks: ['sh', 'i', 'p'], meaning: '배', emoji: '🚢', rule: 'sh (쉬~)', tip: 's와 h가 만나면 "쉬~" 소리가 나요! sh + i + p → ship', distractors: ['chip', 'shop', 'shin'] },
@@ -805,9 +837,9 @@
       accentBg: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
       borderCls: 'border-amber-500/40',
       monsters: [
-        { id: 'sparkowl', name: '스파크부엉', rarity: 'RARE' },
-        { id: 'voltkid_1', name: '야생 볼트키드', rarity: 'RARE' },
-        { id: 'cyberrex', name: '사이버렉스 (보스)', rarity: 'LEGENDARY', isBoss: true }
+        { id: 'sparkowl', name: '이브이', rarity: 'RARE' },
+        { id: 'voltkid_2', name: '야생 피카츄', rarity: 'RARE' },
+        { id: 'cyberrex', name: '루카리오 (보스)', rarity: 'LEGENDARY', isBoss: true }
       ],
       words: [
         { word: 'cake', chunks: ['c', 'a', 'k', 'e✨'], meaning: '케이크', emoji: '🎂', rule: '매직 E (a_e)', tip: '끝의 마법 e가 a를 "에이~" 하고 길게 읽게 해요! cake', distractors: ['cap', 'lake', 'bake'] },
@@ -831,9 +863,9 @@
       accentBg: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
       borderCls: 'border-emerald-500/40',
       monsters: [
-        { id: 'leafhopper', name: '리프호퍼', rarity: 'COMMON' },
-        { id: 'astrocub', name: '숲속 아기곰', rarity: 'RARE' },
-        { id: 'aquafin_2', name: '폭포 상어 (보스)', rarity: 'EPIC', isBoss: true }
+        { id: 'leafhopper', name: '이상해씨', rarity: 'COMMON' },
+        { id: 'astrocub', name: '잠만보', rarity: 'RARE' },
+        { id: 'greninja', name: '개굴닌자 (보스)', rarity: 'EPIC', isBoss: true }
       ],
       words: [
         { word: 'cat', chunks: ['c', 'a', 't'], meaning: '고양이', emoji: '🐱', rule: '단모음 a', tip: 'c(크) + a(애) + t(트) → cat!', distractors: ['hat', 'cap', 'cut'] },
@@ -854,9 +886,9 @@
       borderCls: 'border-sky-500/40',
       isSentenceWorld: true,
       monsters: [
-        { id: 'shadowknight', name: '성문 수호기사', rarity: 'EPIC' },
-        { id: 'cyberrex', name: '드래곤 가드', rarity: 'LEGENDARY' },
-        { id: 'mythicdragon', name: '전설의 파닉스 드래곤', rarity: 'MYTHIC', isBoss: true }
+        { id: 'dragonite', name: '망나뇽', rarity: 'EPIC' },
+        { id: 'mewtwo', name: '뮤츠', rarity: 'LEGENDARY' },
+        { id: 'mythicdragon', name: '전설의 레쿠쟈 (보스)', rarity: 'MYTHIC', isBoss: true }
       ],
       words: [
         { word: 'The frog can swim.', chunks: ['The', 'frog', 'can', 'swim.'], meaning: '개구리는 수영할 수 있어요', emoji: '🐸🏊', rule: '문장 읽기', tip: 'frog(개구리) + swim(수영하다)를 또박또박 읽어보세요!', distractors: ['강아지가 뼈를 먹어요', '고양이가 자고 있어요', '별이 빛나고 있어요'] },
@@ -873,25 +905,25 @@
     pyrodino: {
       id: 'pyrodino',
       stages: [
-        { name: '파이리노', art: 'pyrodino_1', title: '1단계 불꽃 공룡' },
-        { name: '블레이즈렉스', art: 'pyrodino_2', title: '2단계 진화!' },
-        { name: '인페르노드래곤', art: 'pyrodino_3', title: '3단계 최종 진화!' }
+        { name: '파이리', art: 'pyrodino_1', title: '1단계 불꽃 파트너' },
+        { name: '리자드', art: 'pyrodino_2', title: '2단계 진화!' },
+        { name: '리자몽', art: 'pyrodino_3', title: '3단계 최종 진화!' }
       ]
     },
     voltkid: {
       id: 'voltkid',
       stages: [
-        { name: '볼트키드', art: 'voltkid_1', title: '1단계 번개 로봇' },
-        { name: '썬더봇', art: 'voltkid_2', title: '2단계 진화!' },
-        { name: '기가볼트킹', art: 'voltkid_3', title: '3단계 최종 진화!' }
+        { name: '피츄', art: 'voltkid_1', title: '1단계 전기 파트너' },
+        { name: '피카츄', art: 'voltkid_2', title: '2단계 진화!' },
+        { name: '라이츄', art: 'voltkid_3', title: '3단계 최종 진화!' }
       ]
     },
     aquafin: {
       id: 'aquafin',
       stages: [
-        { name: '아쿠아핀', art: 'aquafin_1', title: '1단계 아기 상어' },
-        { name: '샤크웨이브', art: 'aquafin_2', title: '2단계 진화!' },
-        { name: '타이달로드', art: 'aquafin_3', title: '3단계 최종 진화!' }
+        { name: '꼬부기', art: 'aquafin_1', title: '1단계 물 파트너' },
+        { name: '어니부기', art: 'aquafin_2', title: '2단계 진화!' },
+        { name: '거북왕', art: 'aquafin_3', title: '3단계 최종 진화!' }
       ]
     }
   };
@@ -916,23 +948,25 @@
 
   const PET_POOL = {
     COMMON: [
-      { id: 'leafhopper', name: '리프호퍼', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 },
-      { id: 'magmacrab', name: '마그마랩', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 }
+      { id: 'leafhopper', name: '이상해씨', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 },
+      { id: 'magmacrab', name: '가디', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 }
     ],
     RARE: [
-      { id: 'sparkowl', name: '스파크부엉', rarity: 'RARE', coinBonus: 30, atkBonus: 10 },
-      { id: 'astrocub', name: '우주 아기곰', rarity: 'RARE', coinBonus: 30, atkBonus: 10 }
+      { id: 'sparkowl', name: '이브이', rarity: 'RARE', coinBonus: 30, atkBonus: 10 },
+      { id: 'astrocub', name: '잠만보', rarity: 'RARE', coinBonus: 30, atkBonus: 10 },
+      { id: 'voltkid_2', name: '피카츄', rarity: 'RARE', coinBonus: 35, atkBonus: 12 }
     ],
     EPIC: [
-      { id: 'shadowknight', name: '다크나이트', rarity: 'EPIC', coinBonus: 50, atkBonus: 18 },
-      { id: 'aquafin_2', name: '샤크웨이브', rarity: 'EPIC', coinBonus: 50, atkBonus: 18 }
+      { id: 'shadowknight', name: '팬텀', rarity: 'EPIC', coinBonus: 50, atkBonus: 18 },
+      { id: 'greninja', name: '개굴닌자', rarity: 'EPIC', coinBonus: 55, atkBonus: 20 },
+      { id: 'dragonite', name: '망나뇽', rarity: 'EPIC', coinBonus: 55, atkBonus: 20 }
     ],
     LEGENDARY: [
-      { id: 'cyberrex', name: '사이버렉스', rarity: 'LEGENDARY', coinBonus: 80, atkBonus: 28 },
-      { id: 'voltkid_3', name: '기가볼트킹', rarity: 'LEGENDARY', coinBonus: 80, atkBonus: 28 }
+      { id: 'cyberrex', name: '루카리오', rarity: 'LEGENDARY', coinBonus: 80, atkBonus: 28 },
+      { id: 'mewtwo', name: '뮤츠', rarity: 'LEGENDARY', coinBonus: 95, atkBonus: 34 }
     ],
     MYTHIC: [
-      { id: 'mythicdragon', name: '신화 파닉스 드래곤', rarity: 'MYTHIC', coinBonus: 150, atkBonus: 45 }
+      { id: 'mythicdragon', name: '레쿠쟈', rarity: 'MYTHIC', coinBonus: 150, atkBonus: 45 }
     ]
   };
 
@@ -1014,7 +1048,7 @@
     muted: false,
     equippedPetId: null,
     collection: [
-      { id: 'pyrodino_1', name: '파이리노', rarity: 'RARE', coinBonus: 10, atkBonus: 5, source: '파트너' }
+      { id: 'pyrodino_1', name: '파이리', rarity: 'RARE', coinBonus: 10, atkBonus: 5, source: '파트너' }
     ],
     wordStats: {}, // { word: { correct: 0, wrong: 0, rule: '...' } }
     totalCorrect: 0,
@@ -1026,7 +1060,13 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(DEFAULT_STATE);
-      return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      const loaded = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      if (Array.isArray(loaded.collection)) {
+        loaded.collection = loaded.collection.map(m =>
+          POKEMON_META[m.id] ? { ...m, name: POKEMON_META[m.id].name } : m
+        );
+      }
+      return loaded;
     } catch {
       return structuredClone(DEFAULT_STATE);
     }
