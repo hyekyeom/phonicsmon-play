@@ -360,6 +360,10 @@
 
         <!-- Interactive Phonics Tiles OR Listen Prompt -->
         <div id="q-prompt-box" class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4 text-center space-y-3">
+          <div id="q-step1-guide" class="text-xs sm:text-sm font-extrabold text-[var(--primary)]">
+            ① 글자 블록을 눌러 소리를 듣고 따라 읽어보세요!
+          </div>
+
           <!-- Blending Tiles Container -->
           <div id="q-tiles" class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap"></div>
 
@@ -400,8 +404,13 @@
             <span id="mic-label">소리 내어 읽고 크리티컬 2배 공격!</span>
           </button>
           <p id="mic-status" class="text-xs text-[var(--muted-foreground)] text-center">
-            마이크가 어렵다면 아래 보기 카드를 터치해도 공격할 수 있어요!
+            마이크로 직접 말하면 2배 공격! 또는 아래 정답 카드를 터치해 공격하세요.
           </p>
+        </div>
+
+        <!-- Clear Step 2 Choice Instruction -->
+        <div id="q-step2-guide" class="px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-extrabold text-center">
+          👇 ② 아래에서 알맞은 뜻(해석) 카드를 골라 공격하세요!
         </div>
 
         <!-- Touch Answer Choices (2x2 Grid) -->
@@ -1333,8 +1342,13 @@
     sentenceEl.classList.add('hidden');
     listenEl.classList.add('hidden');
 
+    const step1 = document.getElementById('q-step1-guide');
+    const step2 = document.getElementById('q-step2-guide');
+
     if (battle.questionMode === 'blend') {
       modeLabel.textContent = '🔤 소리 블록 합쳐 읽기 공격';
+      step1.textContent = '① 글자 블록을 눌러 소리를 듣고 따라 읽어보세요!';
+      step2.textContent = '👇 ② 아래에서 알맞은 뜻(해석) 카드를 골라 공격하세요!';
       tilesEl.classList.remove('hidden');
       tilesEl.innerHTML = item.chunks.map((ch, idx) => {
         const isSpecial = ch.length >= 2 || ch.includes('✨');
@@ -1358,6 +1372,8 @@
       renderMeaningChoices(item);
     } else if (battle.questionMode === 'listen') {
       modeLabel.textContent = '👂 듣고 알맞은 영어 단어 찾기';
+      step1.textContent = '① 🔊 버튼을 눌러 영어 발음을 잘 들어보세요!';
+      step2.textContent = '👇 ② 아래에서 소리에 맞는 영어 단어 카드를 골라 공격하세요!';
       listenEl.classList.remove('hidden');
       document.getElementById('q-listen-emoji').textContent = item.emoji;
       document.getElementById('q-listen-meaning').textContent = item.meaning;
@@ -1365,6 +1381,8 @@
       setTimeout(() => speakEnglish(item.word, 0.85), 250);
     } else {
       modeLabel.textContent = '📖 짧은 문장 읽기 챌린지';
+      step1.textContent = '① 단어를 하나씩 눌러 문장을 따라 읽어보세요!';
+      step2.textContent = '👇 ② 아래에서 문장의 알맞은 해석 카드를 골라 공격하세요!';
       sentenceEl.classList.remove('hidden');
       sentenceEl.innerHTML = item.chunks.map(word =>
         `<button type="button" class="phonics-tile px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold text-lg sm:text-xl">${word}</button>`
