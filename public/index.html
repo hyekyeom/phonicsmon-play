@@ -45,6 +45,11 @@
       40% { transform: translateX(36px) scale(1.12) rotate(6deg); }
       100% { transform: translateX(0) scale(1); }
     }
+    @keyframes lungeLeft {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(-36px) scale(1.12) rotate(-6deg); }
+      100% { transform: translateX(0) scale(1); }
+    }
     @keyframes hitShake {
       0%, 100% { transform: translateX(0); filter: brightness(1); }
       20% { transform: translateX(-10px) rotate(-6deg); filter: brightness(1.8); }
@@ -92,6 +97,7 @@
 
     .anim-float { animation: floatIdle 2.6s ease-in-out infinite; }
     .anim-lunge { animation: lungeRight 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-lunge-left { animation: lungeLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-hit { animation: hitShake 0.42s ease-in-out; }
     .anim-ball-throw { animation: ballThrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .anim-ball-wobble { animation: ballWobble 0.7s ease-in-out 2; }
@@ -280,16 +286,21 @@
           <div class="space-y-1.5">
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2">
               <div class="flex items-center justify-between text-xs font-bold">
-                <span id="b-partner-name" class="truncate">파이리노</span>
+                <span id="b-partner-name" class="truncate">파이리</span>
                 <span class="text-emerald-600 dark:text-emerald-400 tabular-nums">Lv.<span id="b-partner-lv">1</span></span>
               </div>
               <div class="mt-1 h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
                 <div id="b-partner-hp" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
               </div>
+              <div class="text-right text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">
+                HP <span id="b-partner-hp-text">100 / 100</span>
+              </div>
             </div>
             <div class="relative h-28 sm:h-32 flex items-center justify-center">
-              <div id="b-partner-art" class="w-24 h-24 sm:w-28 sm:h-28 anim-float"></div>
+              <div id="b-partner-art" class="w-24 h-24 sm:w-28 sm:h-28 anim-float transition-opacity duration-300"></div>
               <div id="b-pet-mini" class="hidden absolute bottom-1 left-1 w-10 h-10 rounded-full bg-[var(--background)] border border-amber-500/50 flex items-center justify-center p-1" title="장착된 펫"></div>
+              <!-- Partner Floating Damage -->
+              <div id="b-partner-damage-float" class="hidden absolute top-1 left-1/2 -translate-x-1/2 text-lg sm:text-xl font-black pointer-events-none whitespace-nowrap"></div>
             </div>
           </div>
 
@@ -449,6 +460,26 @@
           <button id="btn-go-shop-after" type="button"
             class="btn-press px-4 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] font-extrabold text-sm">
             🥚 알 뽑기
+          </button>
+        </div>
+      </div>
+
+      <!-- REAL BATTLE DEFEAT / POKEMON CENTER HEAL PANEL -->
+      <div id="panel-defeat" class="hidden bg-[var(--card)] border-2 border-rose-500/60 rounded-2xl p-5 text-center space-y-3.5 anim-pop">
+        <div class="text-3xl">🏥</div>
+        <h3 id="def-title" class="text-lg font-black text-rose-600 dark:text-rose-400">파이리가 쓰러졌어요!</h3>
+        <p id="def-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          야생 포켓몬이 도망쳤어요. 포켓몬센터에서 체력을 회복하고 다시 도전해 봐요!
+        </p>
+        <div id="def-review-box" class="rounded-xl bg-amber-500/15 border border-amber-500/30 p-3 text-xs font-bold text-amber-800 dark:text-amber-200"></div>
+        <div class="flex gap-2.5 pt-1">
+          <button id="btn-retry-battle" type="button"
+            class="btn-press flex-1 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm">
+            💖 포켓몬센터 회복 &amp; 다시 도전!
+          </button>
+          <button id="btn-defeat-home" type="button"
+            class="btn-press px-4 py-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] font-extrabold text-sm">
+            🗺️ 월드 맵
           </button>
         </div>
       </div>
@@ -1102,7 +1133,8 @@
     wrong:   () => { playTone(220, 0.14, 'sawtooth', 0.1); playTone(170, 0.18, 'sawtooth', 0.1, 0.12); },
     capture: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.16, 'triangle', 0.15, i * 0.1)); },
     crack:   () => { playTone(400, 0.06, 'square', 0.12); playTone(620, 0.08, 'triangle', 0.12, 0.05); },
-    mythic:  () => { [523, 659, 784, 988, 1046, 1318].forEach((f, i) => playTone(f, 0.2, 'triangle', 0.16, i * 0.09)); }
+    mythic:  () => { [523, 659, 784, 988, 1046, 1318].forEach((f, i) => playTone(f, 0.2, 'triangle', 0.16, i * 0.09)); },
+    defeat:  () => { [392, 349, 311, 261].forEach((f, i) => playTone(f, 0.18, 'sawtooth', 0.11, i * 0.13)); }
   };
 
   function speakEnglish(text, rate = 0.88) {
@@ -1277,12 +1309,14 @@
     rarityEl.textContent = battle.enemy.rarity;
     rarityEl.className = `text-xs font-extrabold px-1.5 py-0.5 rounded border shrink-0 ${RARITY_STYLES[battle.enemy.rarity]}`;
     document.getElementById('b-enemy-art').innerHTML = monsterSVG(battle.enemy.id);
+    document.getElementById('b-partner-art').classList.remove('opacity-35');
     document.getElementById('b-enemy-art').classList.remove('opacity-0');
     document.getElementById('b-pokeball-overlay').classList.add('hidden');
 
     updateBattleBars();
     document.getElementById('panel-capture').classList.add('hidden');
     document.getElementById('panel-victory').classList.add('hidden');
+    document.getElementById('panel-defeat').classList.add('hidden');
     document.getElementById('panel-question').classList.remove('hidden');
 
     setBattleLog(`야생 ${battle.enemy.name}이(가) 나타났다! 영어 단어를 읽어 공격하자!`);
@@ -1293,7 +1327,13 @@
     const ePct = Math.max(0, Math.round((battle.enemyHp / battle.enemyMaxHp) * 100));
     document.getElementById('b-enemy-hp').style.width = `${ePct}%`;
     document.getElementById('b-enemy-hp-text').textContent = `${Math.max(0, battle.enemyHp)} / ${battle.enemyMaxHp}`;
-    document.getElementById('b-partner-hp').style.width = `${Math.max(0, battle.partnerHp)}%`;
+
+    const pHp = Math.max(0, battle.partnerHp);
+    const pBar = document.getElementById('b-partner-hp');
+    pBar.style.width = `${pHp}%`;
+    pBar.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-rose-500');
+    pBar.classList.add(pHp > 50 ? 'bg-emerald-500' : pHp > 25 ? 'bg-amber-500' : 'bg-rose-500');
+    document.getElementById('b-partner-hp-text').textContent = `${pHp} / 100`;
   }
 
   function setBattleLog(msg) {
@@ -1525,15 +1565,37 @@
       if (clickedBtn) {
         clickedBtn.classList.add('border-rose-500', 'bg-rose-500/15');
       }
-      battle.partnerHp = Math.max(20, battle.partnerHp - 15);
+
+      const enemyDmg = battle.enemy.isBoss ? 30 : 25;
+      battle.partnerHp = Math.max(0, battle.partnerHp - enemyDmg);
+
+      // Animate enemy counter-attack lunge + partner hit shake + floating damage
+      const pArt = document.getElementById('b-partner-art');
+      const eArt = document.getElementById('b-enemy-art');
+      eArt.classList.remove('anim-float');
+      eArt.classList.add('anim-lunge-left');
+      pArt.classList.remove('anim-float');
+      pArt.classList.add('anim-hit');
+      showPartnerDamageFloat(`💥 -${enemyDmg}!`);
+
+      setTimeout(() => {
+        eArt.classList.remove('anim-lunge-left'); eArt.classList.add('anim-float');
+        pArt.classList.remove('anim-hit'); pArt.classList.add('anim-float');
+      }, 450);
+
       updateBattleBars();
       document.getElementById('q-tip-box').classList.remove('hidden');
-      setBattleLog(`아쉬워요! 힌트를 보고 다시 읽어볼까요? (${item.rule})`);
+      const partnerName = getPartnerInfo().name;
+      setBattleLog(`💥 야생 ${battle.enemy.name}의 반격! ${partnerName}이(가) ${enemyDmg} 데미지를 입었어요!`);
       speakEnglish(item.word, 0.72);
       saveState();
       updateHeader();
 
-      setTimeout(() => { battle.locked = false; }, 600);
+      if (battle.partnerHp <= 0) {
+        setTimeout(() => enterDefeatPhase(item), 750);
+      } else {
+        setTimeout(() => { battle.locked = false; }, 650);
+      }
     }
   }
 
@@ -1543,6 +1605,30 @@
     el.className = `absolute top-1 left-1/2 -translate-x-1/2 text-lg sm:text-xl font-black pointer-events-none whitespace-nowrap anim-dmg ${colorCls}`;
     el.classList.remove('hidden');
     setTimeout(() => el.classList.add('hidden'), 900);
+  }
+
+  function showPartnerDamageFloat(text) {
+    const el = document.getElementById('b-partner-damage-float');
+    el.textContent = text;
+    el.className = 'absolute top-1 left-1/2 -translate-x-1/2 text-lg sm:text-xl font-black pointer-events-none whitespace-nowrap anim-dmg text-rose-500';
+    el.classList.remove('hidden');
+    setTimeout(() => el.classList.add('hidden'), 900);
+  }
+
+  function enterDefeatPhase(missedItem) {
+    stopMicIfRunning();
+    SFX.defeat();
+    const partner = getPartnerInfo();
+    document.getElementById('b-partner-art').classList.add('opacity-35');
+    document.getElementById('panel-question').classList.add('hidden');
+    document.getElementById('panel-capture').classList.add('hidden');
+    document.getElementById('panel-defeat').classList.remove('hidden');
+    document.getElementById('def-title').textContent = `😵 ${partner.name}이(가) 쓰러졌어요!`;
+    document.getElementById('def-subtitle').textContent =
+      `야생 ${battle.enemy.name}이(가) 도망쳤어요. 포켓몬센터에서 체력을 회복하고 다시 도전해 볼까요?`;
+    document.getElementById('def-review-box').textContent =
+      `📖 복습 힌트: "${missedItem.word}" (${missedItem.meaning}) — ${missedItem.tip}`;
+    setBattleLog(`${partner.name}의 체력이 0이 되었어요! 포켓몬센터에서 회복하세요!`);
   }
 
   function enterCapturePhase() {
@@ -2184,6 +2270,14 @@
   document.getElementById('btn-go-shop-after').addEventListener('click', () => {
     SFX.tap();
     showView('eggs');
+  });
+  document.getElementById('btn-retry-battle').addEventListener('click', () => {
+    SFX.capture();
+    setupEncounter();
+  });
+  document.getElementById('btn-defeat-home').addEventListener('click', () => {
+    SFX.tap();
+    showView('worlds');
   });
 
   // Egg Tap & Hatch Buttons
