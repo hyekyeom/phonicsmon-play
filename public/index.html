@@ -459,7 +459,7 @@
           </button>
           <button id="btn-go-shop-after" type="button"
             class="btn-press px-4 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] font-extrabold text-sm">
-            🥚 알 뽑기
+            🔴 몬스터볼
           </button>
         </div>
       </div>
@@ -485,14 +485,14 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: ROBLOX EGG SHOP ==================== -->
+    <!-- ==================== VIEW 3: POKEBALL SHOP ==================== -->
     <section id="view-eggs" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h2 class="text-base font-extrabold">🥚 로블록스 스타일 펫 알 상점</h2>
+            <h2 class="text-base font-extrabold">🔴 몬스터볼 획득 상점</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              읽기 배틀로 모은 코인으로 알을 부화시켜 강력한 펫을 장착하세요!
+              배틀로 모은 코인으로 몬스터볼을 열어 새로운 포켓몬을 획득하고 장착하세요!
             </p>
           </div>
           <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-extrabold text-amber-700 dark:text-amber-300">
@@ -501,14 +501,14 @@
         </div>
       </div>
 
-      <!-- Egg Cards -->
-      <div id="egg-shop-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <!-- Pokéball Cards (4 iconic balls) -->
+      <div id="egg-shop-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <!-- Populated by JS -->
       </div>
 
-      <!-- Interactive Hatching Stage -->
+      <!-- Interactive Pokéball Opening Stage -->
       <div id="egg-hatch-stage" class="hidden bg-[var(--card)] border-2 border-amber-500/50 rounded-2xl p-6 text-center space-y-4 anim-pop">
-        <div id="hatch-prompt" class="text-base font-extrabold">알을 3번 톡톡 두드려 부화시키세요! (남은 터치: 3)</div>
+        <div id="hatch-prompt" class="text-base font-extrabold">몬스터볼을 3번 톡톡 눌러 열어보세요! (남은 터치: 3)</div>
         <button id="btn-tap-egg" type="button" class="btn-press mx-auto block p-3 rounded-3xl focus:outline-none">
           <div id="hatch-egg-svg" class="w-32 h-32 mx-auto"></div>
         </button>
@@ -653,8 +653,8 @@
         <span class="text-xs font-extrabold mt-0.5">모험 월드</span>
       </button>
       <button data-nav="eggs" class="nav-btn btn-press flex flex-col items-center justify-center py-1.5 rounded-xl text-[var(--muted-foreground)]">
-        <span class="text-lg leading-none">🥚</span>
-        <span class="text-xs font-extrabold mt-0.5">알 부화</span>
+        <span class="text-lg leading-none">🔴</span>
+        <span class="text-xs font-extrabold mt-0.5">몬스터볼 획득</span>
       </button>
       <button data-nav="dex" class="nav-btn btn-press flex flex-col items-center justify-center py-1.5 rounded-xl text-[var(--muted-foreground)]">
         <span class="text-lg leading-none">📖</span>
@@ -686,55 +686,55 @@
     { id: 'bulba_3',      dex: 3,    name: '이상해꽃',   rarity: 'LEGENDARY', world: null,      isStarter: true, hint: '이상해씨 Lv.6 진화' },
 
     // Volcano Wild & Bosses (12)
-    { id: 'magmacrab',    dex: 58,   name: '가디',       rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'vulpix',       dex: 37,   name: '식스테일',   rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'cyndaquil',    dex: 155,  name: '브케인',     rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'torchic',      dex: 255,  name: '아차모',     rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'chimchar',     dex: 390,  name: '불꽃숭이',   rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'scorbunny',    dex: 813,  name: '염버니',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'fuecoco',      dex: 909,  name: '뜨아거',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'flareon',      dex: 136,  name: '부스터',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
-    { id: 'ninetales',    dex: 38,   name: '나인테일',   rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 알 부화' },
+    { id: 'magmacrab',    dex: 58,   name: '가디',       rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'vulpix',       dex: 37,   name: '식스테일',   rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'cyndaquil',    dex: 155,  name: '브케인',     rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'torchic',      dex: 255,  name: '아차모',     rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'chimchar',     dex: 390,  name: '불꽃숭이',   rarity: 'COMMON',    world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'scorbunny',    dex: 813,  name: '염버니',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'fuecoco',      dex: 909,  name: '뜨아거',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'flareon',      dex: 136,  name: '부스터',     rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 몬스터볼' },
+    { id: 'ninetales',    dex: 38,   name: '나인테일',   rarity: 'RARE',      world: 'volcano', hint: '불의 화산 / 몬스터볼' },
     { id: 'arcanine',     dex: 59,   name: '윈디',       rarity: 'EPIC',      world: 'volcano', isBoss: true, hint: '불의 화산 보스 / 알' },
     { id: 'cinderace',    dex: 815,  name: '에이스번',   rarity: 'EPIC',      world: 'volcano', isBoss: true, hint: '불의 화산 보스 / 알' },
     { id: 'shadowknight', dex: 94,   name: '팬텀',       rarity: 'EPIC',      world: 'volcano', isBoss: true, hint: '불의 화산 보스 / 알' },
 
     // Thunder Base Wild & Bosses (11)
-    { id: 'magnemite',    dex: 81,   name: '코일',       rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 알 부화' },
-    { id: 'mareep',       dex: 179,  name: '메리프',     rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 알 부화' },
-    { id: 'shinx',        dex: 403,  name: '꼬링크',     rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 알 부화' },
-    { id: 'sparkowl',     dex: 133,  name: '이브이',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
-    { id: 'jolteon',      dex: 135,  name: '쥬피썬더',   rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
-    { id: 'dedenne',      dex: 702,  name: '데덴네',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
-    { id: 'luxray',       dex: 405,  name: '렌트라',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 알 부화' },
+    { id: 'magnemite',    dex: 81,   name: '코일',       rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 몬스터볼' },
+    { id: 'mareep',       dex: 179,  name: '메리프',     rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 몬스터볼' },
+    { id: 'shinx',        dex: 403,  name: '꼬링크',     rarity: 'COMMON',    world: 'thunder', hint: '번개 기지 / 몬스터볼' },
+    { id: 'sparkowl',     dex: 133,  name: '이브이',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 몬스터볼' },
+    { id: 'jolteon',      dex: 135,  name: '쥬피썬더',   rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 몬스터볼' },
+    { id: 'dedenne',      dex: 702,  name: '데덴네',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 몬스터볼' },
+    { id: 'luxray',       dex: 405,  name: '렌트라',     rarity: 'RARE',      world: 'thunder', hint: '번개 기지 / 몬스터볼' },
     { id: 'magnezone',    dex: 462,  name: '자포코일',   rarity: 'EPIC',      world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
     { id: 'electivire',   dex: 466,  name: '에레키블',   rarity: 'EPIC',      world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
     { id: 'zeraora',      dex: 807,  name: '제라오라',   rarity: 'LEGENDARY', world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
     { id: 'cyberrex',     dex: 448,  name: '루카리오',   rarity: 'LEGENDARY', world: 'thunder', isBoss: true, hint: '번개 기지 보스 / 알' },
 
     // Forest Wild & Bosses (12)
-    { id: 'caterpie',     dex: 10,   name: '캐터피',     rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'treecko',      dex: 252,  name: '나무지기',   rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'rowlet',       dex: 722,  name: '나몰빼미',   rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'sprigatito',   dex: 906,  name: '나오하',     rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'froakie',      dex: 656,  name: '개구마르',   rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'piplup',       dex: 393,  name: '팽도리',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'astrocub',     dex: 143,  name: '잠만보',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'vaporeon',     dex: 134,  name: '샤미드',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
-    { id: 'leafeon',      dex: 470,  name: '리피아',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 알 부화' },
+    { id: 'caterpie',     dex: 10,   name: '캐터피',     rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'treecko',      dex: 252,  name: '나무지기',   rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'rowlet',       dex: 722,  name: '나몰빼미',   rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'sprigatito',   dex: 906,  name: '나오하',     rarity: 'COMMON',    world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'froakie',      dex: 656,  name: '개구마르',   rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'piplup',       dex: 393,  name: '팽도리',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'astrocub',     dex: 143,  name: '잠만보',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'vaporeon',     dex: 134,  name: '샤미드',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
+    { id: 'leafeon',      dex: 470,  name: '리피아',     rarity: 'RARE',      world: 'forest',  hint: '풀의 숲 / 몬스터볼' },
     { id: 'sceptile',     dex: 254,  name: '나무킹',     rarity: 'EPIC',      world: 'forest',  isBoss: true, hint: '풀의 숲 보스 / 알' },
     { id: 'greninja',     dex: 658,  name: '개굴닌자',   rarity: 'EPIC',      world: 'forest',  isBoss: true, hint: '풀의 숲 보스 / 알' },
     { id: 'dragonite',    dex: 149,  name: '망나뇽',     rarity: 'EPIC',      world: 'forest',  isBoss: true, hint: '풀의 숲 보스 / 알' },
 
     // Legend Castle & Mythics (13)
-    { id: 'garchomp',     dex: 445,  name: '한카리아스', rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 알 부화' },
-    { id: 'tyranitar',    dex: 248,  name: '마기라스',   rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 알 부화' },
-    { id: 'metagross',    dex: 376,  name: '메타그로스', rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 알 부화' },
-    { id: 'articuno',     dex: 144,  name: '프리져',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
-    { id: 'zapdos',       dex: 145,  name: '썬더',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
-    { id: 'moltres',      dex: 146,  name: '파이어',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
-    { id: 'mewtwo',       dex: 150,  name: '뮤츠',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
-    { id: 'lugia',        dex: 249,  name: '루기아',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 알 부화' },
+    { id: 'garchomp',     dex: 445,  name: '한카리아스', rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 몬스터볼' },
+    { id: 'tyranitar',    dex: 248,  name: '마기라스',   rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 몬스터볼' },
+    { id: 'metagross',    dex: 376,  name: '메타그로스', rarity: 'EPIC',      world: 'castle',  hint: '전설의 성 / 몬스터볼' },
+    { id: 'articuno',     dex: 144,  name: '프리져',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
+    { id: 'zapdos',       dex: 145,  name: '썬더',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
+    { id: 'moltres',      dex: 146,  name: '파이어',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
+    { id: 'mewtwo',       dex: 150,  name: '뮤츠',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
+    { id: 'lugia',        dex: 249,  name: '루기아',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
     { id: 'mew',          dex: 151,  name: '뮤',         rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
     { id: 'mythicdragon', dex: 384,  name: '레쿠쟈',     rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
     { id: 'arceus',       dex: 493,  name: '아르세우스', rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
@@ -941,26 +941,62 @@
     return arts[id] || arts.leafhopper;
   }
 
-  function eggSVG(tier, cracks = 0) {
-    const colors = {
-      normal: { body: '#f8fafc', spots: '#34d399', ring: '#10b981' },
-      rare:   { body: '#e0f2fe', spots: '#0ea5e9', ring: '#0284c7' },
-      legend: { body: '#fef3c7', spots: '#f59e0b', ring: '#d97706' }
-    }[tier] || { body: '#f8fafc', spots: '#34d399', ring: '#10b981' };
+  function eggSVG(tier, clicks = 0) {
+    const coreGlow = clicks >= 2 ? '#10b981' : clicks >= 1 ? '#f59e0b' : '#ffffff';
+    const ringGlow = clicks >= 1 ? 'filter="drop-shadow(0 0 6px rgba(245,158,11,0.75))"' : '';
 
-    const crackPath = cracks >= 1
-      ? `<path d="M36 42 L46 50 L41 58 L54 64 ${cracks >= 2 ? 'L48 74 L62 66' : ''}" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`
-      : '';
-
-    return `<svg viewBox="0 0 100 100" class="w-full h-full">
-      <ellipse cx="50" cy="90" rx="24" ry="6" fill="rgba(0,0,0,0.16)"/>
-      <path d="M50 12 C72 12 82 44 82 64 C82 80 68 88 50 88 C32 88 18 80 18 64 C18 44 28 12 50 12 Z"
-        fill="${colors.body}" stroke="#1e293b" stroke-width="4"/>
-      <circle cx="36" cy="40" r="8" fill="${colors.spots}" opacity="0.85"/>
-      <circle cx="64" cy="54" r="10" fill="${colors.spots}" opacity="0.85"/>
-      <circle cx="42" cy="70" r="6" fill="${colors.ring}" opacity="0.8"/>
-      <ellipse cx="38" cy="28" rx="5" ry="9" transform="rotate(-18 38 28)" fill="#ffffff" opacity="0.65"/>
-      ${crackPath}
+    if (tier === 'great') {
+      // 수퍼볼 (Great Ball: blue top + crimson side fins)
+      return `<svg viewBox="0 0 100 100" class="w-full h-full" ${ringGlow}>
+        <ellipse cx="50" cy="91" rx="26" ry="5" fill="rgba(0,0,0,0.16)"/>
+        <circle cx="50" cy="50" r="40" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+        <path d="M10 50 A40 40 0 0 1 90 50 Z" fill="#2563eb" stroke="#1e293b" stroke-width="4.5"/>
+        <path d="M20 26 L38 38 L31 45 L15 35 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M80 26 L62 38 L69 45 L85 35 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="10" y1="50" x2="90" y2="50" stroke="#1e293b" stroke-width="7"/>
+        <circle cx="50" cy="50" r="13" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+        <circle cx="50" cy="50" r="6" fill="${coreGlow}" stroke="#1e293b" stroke-width="2"/>
+        <ellipse cx="36" cy="24" rx="7" ry="4" transform="rotate(-25 36 24)" fill="#ffffff" opacity="0.45"/>
+      </svg>`;
+    }
+    if (tier === 'ultra') {
+      // 하이퍼볼 (Ultra Ball: dark charcoal top + iconic golden H band)
+      return `<svg viewBox="0 0 100 100" class="w-full h-full" ${ringGlow}>
+        <ellipse cx="50" cy="91" rx="26" ry="5" fill="rgba(0,0,0,0.18)"/>
+        <circle cx="50" cy="50" r="40" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+        <path d="M10 50 A40 40 0 0 1 90 50 Z" fill="#334155" stroke="#1e293b" stroke-width="4.5"/>
+        <path d="M28 17 L37 13 L37 46 L28 46 Z" fill="#facc15"/>
+        <path d="M63 13 L72 17 L72 46 L63 46 Z" fill="#facc15"/>
+        <rect x="34" y="21" width="32" height="9" rx="2" fill="#facc15"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#1e293b" stroke-width="4.5"/>
+        <line x1="10" y1="50" x2="90" y2="50" stroke="#1e293b" stroke-width="7"/>
+        <circle cx="50" cy="50" r="13" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+        <circle cx="50" cy="50" r="6" fill="${coreGlow}" stroke="#1e293b" stroke-width="2"/>
+      </svg>`;
+    }
+    if (tier === 'master') {
+      // 마스터볼 (Master Ball: purple top + magenta side bumps + white M)
+      return `<svg viewBox="0 0 100 100" class="w-full h-full" ${ringGlow}>
+        <ellipse cx="50" cy="91" rx="26" ry="5" fill="rgba(0,0,0,0.2)"/>
+        <circle cx="50" cy="50" r="40" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+        <path d="M10 50 A40 40 0 0 1 90 50 Z" fill="#7e22ce" stroke="#1e293b" stroke-width="4.5"/>
+        <ellipse cx="26" cy="30" rx="10" ry="7" transform="rotate(-32 26 30)" fill="#ec4899" stroke="#1e293b" stroke-width="2"/>
+        <ellipse cx="74" cy="30" rx="10" ry="7" transform="rotate(32 74 30)" fill="#ec4899" stroke="#1e293b" stroke-width="2"/>
+        <path d="M39 36 L43 22 L50 31 L57 22 L61 36" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="10" y1="50" x2="90" y2="50" stroke="#1e293b" stroke-width="7"/>
+        <circle cx="50" cy="50" r="13" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+        <circle cx="50" cy="50" r="6" fill="${coreGlow}" stroke="#1e293b" stroke-width="2"/>
+      </svg>`;
+    }
+    // 몬스터볼 (Poké Ball: classic red & white)
+    return `<svg viewBox="0 0 100 100" class="w-full h-full" ${ringGlow}>
+      <ellipse cx="50" cy="91" rx="26" ry="5" fill="rgba(0,0,0,0.16)"/>
+      <circle cx="50" cy="50" r="40" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+      <path d="M10 50 A40 40 0 0 1 90 50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="4.5"/>
+      <line x1="10" y1="50" x2="90" y2="50" stroke="#1e293b" stroke-width="7"/>
+      <circle cx="50" cy="50" r="13" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+      <circle cx="50" cy="50" r="6" fill="${coreGlow}" stroke="#1e293b" stroke-width="2"/>
+      <ellipse cx="34" cy="25" rx="8" ry="4.5" transform="rotate(-28 34 25)" fill="#ffffff" opacity="0.45"/>
     </svg>`;
   }
 
@@ -1108,19 +1144,24 @@
 
   const EGG_TIERS = [
     {
-      id: 'normal', name: '초원 일반 알', cost: 50,
+      id: 'poke', name: '몬스터볼', cost: 50,
       desc: '커먼 60% · 레어 30% · 에픽 9% · 전설 1%',
       weights: { COMMON: 60, RARE: 30, EPIC: 9, LEGENDARY: 1, MYTHIC: 0 }
     },
     {
-      id: 'rare', name: '스카이 레어 알', cost: 120,
+      id: 'great', name: '수퍼볼', cost: 120,
       desc: '레어 50% · 에픽 35% · 전설 12% · 신화 3%',
       weights: { COMMON: 0, RARE: 50, EPIC: 35, LEGENDARY: 12, MYTHIC: 3 }
     },
     {
-      id: 'legend', name: '황금 전설 알', cost: 250,
+      id: 'ultra', name: '하이퍼볼', cost: 250,
       desc: '에픽 45% · 전설 40% · 신화 15%',
       weights: { COMMON: 0, RARE: 0, EPIC: 45, LEGENDARY: 40, MYTHIC: 15 }
+    },
+    {
+      id: 'master', name: '마스터볼', cost: 500,
+      desc: '전설 55% · 신화 45% (전설·신화 확정!)',
+      weights: { COMMON: 0, RARE: 0, EPIC: 0, LEGENDARY: 55, MYTHIC: 45 }
     }
   ];
 
@@ -1985,8 +2026,8 @@
             <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${egg.desc}</div>
           </div>
           <button type="button" data-buy-egg="${egg.id}"
-            class="btn-press w-full py-2.5 rounded-xl font-extrabold text-xs ${canBuy ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] opacity-60'}">
-            🪙 ${egg.cost} 코인으로 뽑기
+            class="btn-press w-full py-2.5 rounded-xl font-extrabold text-xs ${canBuy ? 'bg-rose-500 hover:bg-rose-600 text-white' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] opacity-60'}">
+            🪙 ${egg.cost} 코인 획득
           </button>
         </div>
       `;
@@ -2021,7 +2062,7 @@
       if (r <= 0) { rarity = k; break; }
     }
     const pool = PET_POOL[rarity] || PET_POOL.COMMON;
-    const pet = { ...pool[Math.floor(Math.random() * pool.length)], source: '알 부화' };
+    const pet = { ...pool[Math.floor(Math.random() * pool.length)], source: '몬스터볼' };
 
     hatchState.activeTier = tierId;
     hatchState.tapsLeft = 3;
@@ -2032,7 +2073,7 @@
     document.getElementById('hatch-result').classList.add('hidden');
     document.getElementById('btn-tap-egg').classList.remove('hidden');
     document.getElementById('hatch-prompt').classList.remove('hidden');
-    document.getElementById('hatch-prompt').textContent = '알을 3번 톡톡 두드려 부화시키세요! (남은 터치: 3)';
+    document.getElementById('hatch-prompt').textContent = `${tier.name}을 3번 톡톡 눌러 열어보세요! (남은 터치: 3)`;
     document.getElementById('hatch-egg-svg').innerHTML = eggSVG(tierId, 0);
     stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     SFX.tap();
@@ -2050,9 +2091,9 @@
 
     if (hatchState.tapsLeft > 0) {
       svgWrap.innerHTML = eggSVG(hatchState.activeTier, 3 - hatchState.tapsLeft);
-      document.getElementById('hatch-prompt').textContent = `쩌적! 금이 가고 있어요! (남은 터치: ${hatchState.tapsLeft})`;
+      document.getElementById('hatch-prompt').textContent = `흔들흔들! 볼이 반짝이고 있어요! (남은 터치: ${hatchState.tapsLeft})`;
     } else {
-      // Hatched!
+      // Opened!
       const pet = hatchState.rolledPet;
       const exists = state.collection.some(m => m.id === pet.id);
       if (!exists) state.collection.push(pet);
@@ -2069,7 +2110,7 @@
       badge.className = `inline-block px-3.5 py-1 rounded-full text-xs font-black tracking-wider border ${RARITY_STYLES[pet.rarity]}`;
 
       document.getElementById('hatch-pet-art').innerHTML = monsterSVG(pet.id);
-      document.getElementById('hatch-pet-name').textContent = exists ? `${pet.name} (중복 보너스 +20 코인!)` : `${pet.name} 탄생!`;
+      document.getElementById('hatch-pet-name').textContent = exists ? `${pet.name} 획득! (중복 보너스 +20 코인!)` : `🎉 ${pet.name} 획득!`;
       document.getElementById('hatch-pet-buff').textContent = `장착 효과: 공격력 +${pet.atkBonus} · 코인 +${pet.coinBonus}%`;
 
       if (exists) {
