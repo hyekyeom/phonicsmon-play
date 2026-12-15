@@ -342,10 +342,10 @@
         </div>
       </div>
 
-      <!-- CAPTURE PHASE PANEL (Shown when enemy HP <= 30% or 0) -->
+      <!-- CAPTURE PHASE PANEL (Shown when enemy HP reaches 0) -->
       <div id="panel-capture" class="hidden bg-[var(--card)] border-2 border-amber-500/60 rounded-2xl p-4 text-center space-y-3 anim-pop">
         <div class="text-base sm:text-lg font-extrabold">
-          ⚡ 야생 <span id="cap-monster-name">몬스터</span>가 약해졌어요!
+          💥 야생 <span id="cap-monster-name">몬스터</span>의 체력이 0이 되었어요!
         </div>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
           몬스터볼을 던져 내 파닉스몬 도감에 포획하세요!
@@ -1278,7 +1278,8 @@
     const monTemplate = w.monsters[battle.stageIdx % w.monsters.length];
     const isBoss = Boolean(monTemplate.isBoss) || battle.isWeaknessMode;
     battle.enemy = { ...monTemplate, isBoss };
-    battle.enemyMaxHp = isBoss ? 140 : 100;
+    const hpByRarity = { COMMON: 100, RARE: 140, EPIC: 200, LEGENDARY: 260, MYTHIC: 320 };
+    battle.enemyMaxHp = (hpByRarity[monTemplate.rarity] || 120) + (isBoss && monTemplate.rarity === 'COMMON' ? 40 : 0);
     battle.enemyHp = battle.enemyMaxHp;
     battle.partnerHp = 100;
     battle.locked = false;
@@ -1549,9 +1550,9 @@
       saveState();
       updateHeader();
 
-      // Ready for Pokéball capture if HP <= 30%
+      // Ready for Pokéball capture ONLY when enemy HP reaches 0
       setTimeout(() => {
-        if (battle.enemyHp <= Math.round(battle.enemyMaxHp * 0.3)) {
+        if (battle.enemyHp <= 0) {
           enterCapturePhase();
         } else {
           nextQuestion();
