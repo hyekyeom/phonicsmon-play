@@ -2116,26 +2116,78 @@
     });
   }
 
+  const ALL_DEX_POKEMON = [
+    { id: 'pyrodino_1',   dex: 4,   name: '파이리',   rarity: 'RARE',      hint: '파트너 / 불의 화산' },
+    { id: 'pyrodino_2',   dex: 5,   name: '리자드',   rarity: 'EPIC',      hint: '파이리 Lv.3 진화' },
+    { id: 'pyrodino_3',   dex: 6,   name: '리자몽',   rarity: 'LEGENDARY', hint: '파이리 Lv.6 진화' },
+    { id: 'voltkid_1',    dex: 172, name: '피츄',     rarity: 'RARE',      hint: '파트너 선택' },
+    { id: 'voltkid_2',    dex: 25,  name: '피카츄',   rarity: 'RARE',      hint: '피츄 Lv.3 / 번개 기지' },
+    { id: 'voltkid_3',    dex: 26,  name: '라이츄',   rarity: 'LEGENDARY', hint: '피츄 Lv.6 진화' },
+    { id: 'aquafin_1',    dex: 7,   name: '꼬부기',   rarity: 'RARE',      hint: '파트너 선택' },
+    { id: 'aquafin_2',    dex: 8,   name: '어니부기', rarity: 'EPIC',      hint: '꼬부기 Lv.3 진화' },
+    { id: 'aquafin_3',    dex: 9,   name: '거북왕',   rarity: 'LEGENDARY', hint: '꼬부기 Lv.6 진화' },
+    { id: 'bulba_1',      dex: 1,   name: '이상해씨', rarity: 'COMMON',    hint: '파트너 / 풀의 숲' },
+    { id: 'bulba_2',      dex: 2,   name: '이상해풀', rarity: 'EPIC',      hint: '이상해씨 Lv.3 진화' },
+    { id: 'bulba_3',      dex: 3,   name: '이상해꽃', rarity: 'LEGENDARY', hint: '이상해씨 Lv.6 진화' },
+    { id: 'magmacrab',    dex: 58,  name: '가디',     rarity: 'COMMON',    hint: '불의 화산 / 알 부화' },
+    { id: 'sparkowl',     dex: 133, name: '이브이',   rarity: 'RARE',      hint: '번개 기지 / 알 부화' },
+    { id: 'astrocub',     dex: 143, name: '잠만보',   rarity: 'RARE',      hint: '풀의 숲 / 알 부화' },
+    { id: 'shadowknight', dex: 94,  name: '팬텀',     rarity: 'EPIC',      hint: '불의 화산 보스 / 알' },
+    { id: 'greninja',     dex: 658, name: '개굴닌자', rarity: 'EPIC',      hint: '풀의 숲 보스 / 알' },
+    { id: 'dragonite',    dex: 149, name: '망나뇽',   rarity: 'EPIC',      hint: '전설의 성 / 알 부화' },
+    { id: 'cyberrex',     dex: 448, name: '루카리오', rarity: 'LEGENDARY', hint: '번개 기지 보스 / 알' },
+    { id: 'mewtwo',       dex: 150, name: '뮤츠',     rarity: 'LEGENDARY', hint: '전설의 성 / 알 부화' },
+    { id: 'mythicdragon', dex: 384, name: '레쿠쟈',   rarity: 'MYTHIC',    hint: '전설의 성 보스 / 알' }
+  ];
+
+  function findOwnedEntry(dexEntry) {
+    return state.collection.find(m =>
+      m.id === dexEntry.id || (POKEMON_META[m.id] && POKEMON_META[m.id].dex === dexEntry.dex)
+    ) || null;
+  }
+
   function renderDex() {
-    document.getElementById('dex-count-mon').textContent = state.collection.length;
+    const ownedCount = ALL_DEX_POKEMON.filter(entry => Boolean(findOwnedEntry(entry))).length;
+    document.getElementById('dex-count-mon').textContent = `${ownedCount} / ${ALL_DEX_POKEMON.length}`;
     const learnedWords = Object.entries(state.wordStats);
     document.getElementById('dex-count-words').textContent = learnedWords.length;
 
-    // Monsters & Pets grid
+    // Full Pokédex Grid (Owned = full color + equippable, Uncaught = silhouette + '?')
     const mGrid = document.getElementById('dex-monsters-grid');
-    mGrid.innerHTML = state.collection.map(m => {
-      const isEquipped = state.equippedPetId === m.id;
+    mGrid.innerHTML = ALL_DEX_POKEMON.map((entry, idx) => {
+      const owned = findOwnedEntry(entry);
+      const numLabel = `No.${String(idx + 1).padStart(2, '0')}`;
+
+      if (owned) {
+        const isEquipped = state.equippedPetId === owned.id;
+        return `
+          <button type="button" data-equip-pet="${owned.id}"
+            class="btn-press bg-[var(--card)] border-2 ${isEquipped ? 'border-emerald-500 bg-emerald-500/5' : 'border-[var(--border)]'} rounded-2xl p-3 flex flex-col items-center text-center gap-1.5">
+            <div class="w-full flex items-center justify-between gap-1">
+              <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">${numLabel}</span>
+              <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-full border ${RARITY_STYLES[entry.rarity]}">${entry.rarity}</span>
+            </div>
+            <div class="w-16 h-16">${monsterSVG(entry.id)}</div>
+            <div class="text-xs sm:text-sm font-extrabold truncate w-full">${entry.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">공격+${owned.atkBonus} · 코인+${owned.coinBonus}%</div>
+            <span class="text-xs font-extrabold ${isEquipped ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--muted-foreground)]'}">
+              ${isEquipped ? '✅ 장착 중' : '터치해 장착'}
+            </span>
+          </button>
+        `;
+      }
+
       return `
-        <button type="button" data-equip-pet="${m.id}"
-          class="btn-press bg-[var(--card)] border-2 ${isEquipped ? 'border-emerald-500' : 'border-[var(--border)]'} rounded-2xl p-3 flex flex-col items-center text-center gap-1.5">
-          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full border ${RARITY_STYLES[m.rarity]}">${m.rarity}</span>
-          <div class="w-16 h-16">${monsterSVG(m.id)}</div>
-          <div class="text-xs sm:text-sm font-extrabold truncate w-full">${m.name}</div>
-          <div class="text-xs text-[var(--muted-foreground)]">공격+${m.atkBonus} · 코인+${m.coinBonus}%</div>
-          <span class="text-xs font-extrabold ${isEquipped ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--muted-foreground)]'}">
-            ${isEquipped ? '✅ 장착 중' : '터치해 장착'}
-          </span>
-        </button>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 opacity-80">
+          <div class="w-full flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">${numLabel}</span>
+            <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-full border ${RARITY_STYLES[entry.rarity]}">${entry.rarity}</span>
+          </div>
+          <div class="w-16 h-16 poke-silhouette">${monsterSVG(entry.id)}</div>
+          <div class="text-sm font-black text-[var(--muted-foreground)]">?</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate w-full">🔒 ${entry.hint}</div>
+          <span class="text-xs font-bold text-[var(--muted-foreground)]">미포획</span>
+        </div>
       `;
     }).join('');
 
