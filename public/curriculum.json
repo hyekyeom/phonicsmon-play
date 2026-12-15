@@ -1360,6 +1360,87 @@
           "호수까지 자전거를 타요",
           "집에서 케이크를 만들어요"
         ]
+      },
+      {
+        "word": "The big fox can jump.",
+        "chunks": [
+          "The",
+          "big",
+          "fox",
+          "can",
+          "jump."
+        ],
+        "meaning": "큰 여우가 점프할 수 있어요",
+        "emoji": "🦊🦘",
+        "rule": "문장 읽기",
+        "tip": "big(큰) + fox(여우) + jump(점프하다)!",
+        "distractors": [
+          "작은 고양이가 자고 있어요",
+          "오리가 수영을 해요",
+          "강아지가 공원에 있어요"
+        ]
+      },
+      {
+        "word": "I see a star at night.",
+        "chunks": [
+          "I",
+          "see",
+          "a",
+          "star",
+          "at",
+          "night."
+        ],
+        "meaning": "밤에 별을 보아요",
+        "emoji": "⭐🌙",
+        "rule": "문장 읽기",
+        "tip": "see(보다) + star(별) + at night(밤에)!",
+        "distractors": [
+          "아침에 케이크를 먹어요",
+          "호수에서 자전거를 타요",
+          "가게에서 물고기를 사요"
+        ]
+      },
+      {
+        "word": "My red hat is in the box.",
+        "chunks": [
+          "My",
+          "red",
+          "hat",
+          "is",
+          "in",
+          "the",
+          "box."
+        ],
+        "meaning": "내 빨간 모자가 상자 안에 있어요",
+        "emoji": "🎩📦",
+        "rule": "단모음 문장",
+        "tip": "red hat(빨간 모자) + in the box(상자 안에)!",
+        "distractors": [
+          "파란 배가 바다에 있어요",
+          "왕이 반지를 가졌어요",
+          "개구리가 노래해요"
+        ]
+      },
+      {
+        "word": "The cute bug is on a leaf.",
+        "chunks": [
+          "The",
+          "cute",
+          "bug",
+          "is",
+          "on",
+          "a",
+          "leaf."
+        ],
+        "meaning": "귀여운 벌레가 나뭇잎 위에 있어요",
+        "emoji": "🐞🍃",
+        "rule": "문장 읽기",
+        "tip": "bug(벌레) + on a leaf(나뭇잎 위에)!",
+        "distractors": [
+          "큰 상어가 수영을 해요",
+          "집에서 게임을 해요",
+          "여우가 상자 안에 있어요"
+        ]
       }
     ]
   },
@@ -2752,6 +2833,123 @@
           "뜨거운 태양 (hot sun)",
           "하얀 구름 (white cloud)",
           "작은 새 (bird)"
+        ]
+      },
+      {
+        "word": "A brave trainer walks into the cave. He finds a glowing blue stone.",
+        "chunks": [
+          "A",
+          "brave",
+          "trainer",
+          "walks",
+          "into",
+          "the",
+          "cave.",
+          "He",
+          "finds",
+          "a",
+          "glowing",
+          "blue",
+          "stone."
+        ],
+        "question": "❓ 용감한 트레이너는 동굴에서 무엇을 발견했나요?",
+        "meaning": "빛나는 파란 돌 (blue stone)",
+        "emoji": "💎",
+        "rule": "포켓몬 스토리",
+        "tip": "finds a glowing blue stone → 빛나는 파란 돌!",
+        "distractors": [
+          "황금 열쇠 (gold key)",
+          "빨간 사과 (red apple)",
+          "커다란 케이크 (big cake)"
+        ]
+      },
+      {
+        "word": "Pikachu is hungry after the battle. Its friend gives it a sweet red berry.",
+        "chunks": [
+          "Pikachu",
+          "is",
+          "hungry",
+          "after",
+          "the",
+          "battle.",
+          "Its",
+          "friend",
+          "gives",
+          "it",
+          "a",
+          "sweet",
+          "red",
+          "berry."
+        ],
+        "question": "❓ 배틀 후 배고픈 피카츄에게 친구가 준 것은?",
+        "meaning": "달콤한 빨간 나무열매 (red berry)",
+        "emoji": "🍓",
+        "rule": "포켓몬 스토리",
+        "tip": "gives it a sweet red berry → 달콤한 빨간 나무열매!",
+        "distractors": [
+          "차가운 물 (cold water)",
+          "큰 뼈다귀 (big bone)",
+          "초록 모자 (green hat)"
+        ]
+      },
+      {
+        "word": "A small turtle wants to cross the river. A strong duck helps it swim safely.",
+        "chunks": [
+          "A",
+          "small",
+          "turtle",
+          "wants",
+          "to",
+          "cross",
+          "the",
+          "river.",
+          "A",
+          "strong",
+          "duck",
+          "helps",
+          "it",
+          "swim",
+          "safely."
+        ],
+        "question": "❓ 작은 거북이가 강을 건너도록 도와준 친구는?",
+        "meaning": "힘센 오리 (strong duck)",
+        "emoji": "🦆",
+        "rule": "우정 스토리",
+        "tip": "A strong duck helps it swim safely → 힘센 오리!",
+        "distractors": [
+          "빠른 여우 (fast fox)",
+          "졸린 곰 (sleepy bear)",
+          "하얀 고래 (white whale)"
+        ]
+      },
+      {
+        "word": "Today is a sunny day. Two friends fly a bright kite at the green park.",
+        "chunks": [
+          "Today",
+          "is",
+          "a",
+          "sunny",
+          "day.",
+          "Two",
+          "friends",
+          "fly",
+          "a",
+          "bright",
+          "kite",
+          "at",
+          "the",
+          "green",
+          "park."
+        ],
+        "question": "❓ 두 친구는 공원에서 무엇을 하고 있나요?",
+        "meaning": "밝은 연을 날리고 있어요",
+        "emoji": "🪁",
+        "rule": "일상 스토리",
+        "tip": "fly a bright kite at the green park → 공원에서 연 날리기!",
+        "distractors": [
+          "눈사람을 만들고 있어요",
+          "배를 타고 있어요",
+          "만화책을 읽고 있어요"
         ]
       }
     ]

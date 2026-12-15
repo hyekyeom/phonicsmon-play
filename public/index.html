@@ -242,21 +242,58 @@
         </div>
       </div>
 
-      <!-- Gym Badges Showcase (10 Worlds) -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs sm:text-sm font-extrabold">🏅 파닉스 체육관 배지 (80% 마스터 시 획득)</span>
-          <span id="home-badge-count" class="text-xs font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0 / 10</span>
+      <!-- Regional League Selector + 100% Exclusive Master Reward + 3-Tier Gym Badges -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
+        <!-- 9 Region League Tabs -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-extrabold">🗺️ 지방 리그 투어</span>
+            <span id="home-league-subtitle" class="text-xs font-bold text-[var(--muted-foreground)] truncate">관동 리그 · 초2 핵심 파닉스</span>
+          </div>
+          <div id="home-league-tabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <!-- Populated by JS -->
+          </div>
         </div>
-        <div id="home-badge-case" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-          <!-- Populated by JS -->
+
+        <!-- Exclusive 100% Region Master Pokémon Reward Banner -->
+        <div id="home-region-reward" class="rounded-2xl bg-[var(--background)] border-2 border-fuchsia-500/35 p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="reward-poke-art" class="w-14 h-14 shrink-0 flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] p-1"></div>
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">👑 100% 마스터 한정</span>
+                <span id="reward-poke-name" class="text-xs sm:text-sm font-black truncate">???</span>
+              </div>
+              <div id="reward-progress-text" class="text-xs text-[var(--muted-foreground)] font-bold">
+                이 지방 모든 문제 100% 달성 시 획득 (몬스터볼 획득 불가!)
+              </div>
+              <div class="w-40 sm:w-56 h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div id="reward-progress-bar" class="h-full bg-fuchsia-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <button id="btn-claim-region-reward" type="button"
+            class="hidden btn-press shrink-0 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black shadow-md">
+            🎁 한정 획득!
+          </button>
+        </div>
+
+        <!-- 3-Tier Gym Badges Showcase (10 Worlds) -->
+        <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold">🏅 체육관 배지 (🥉40% · 🥈75% · 🥇100%)</span>
+            <span id="home-badge-count" class="text-xs font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">🥇 0 / 10</span>
+          </div>
+          <div id="home-badge-case" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
         </div>
       </div>
 
       <!-- World Selection Grid -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold">탐험할 모험 월드를 선택하세요 (1~10단계)</h2>
+          <h2 id="home-worlds-heading" class="text-sm font-extrabold">관동 리그 — 탐험할 모험 월드 (1~10단계)</h2>
           <span class="text-xs text-[var(--muted-foreground)]">규칙 먼저 보기 지원</span>
         </div>
 
@@ -840,13 +877,13 @@
     { id: 'articuno',     dex: 144,  name: '프리져',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
     { id: 'zapdos',       dex: 145,  name: '썬더',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
     { id: 'moltres',      dex: 146,  name: '파이어',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
-    { id: 'mewtwo',       dex: 150,  name: '뮤츠',       rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
-    { id: 'lugia',        dex: 249,  name: '루기아',     rarity: 'LEGENDARY', world: 'castle',  hint: '전설의 성 / 몬스터볼' },
-    { id: 'mew',          dex: 151,  name: '뮤',         rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
-    { id: 'mythicdragon', dex: 384,  name: '레쿠쟈',     rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
-    { id: 'arceus',       dex: 493,  name: '아르세우스', rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
-    { id: 'koraidon',     dex: 1007, name: '코라이돈',   rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' },
-    { id: 'miraidon',     dex: 1008, name: '미라이돈',   rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 알' }
+    { id: 'mewtwo',       dex: 150,  name: '뮤츠',       rarity: 'MYTHIC',    world: 'castle',  isRegionExclusive: true, hint: '👑 관동 100% 마스터 한정!' },
+    { id: 'lugia',        dex: 249,  name: '루기아',     rarity: 'MYTHIC',    world: 'castle',  isRegionExclusive: true, hint: '👑 성도 100% 마스터 한정!' },
+    { id: 'mew',          dex: 151,  name: '뮤',         rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 몬스터볼' },
+    { id: 'mythicdragon', dex: 384,  name: '레쿠쟈',     rarity: 'MYTHIC',    world: 'castle',  isRegionExclusive: true, hint: '👑 호연 100% 마스터 한정!' },
+    { id: 'arceus',       dex: 493,  name: '아르세우스', rarity: 'MYTHIC',    world: 'castle',  isRegionExclusive: true, hint: '👑 신오 100% 마스터 한정!' },
+    { id: 'koraidon',     dex: 1007, name: '코라이돈',   rarity: 'MYTHIC',    world: 'castle',  isBoss: true, hint: '전설의 성 보스 / 몬스터볼' },
+    { id: 'miraidon',     dex: 1008, name: '미라이돈',   rarity: 'MYTHIC',    world: 'castle',  isRegionExclusive: true, hint: '👑 팔데아 100% 마스터 한정!' }
   ];
 
   const POKEMON_META = Object.fromEntries([
@@ -1282,6 +1319,22 @@
     MYTHIC:    { coinBonus: 60, atkBonus: 40 }
   };
 
+  const REGION_CHAMPION_REWARDS = {
+    kanto:  150, // 뮤츠
+    johto:  249, // 루기아
+    hoenn:  384, // 레쿠쟈
+    sinnoh: 493, // 아르세우스
+    unova:  643, // 레시라무
+    kalos:  718, // 지가르데
+    alola:  791, // 솔가레오
+    galar:  888, // 자시안
+    paldea: 1008 // 미라이돈
+  };
+  const EXCLUSIVE_CHAMPION_DEXES = new Set(Object.values(REGION_CHAMPION_REWARDS));
+  const EXCLUSIVE_DEX_TO_REGION = Object.fromEntries(
+    Object.entries(REGION_CHAMPION_REWARDS).map(([regId, dex]) => [dex, regId])
+  );
+
   function getTotalOwnedCount() {
     return ALL_DEX_POKEMON.filter(entry => Boolean(findOwnedEntry(entry))).length;
   }
@@ -1300,12 +1353,13 @@
   let PET_POOL = {};
   function rebuildPetPool() {
     const unlocked = getUnlockedPokemonPool();
+    // Strictly EXCLUDE 9 Region 100% Master Exclusive Pokémon from ALL Pokéballs!
     PET_POOL = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'].reduce((acc, rarity) => {
       const list = unlocked
-        .filter(p => !p.isStarter && p.rarity === rarity)
+        .filter(p => !p.isStarter && !EXCLUSIVE_CHAMPION_DEXES.has(p.dex) && p.rarity === rarity)
         .map(p => ({ id: p.id, name: p.name, rarity: p.rarity, ...PET_BONUS_BY_RARITY[rarity] }));
       acc[rarity] = list.length ? list : ALL_DEX_POKEMON
-        .filter(p => !p.isStarter && p.rarity === rarity)
+        .filter(p => !p.isStarter && !EXCLUSIVE_CHAMPION_DEXES.has(p.dex) && p.rarity === rarity)
         .map(p => ({ id: p.id, name: p.name, rarity: p.rarity, ...PET_BONUS_BY_RARITY[rarity] }));
       return acc;
     }, {});
@@ -1324,6 +1378,8 @@
   }
   rebuildDexIndex();
 
+  let LEAGUE_PACKS = {};
+
   async function hydrateFullPokedex() {
     try {
       const res = await fetch('/pokedex_ko.json');
@@ -1337,18 +1393,22 @@
         const rarity = existing ? existing.rarity : (RARITY_BY_IDX[rIdx] || 'COMMON');
         const world = existing && existing.world ? existing.world : (WORLD_BY_IDX[wIdx] || 'forest');
         const isBoss = existing ? Boolean(existing.isBoss) : (rarity === 'LEGENDARY' || rarity === 'MYTHIC' || (rarity === 'EPIC' && dex % 2 === 0));
+        const exclRegId = EXCLUSIVE_DEX_TO_REGION[dex] || null;
+        const exclRegName = exclRegId ? (DEX_REGIONS.find(r => r.id === exclRegId)?.name || exclRegId) : null;
         return {
           id: existing ? existing.id : `poke_${dex}`,
           dex,
           name,
-          rarity,
+          rarity: exclRegId ? 'MYTHIC' : rarity,
           world,
           isBoss,
           isStarter: existing ? Boolean(existing.isStarter) : false,
+          isRegionExclusive: Boolean(exclRegId),
+          exclusiveRegionId: exclRegId,
           baseDex: baseDex || dex,
           nextDex: nextDex || 0,
           stage: stage || 1,
-          hint: existing && existing.hint ? existing.hint : `${WORLD_HINT_NAME[world]}${isBoss ? ' 보스' : ''} / 몬스터볼`
+          hint: exclRegName ? `👑 ${exclRegName} 100% 마스터 한정!` : (existing && existing.hint ? existing.hint : `${WORLD_HINT_NAME[world]}${isBoss ? ' 보스' : ''} / 몬스터볼`)
         };
       });
       fullList.sort((a, b) => a.dex - b.dex);
@@ -1373,6 +1433,37 @@
         if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
       }
     } catch {}
+  }
+
+  async function hydrateLeaguePacks() {
+    try {
+      const res = await fetch('/league_packs.json');
+      if (!res.ok) return;
+      LEAGUE_PACKS = await res.json();
+      if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
+    } catch {}
+  }
+
+  function getLeagueWorlds(regionId = state.activeLeagueId || 'kanto') {
+    if (regionId === 'kanto' || !LEAGUE_PACKS) return WORLDS;
+    const johtoW = LEAGUE_PACKS.johto?.worlds || {};
+    const hoennW = LEAGUE_PACKS.hoenn?.worlds || {};
+    return WORLDS.map(w => {
+      let packWords = null;
+      if (regionId === 'johto') {
+        packWords = johtoW[w.id];
+      } else if (regionId === 'hoenn') {
+        packWords = hoennW[w.id];
+      } else if (['sinnoh', 'alola'].includes(regionId)) {
+        packWords = [...(johtoW[w.id] || []), ...(hoennW[w.id] || [])];
+      } else {
+        packWords = [...(hoennW[w.id] || []), ...(johtoW[w.id] || [])];
+      }
+      return {
+        ...w,
+        words: (packWords && packWords.length) ? packWords : w.words
+      };
+    });
   }
 
   const RARITY_STYLES = {
@@ -1473,6 +1564,9 @@
       '1':   { lv: 1, xp: 0 }
     },
     evolvedByPartner: [], // dex numbers personally evolved by the user
+    activeLeagueId: 'kanto',
+    leagueWordStats: { kanto: {} }, // { [regionId]: { [word]: { correct, wrong, needsReview } } }
+    claimedRegionRewards: [], // regionIds whose 100% exclusive legendary has been claimed
     showPhoneticHelper: true,
     seenWorldLessons: [],
     muted: false,
@@ -1508,7 +1602,20 @@
       }
       if (!Array.isArray(loaded.evolvedByPartner)) loaded.evolvedByPartner = [];
       if (!Array.isArray(loaded.seenWorldLessons)) loaded.seenWorldLessons = [];
+      if (!Array.isArray(loaded.claimedRegionRewards)) loaded.claimedRegionRewards = [];
       if (typeof loaded.showPhoneticHelper !== 'boolean') loaded.showPhoneticHelper = true;
+      if (!loaded.activeLeagueId) loaded.activeLeagueId = 'kanto';
+      if (!loaded.leagueWordStats || typeof loaded.leagueWordStats !== 'object') {
+        loaded.leagueWordStats = { kanto: {} };
+        // Migrate existing global wordStats into kanto league so progress is preserved
+        Object.entries(loaded.wordStats || {}).forEach(([w, st]) => {
+          loaded.leagueWordStats.kanto[w] = {
+            correct: st.correct || 0,
+            wrong: st.wrong || 0,
+            needsReview: Boolean(st.needsReview || (st.wrong > 0 && st.wrong >= st.correct))
+          };
+        });
+      }
 
       if (Array.isArray(loaded.collection)) {
         loaded.collection = loaded.collection.map(m =>
@@ -1667,15 +1774,60 @@
     isListening: false
   };
 
+  function getLeagueStat(regionId, word) {
+    if (!state.leagueWordStats[regionId]) state.leagueWordStats[regionId] = {};
+    return state.leagueWordStats[regionId][word] || null;
+  }
+
+  function isWordMasteredInLeague(regionId, word) {
+    const st = getLeagueStat(regionId, word);
+    return Boolean(st && st.correct >= 1 && !st.needsReview);
+  }
+
   function allWordsList() {
-    return WORLDS.flatMap(w => w.words.map(item => ({ ...item, worldId: w.id })));
+    const seen = new Set();
+    const result = [];
+    const addFromWorlds = (worldsArr) => {
+      worldsArr.forEach(w => {
+        w.words.forEach(item => {
+          if (seen.has(item.word)) return;
+          seen.add(item.word);
+          result.push({
+            ...item,
+            worldId: w.id,
+            _origWorldMode: w.worldMode || null,
+            _origIsSentence: Boolean(w.isSentenceWorld)
+          });
+        });
+      });
+    };
+    addFromWorlds(WORLDS);
+    ['johto', 'hoenn'].forEach(packKey => {
+      const packW = LEAGUE_PACKS?.[packKey]?.worlds;
+      if (!packW) return;
+      WORLDS.forEach(w => {
+        (packW[w.id] || []).forEach(item => {
+          if (seen.has(item.word)) return;
+          seen.add(item.word);
+          result.push({
+            ...item,
+            worldId: w.id,
+            _origWorldMode: w.worldMode || null,
+            _origIsSentence: Boolean(w.isSentenceWorld)
+          });
+        });
+      });
+    });
+    return result;
   }
 
   function getWeakWords() {
     const all = allWordsList();
     return all.filter(item => {
       const st = state.wordStats[item.word];
-      return st && st.wrong > 0 && st.wrong >= st.correct;
+      if (!st) return false;
+      if (st.needsReview === true) return true;
+      return st.needsReview === undefined && st.wrong > 0 && st.wrong >= st.correct;
     });
   }
 
@@ -1723,7 +1875,9 @@
 
   function launchWorldBattle(worldId, isWeakness = false) {
     battle.isWeaknessMode = isWeakness;
-    battle.world = WORLDS.find(w => w.id === worldId) || WORLDS[0];
+    const leagueWorlds = getLeagueWorlds(state.activeLeagueId || 'kanto');
+    battle.world = leagueWorlds.find(w => w.id === worldId) || leagueWorlds[0];
+    battle.leagueId = state.activeLeagueId || 'kanto';
     battle.stageIdx = 0;
     showView('battle');
     setupEncounter();
@@ -1731,7 +1885,8 @@
 
   function startWorld(worldId, isWeakness = false) {
     SFX.tap();
-    const w = WORLDS.find(x => x.id === worldId) || WORLDS[0];
+    const leagueWorlds = getLeagueWorlds(state.activeLeagueId || 'kanto');
+    const w = leagueWorlds.find(x => x.id === worldId) || leagueWorlds[0];
     if (!isWeakness && Array.isArray(w.lessons) && w.lessons.length && !state.seenWorldLessons.includes(w.id)) {
       state.seenWorldLessons.push(w.id);
       saveState();
@@ -1743,12 +1898,17 @@
 
   function pickWorldEncounter(worldId, stageIdx) {
     const isBossStage = (stageIdx % 3) === 2 || battle.isWeaknessMode;
-    const unlocked = getUnlockedPokemonPool();
-    const pool = unlocked.filter(p => p.world === worldId && (isBossStage ? Boolean(p.isBoss) : !p.isBoss));
-    const fallbackPool = pool.length ? pool : unlocked.filter(p => p.world === worldId);
-    const finalPool = fallbackPool.length ? fallbackPool : unlocked;
+    const activeReg = DEX_REGIONS.find(r => r.id === (battle.leagueId || state.activeLeagueId || 'kanto')) || DEX_REGIONS[0];
+    // Strictly EXCLUDE 9 Region 100% Master Exclusive Pokémon from wild/boss encounters!
+    const unlocked = getUnlockedPokemonPool().filter(p => !EXCLUSIVE_CHAMPION_DEXES.has(p.dex));
+    const inActiveRegion = unlocked.filter(p => p.dex >= activeReg.lo && p.dex <= activeReg.hi);
+    const regionBase = inActiveRegion.length ? inActiveRegion : unlocked;
+
+    const pool = regionBase.filter(p => p.world === worldId && (isBossStage ? Boolean(p.isBoss) : !p.isBoss));
+    const fallbackPool = pool.length ? pool : regionBase.filter(p => p.world === worldId);
+    const finalPool = fallbackPool.length ? fallbackPool : regionBase;
     const uncaught = finalPool.filter(p => !findOwnedEntry(p));
-    const candidates = (uncaught.length && Math.random() < 0.55) ? uncaught : finalPool;
+    const candidates = (uncaught.length && Math.random() < 0.6) ? uncaught : finalPool;
     const picked = candidates[Math.floor(Math.random() * candidates.length)];
     return {
       id: picked.id,
@@ -1770,8 +1930,9 @@
     battle.locked = false;
     battle.usedMicCrit = false;
 
+    const activeRegName = DEX_REGIONS.find(r => r.id === (battle.leagueId || 'kanto'))?.name || '관동';
     document.getElementById('battle-world-badge').textContent =
-      battle.isWeaknessMode ? '🎯 AI 약점 특훈' : `${w.icon} ${w.name}`;
+      battle.isWeaknessMode ? '🎯 AI 약점 특훈' : `${activeRegName} · ${w.icon} ${w.name}`;
     document.getElementById('battle-stage-counter').textContent =
       `${(battle.stageIdx % 3) + 1} / 3`;
     document.getElementById('boss-banner').classList.toggle('hidden', !isBoss);
@@ -1806,7 +1967,7 @@
     document.getElementById('panel-defeat').classList.add('hidden');
     document.getElementById('panel-question').classList.remove('hidden');
 
-    setBattleLog(`야생 ${battle.enemy.name}이(가) 나타났다! 영어 단어를 읽어 공격하자!`);
+    setBattleLog(`야생 ${battle.enemy.name}이(가) 나타났다! 영어 문제를 풀어 공격하자!`);
     nextQuestion();
   }
 
@@ -1828,20 +1989,26 @@
   }
 
   function pickNextWord() {
-    let pool = battle.isWeaknessMode ? getWeakWords() : battle.world.words;
-    if (!pool.length) pool = battle.world.words;
-    // Prefer words with higher wrong ratio or not just asked
+    if (battle.isWeaknessMode) {
+      let pool = getWeakWords();
+      if (!pool.length) pool = battle.world.words;
+      const filtered = pool.length > 1 && battle.currentWord
+        ? pool.filter(w => w.word !== battle.currentWord.word)
+        : pool;
+      return filtered[Math.floor(Math.random() * filtered.length)];
+    }
+
+    const pool = battle.world.words;
     const filtered = pool.length > 1 && battle.currentWord
       ? pool.filter(w => w.word !== battle.currentWord.word)
       : pool;
-    // Weight weak words slightly higher
-    const weighted = [];
-    filtered.forEach(item => {
-      const st = state.wordStats[item.word];
-      const weight = st && st.wrong > st.correct ? 3 : 1;
-      for (let i = 0; i < weight; i++) weighted.push(item);
-    });
-    return weighted[Math.floor(Math.random() * weighted.length)];
+    // Strongly prioritize un-mastered / needsReview items so reaching 100% feels fair and smooth!
+    const leagueId = battle.leagueId || state.activeLeagueId || 'kanto';
+    const unmastered = filtered.filter(item => !isWordMasteredInLeague(leagueId, item.word));
+    if (unmastered.length && Math.random() < 0.85) {
+      return unmastered[Math.floor(Math.random() * unmastered.length)];
+    }
+    return filtered[Math.floor(Math.random() * filtered.length)];
   }
 
   function updatePhoneticToggleUI() {
@@ -1990,8 +2157,8 @@
     const item = pickNextWord();
     battle.currentWord = item;
 
-    const worldMode = battle.isWeaknessMode ? null : battle.world.worldMode;
-    const isSentence = Boolean(battle.world.isSentenceWorld) && !battle.isWeaknessMode;
+    const worldMode = battle.isWeaknessMode ? (item._origWorldMode || null) : battle.world.worldMode;
+    const isSentence = battle.isWeaknessMode ? Boolean(item._origIsSentence) : Boolean(battle.world.isSentenceWorld);
     if (worldMode === 'listen_meaning') {
       battle.questionMode = 'listen_meaning';
     } else if (worldMode === 'sentence_order') {
@@ -1999,7 +2166,7 @@
     } else if (isSentence) {
       battle.questionMode = 'sentence';
     } else {
-      battle.questionMode = Math.random() < 0.72 ? 'blend' : 'listen';
+      battle.questionMode = (!Array.isArray(item.distractors) || item.distractors.length < 3 || Math.random() < 0.72) ? 'blend' : 'listen';
     }
 
     const modeLabel = document.getElementById('q-mode-label');
@@ -2169,13 +2336,31 @@
   function handleAnswer(isCorrect, isMicCrit = false, clickedBtn = null) {
     battle.locked = true;
     const item = battle.currentWord;
+    const leagueId = battle.leagueId || state.activeLeagueId || 'kanto';
     if (!state.wordStats[item.word]) {
-      state.wordStats[item.word] = { correct: 0, wrong: 0, rule: item.rule, meaning: item.meaning, emoji: item.emoji };
+      state.wordStats[item.word] = { correct: 0, wrong: 0, needsReview: false, rule: item.rule, meaning: item.meaning, emoji: item.emoji };
+    }
+    if (!state.leagueWordStats[leagueId]) state.leagueWordStats[leagueId] = {};
+    if (!state.leagueWordStats[leagueId][item.word]) {
+      state.leagueWordStats[leagueId][item.word] = { correct: 0, wrong: 0, needsReview: false };
     }
     state.totalAttempts += 1;
 
     if (isCorrect) {
       state.wordStats[item.word].correct += 1;
+      state.wordStats[item.word].needsReview = false;
+      state.leagueWordStats[leagueId][item.word].correct += 1;
+      state.leagueWordStats[leagueId][item.word].needsReview = false;
+      // Also clear needsReview across any league if mastered in AI weakness training
+      if (battle.isWeaknessMode) {
+        Object.values(state.leagueWordStats).forEach(regMap => {
+          if (regMap && regMap[item.word]) {
+            regMap[item.word].correct += 1;
+            regMap[item.word].needsReview = false;
+          }
+        });
+      }
+
       state.totalCorrect += 1;
       state.streak += 1;
       if (state.streak > state.bestStreak) state.bestStreak = state.streak;
@@ -2191,7 +2376,9 @@
       const pet = getEquippedPet();
       const baseDmg = 38 + getPartnerInfo().lv * 4 + (pet ? pet.atkBonus : 0);
       const streakBonus = Math.min(20, state.streak * 3);
-      const dmg = isMicCrit ? (baseDmg + streakBonus) * 2 : (baseDmg + streakBonus);
+      const modeMult = (battle.questionMode === 'sentence_order' || Boolean(item.question)) ? 1.5 : 1;
+      const rawDmg = Math.round((baseDmg + streakBonus) * modeMult);
+      const dmg = isMicCrit ? rawDmg * 2 : rawDmg;
 
       battle.enemyHp = Math.max(0, battle.enemyHp - dmg);
       isMicCrit ? SFX.crit() : SFX.hit();
@@ -2214,7 +2401,7 @@
       updateBattleBars();
       setBattleLog(isMicCrit
         ? `⚡ 엄청난 발음! 크리티컬 2배 공격 (${dmg} 데미지)!`
-        : `💥 정답! "${item.word}" 공격으로 ${dmg} 데미지!`);
+        : `💥 정답! "${item.word}" (${item.meaning}) 공격으로 ${dmg} 데미지!`);
 
       saveState();
       updateHeader();
@@ -2229,6 +2416,9 @@
       }, 950);
     } else {
       state.wordStats[item.word].wrong += 1;
+      state.wordStats[item.word].needsReview = true;
+      state.leagueWordStats[leagueId][item.word].wrong += 1;
+      state.leagueWordStats[leagueId][item.word].needsReview = true;
       state.streak = 0;
       SFX.wrong();
 
@@ -2739,6 +2929,76 @@
     document.getElementById('btn-mute').textContent = state.muted ? '🔇' : '🔊';
   }
 
+  const REGION_CHAMPION_FALLBACK_NAMES = {
+    kanto: '뮤츠', johto: '루기아', hoenn: '레쿠쟈', sinnoh: '아르세우스',
+    unova: '레시라무', kalos: '지가르데', alola: '솔가레오', galar: '자시안', paldea: '미라이돈'
+  };
+  const REGION_LEAGUE_SUBTITLES = {
+    kanto:  '관동 리그 · 초2 핵심 파닉스 & 포켓몬 문장',
+    johto:  '성도 리그 · 신규 영단어·문장 78문제 확장팩',
+    hoenn:  '호연 리그 · 신규 영단어·문장 59문제 확장팩',
+    sinnoh: '신오 리그 · 성도+호연 통합 마스터 챌린지',
+    unova:  '하나 리그 · 호연+성도 심화 마스터 챌린지',
+    kalos:  '칼로스 리그 · 정예 파닉스 마스터 챌린지',
+    alola:  '알로라 리그 · 아일랜드 마스터 챌린지',
+    galar:  '가라르 리그 · 챔피언 컵 마스터 챌린지',
+    paldea: '팔데아 리그 · 최종 그랜드 마스터 챌린지'
+  };
+
+  function getLeagueMasterySummary(regionId) {
+    const leagueWorlds = getLeagueWorlds(regionId);
+    const worldProgress = leagueWorlds.map(w => {
+      const total = w.words.length;
+      const mastered = w.words.filter(item => isWordMasteredInLeague(regionId, item.word)).length;
+      const pct = total ? Math.round((mastered / total) * 100) : 0;
+      const tier = pct >= 100 ? 'gold' : pct >= 75 ? 'silver' : pct >= 40 ? 'bronze' : 'none';
+      return { w, total, mastered, pct, tier, cleared: tier === 'gold' };
+    });
+    const totalItems = worldProgress.reduce((s, x) => s + x.total, 0);
+    const totalMastered = worldProgress.reduce((s, x) => s + x.mastered, 0);
+    const overallPct = totalItems ? Math.round((totalMastered / totalItems) * 100) : 0;
+    const isAllMastered = totalItems > 0 && totalMastered === totalItems;
+    const goldCount = worldProgress.filter(x => x.tier === 'gold').length;
+    const silverOrUp = worldProgress.filter(x => x.tier === 'gold' || x.tier === 'silver').length;
+    const bronzeOrUp = worldProgress.filter(x => x.tier !== 'none').length;
+    return { leagueWorlds, worldProgress, totalItems, totalMastered, overallPct, isAllMastered, goldCount, silverOrUp, bronzeOrUp };
+  }
+
+  function claimRegionMasterReward(regionId) {
+    const reg = DEX_REGIONS.find(r => r.id === regionId);
+    if (!reg || !isRegionUnlocked(reg)) return;
+    if (!Array.isArray(state.claimedRegionRewards)) state.claimedRegionRewards = [];
+    if (state.claimedRegionRewards.includes(regionId)) return;
+
+    const summary = getLeagueMasterySummary(regionId);
+    if (!summary.isAllMastered) {
+      SFX.wrong();
+      return;
+    }
+
+    const dex = REGION_CHAMPION_REWARDS[regionId];
+    const dexEntry = DEX_BY_NUM.get(dex);
+    const rewardId = dexEntry ? dexEntry.id : `poke_${dex}`;
+    const rewardName = dexEntry ? dexEntry.name : (REGION_CHAMPION_FALLBACK_NAMES[regionId] || `포켓몬 #${dex}`);
+
+    if (!state.collection.some(m => m.id === rewardId || (POKEMON_META[m.id] && POKEMON_META[m.id].dex === dex))) {
+      state.collection.push({
+        id: rewardId,
+        name: rewardName,
+        rarity: 'MYTHIC',
+        atkBonus: 55,
+        coinBonus: 75,
+        source: '지방 마스터 한정'
+      });
+    }
+    state.claimedRegionRewards.push(regionId);
+    saveState();
+    SFX.mythic();
+    updateHeader();
+    renderHome();
+    alert(`🎉 축하해요! [${reg.name} 지방] 모든 문제 100% 마스터 달성!\n👑 전설의 한정 포켓몬 [${rewardName}]을(를) 획득했어요!\n도감에서 펫으로 장착하면 공격력 +55 · 코인 +75% 보너스를 받을 수 있어요!`);
+  }
+
   function renderHome() {
     const partner = getPartnerInfo();
     const xpNeed = xpNeededForNext(partner.lv);
@@ -2782,44 +3042,140 @@
       petBadge.classList.add('hidden');
     }
 
-    // Weakness banner
+    // Weakness banner (all missed questions across all 10 worlds & modes)
     const weak = getWeakWords();
     const wBanner = document.getElementById('weakness-banner');
     if (weak.length > 0) {
       wBanner.classList.remove('hidden');
       document.getElementById('weakness-summary').textContent =
-        `복습 추천 단어 ${weak.length}개: ${weak.slice(0, 4).map(w => w.word).join(', ')}`;
+        `틀렸던 문제 ${weak.length}개 대기 중! 보스전에서 복습해 100%를 완성하세요!`;
     } else {
       wBanner.classList.add('hidden');
     }
 
-    // Compute world progress & Gym Badges (80% mastery = cleared)
-    const worldProgress = WORLDS.map(w => {
-      const mastered = w.words.filter(item => (state.wordStats[item.word]?.correct || 0) >= 2).length;
-      const pct = w.words.length ? Math.round((mastered / w.words.length) * 100) : 0;
-      const cleared = pct >= 80;
-      return { w, mastered, pct, cleared };
+    // Ensure activeLeagueId is valid and unlocked
+    let activeReg = DEX_REGIONS.find(r => r.id === state.activeLeagueId) || DEX_REGIONS[0];
+    if (!isRegionUnlocked(activeReg)) {
+      activeReg = DEX_REGIONS[0];
+      state.activeLeagueId = activeReg.id;
+    }
+    const activeLeagueId = activeReg.id;
+
+    // 1. Render 9-Region League Selector Tabs
+    const leagueTabsEl = document.getElementById('home-league-tabs');
+    const claimedList = Array.isArray(state.claimedRegionRewards) ? state.claimedRegionRewards : [];
+    leagueTabsEl.innerHTML = DEX_REGIONS.map(reg => {
+      const unlocked = isRegionUnlocked(reg);
+      const isActive = reg.id === activeLeagueId;
+      const isClaimed = claimedList.includes(reg.id);
+      return `
+        <button type="button" data-league-tab="${reg.id}"
+          class="btn-press shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${isActive ? 'bg-rose-500 text-white border-rose-500' : unlocked ? 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-rose-400' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] opacity-60'}">
+          ${isClaimed ? '👑 ' : unlocked ? '' : '🔒 '}${reg.name}
+        </button>
+      `;
+    }).join('');
+
+    const subtitleEl = document.getElementById('home-league-subtitle');
+    subtitleEl.textContent = REGION_LEAGUE_SUBTITLES[activeLeagueId] || `${activeReg.name} 리그`;
+    document.getElementById('home-worlds-heading').textContent = `${activeReg.name} 리그 — 탐험할 모험 월드 (1~10단계)`;
+
+    leagueTabsEl.querySelectorAll('[data-league-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const reg = DEX_REGIONS.find(r => r.id === btn.dataset.leagueTab);
+        if (!reg) return;
+        if (!isRegionUnlocked(reg)) {
+          SFX.wrong();
+          const owned = getTotalOwnedCount();
+          subtitleEl.textContent = `🔒 ${reg.name} 해금 조건: 포획 ${owned}/${reg.unlockCaught} · 정답 ${state.totalCorrect || 0}/${reg.unlockWords}`;
+          return;
+        }
+        SFX.tap();
+        state.activeLeagueId = reg.id;
+        saveState();
+        renderHome();
+      });
     });
 
-    const earnedBadges = worldProgress.filter(x => x.cleared).length;
-    document.getElementById('home-badge-count').textContent = `${earnedBadges} / ${WORLDS.length}`;
-    document.getElementById('home-badge-case').innerHTML = worldProgress.map(({ w, cleared }) => `
-      <div class="rounded-xl p-1.5 border ${cleared ? 'border-amber-400 bg-amber-500/15' : 'border-[var(--border)] bg-[var(--background)] opacity-45'} flex flex-col items-center text-center"
-        title="${w.badgeName || w.name}">
-        <span class="text-lg leading-none ${cleared ? '' : 'grayscale'}">${w.badgeIcon || w.icon}</span>
-        <span class="text-[11px] font-extrabold truncate w-full mt-0.5">${w.name.slice(0, 4)}</span>
-      </div>
-    `).join('');
+    // 2. Compute Per-Region 3-Tier Mastery & Exclusive 100% Master Pokémon Reward
+    const summary = getLeagueMasterySummary(activeLeagueId);
+    const rewardDex = REGION_CHAMPION_REWARDS[activeLeagueId];
+    const rewardEntry = DEX_BY_NUM.get(rewardDex);
+    const rewardId = rewardEntry ? rewardEntry.id : `poke_${rewardDex}`;
+    const rewardName = rewardEntry ? rewardEntry.name : (REGION_CHAMPION_FALLBACK_NAMES[activeLeagueId] || '???');
+    const isRewardClaimed = claimedList.includes(activeLeagueId) || Boolean(rewardEntry && findOwnedEntry(rewardEntry));
 
-    // Highlight first un-cleared world starting from Volcano (2nd grade) or earliest un-cleared
-    const nextRec = worldProgress.find(x => !x.cleared && x.w.id !== 'forest') || worldProgress.find(x => !x.cleared);
+    const rewardArtEl = document.getElementById('reward-poke-art');
+    rewardArtEl.innerHTML = `<div class="w-full h-full ${isRewardClaimed ? '' : 'poke-silhouette'}">${monsterSVG(rewardId, 'w-full h-full', true)}</div>`;
+    document.getElementById('reward-poke-name').textContent = isRewardClaimed
+      ? `${rewardName} (No.${String(rewardDex).padStart(4, '0')})`
+      : `${activeReg.name} 최강 전설 (???)`;
+    document.getElementById('reward-progress-bar').style.width = `${summary.overallPct}%`;
 
-    // 8 World Cards with Lesson + Battle buttons
-    const grid = document.getElementById('world-grid');
-    grid.innerHTML = worldProgress.map(({ w, mastered, pct, cleared }) => {
-      const isRec = nextRec && nextRec.w.id === w.id;
+    const claimBtn = document.getElementById('btn-claim-region-reward');
+    const rewardProgressText = document.getElementById('reward-progress-text');
+    if (isRewardClaimed) {
+      rewardProgressText.textContent = `✅ ${rewardName} 획득 완료! (${summary.totalMastered}/${summary.totalItems} · ${summary.overallPct}%)`;
+      claimBtn.classList.add('hidden');
+    } else if (summary.isAllMastered) {
+      rewardProgressText.textContent = `🎉 100% 마스터 달성! 지금 [${rewardName}]을(를) 받을 수 있어요!`;
+      claimBtn.textContent = `🎁 한정 ${rewardName} 획득!`;
+      claimBtn.classList.remove('hidden');
+    } else {
+      rewardProgressText.textContent = `전체 마스터 ${summary.totalMastered}/${summary.totalItems} (${summary.overallPct}%) · 몬스터볼 획득 불가!`;
+      claimBtn.classList.add('hidden');
+    }
+
+    // 3. Render 3-Tier Gym Badges Showcase (🥉40% · 🥈75% · 🥇100%)
+    document.getElementById('home-badge-count').textContent = `🥇 ${summary.goldCount} / ${summary.worldProgress.length}`;
+    const tierBadgeMeta = {
+      gold:   { medal: '🥇', cls: 'border-amber-400 bg-amber-500/15', tag: '🥇 골드', tagCls: 'bg-amber-500/20 text-amber-700 dark:text-amber-300', barCls: 'bg-amber-500' },
+      silver: { medal: '🥈', cls: 'border-slate-400 bg-slate-400/15', tag: '🥈 실버', tagCls: 'bg-slate-400/20 text-slate-700 dark:text-slate-200', barCls: 'bg-sky-500' },
+      bronze: { medal: '🥉', cls: 'border-orange-400/70 bg-orange-500/10', tag: '🥉 브론즈', tagCls: 'bg-orange-500/20 text-orange-700 dark:text-orange-300', barCls: 'bg-orange-500' },
+      none:   { medal: '',   cls: 'border-[var(--border)] bg-[var(--background)] opacity-45', tag: '', tagCls: '', barCls: 'bg-emerald-500' }
+    };
+
+    document.getElementById('home-badge-case').innerHTML = summary.worldProgress.map(({ w, pct, tier }) => {
+      const meta = tierBadgeMeta[tier];
       return `
-        <div class="bg-[var(--card)] border-2 ${cleared ? 'border-amber-400/70' : isRec ? 'border-emerald-500' : w.borderCls} rounded-2xl p-3.5 space-y-2.5 flex flex-col justify-between">
+        <div class="rounded-xl p-1.5 border ${meta.cls} flex flex-col items-center text-center relative"
+          title="${w.badgeName || w.name} (${pct}%)">
+          <span class="text-base leading-none ${tier === 'none' ? 'grayscale' : ''}">${w.badgeIcon || w.icon}</span>
+          <span class="text-[11px] font-extrabold truncate w-full mt-0.5">${meta.medal ? meta.medal : w.name.slice(0, 3)}</span>
+        </div>
+      `;
+    }).join('');
+
+    // Highlight first non-gold world starting from Volcano (2nd grade) or earliest non-gold
+    const nextRec = summary.worldProgress.find(x => x.tier !== 'gold' && x.w.id !== 'forest')
+      || summary.worldProgress.find(x => x.tier !== 'gold');
+
+    // 4. 10 World Cards for Active Region League
+    const grid = document.getElementById('world-grid');
+    grid.innerHTML = summary.worldProgress.map(({ w, total, mastered, pct, tier }) => {
+      const isRec = nextRec && nextRec.w.id === w.id;
+      const meta = tierBadgeMeta[tier];
+      const nextGoalText = tier === 'gold'
+        ? '👑 100% 골드 마스터 완료!'
+        : tier === 'silver'
+          ? '다음 목표: 🥇 골드 100%'
+          : tier === 'bronze'
+            ? '다음 목표: 🥈 실버 75%'
+            : '다음 목표: 🥉 브론즈 40%';
+      const cardBorder = tier === 'gold'
+        ? 'border-amber-400/80'
+        : isRec
+          ? 'border-emerald-500'
+          : w.borderCls;
+      const pillCls = tier !== 'none'
+        ? meta.tagCls
+        : isRec
+          ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+          : w.accentBg;
+      const pillText = tier !== 'none' ? meta.tag : (isRec ? '⭐ 추천' : w.tag);
+
+      return `
+        <div class="bg-[var(--card)] border-2 ${cardBorder} rounded-2xl p-3.5 space-y-2.5 flex flex-col justify-between">
           <div class="space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -2828,22 +3184,22 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-sm sm:text-base font-extrabold truncate">
-                    ${w.name} ${cleared ? '🏅' : ''}
+                    ${w.name} ${meta.medal}
                   </div>
                   <div class="text-xs text-[var(--muted-foreground)] leading-snug">${w.subtitle}</div>
                 </div>
               </div>
-              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0 ${cleared ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : isRec ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : w.accentBg}">
-                ${cleared ? '클리어!' : isRec ? '⭐ 추천' : w.tag}
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0 ${pillCls}">
+                ${pillText}
               </span>
             </div>
             <div class="space-y-1">
               <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
-                <span>단어 마스터 (80% 배지)</span>
-                <span class="font-bold tabular-nums">${mastered} / ${w.words.length} (${pct}%)</span>
+                <span>${nextGoalText}</span>
+                <span class="font-bold tabular-nums">${mastered} / ${total} (${pct}%)</span>
               </div>
               <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
-                <div class="h-full ${cleared ? 'bg-amber-500' : 'bg-emerald-500'} rounded-full" style="width: ${pct}%"></div>
+                <div class="h-full ${meta.barCls} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
               </div>
             </div>
           </div>
@@ -2869,7 +3225,7 @@
     grid.querySelectorAll('[data-lesson-world]').forEach(btn => {
       btn.addEventListener('click', () => {
         SFX.tap();
-        const w = WORLDS.find(x => x.id === btn.dataset.lessonWorld);
+        const w = summary.leagueWorlds.find(x => x.id === btn.dataset.lessonWorld);
         if (w) openLessonModal(w, true);
       });
     });
@@ -2970,17 +3326,20 @@
     } else {
       mGrid.innerHTML = lockBannerHtml + filteredList.map(({ entry, owned, directEvo }) => {
         const numLabel = `No.${String(entry.dex).padStart(4, '0')}`;
+        const isExcl = Boolean(entry.isRegionExclusive || EXCLUSIVE_CHAMPION_DEXES.has(entry.dex));
 
         if (owned) {
           const isEquipped = state.equippedPetId === owned.id;
           const canBePartner = (entry.stage || 1) === 1;
           const isCurrentPartnerBase = canBePartner && Number(state.activePartnerBaseDex) === entry.dex;
           const savedProg = canBePartner ? state.partnerProgressByDex[String(entry.dex)] : null;
-          const cardStyle = directEvo
-            ? 'border-amber-400 bg-amber-500/10 shadow-sm'
-            : isEquipped
-              ? 'border-emerald-500 bg-emerald-500/5'
-              : 'border-[var(--border)] bg-[var(--card)]';
+          const cardStyle = isExcl
+            ? 'border-fuchsia-400 bg-fuchsia-500/10 shadow-sm'
+            : directEvo
+              ? 'border-amber-400 bg-amber-500/10 shadow-sm'
+              : isEquipped
+                ? 'border-emerald-500 bg-emerald-500/5'
+                : 'border-[var(--border)] bg-[var(--card)]';
 
           return `
             <div class="border-2 ${cardStyle} rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 relative">
@@ -2988,6 +3347,7 @@
                 <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">${numLabel}</span>
                 <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-full border ${RARITY_STYLES[entry.rarity]}">${entry.rarity}</span>
               </div>
+              ${isExcl ? `<span class="px-2 py-0.5 rounded-full bg-fuchsia-500 text-white text-[11px] font-black">👑 지방 마스터 한정</span>` : ''}
               ${directEvo ? `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[11px] font-black">🌟 직접 진화</span>` : ''}
               <div class="w-16 h-16">${monsterSVG(entry.id, 'w-full h-full', true)}</div>
               <div class="text-xs sm:text-sm font-extrabold truncate w-full">${entry.name}</div>
@@ -3009,15 +3369,16 @@
         }
 
         return `
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 opacity-80">
+          <div class="bg-[var(--card)] ${isExcl ? 'border-2 border-fuchsia-500/45 bg-fuchsia-500/5' : 'border border-[var(--border)]'} rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 opacity-85">
             <div class="w-full flex items-center justify-between gap-1">
               <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">${numLabel}</span>
               <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-full border ${RARITY_STYLES[entry.rarity]}">${entry.rarity}</span>
             </div>
+            ${isExcl ? `<span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-700 dark:text-fuchsia-300 text-[10px] font-black">👑 100% 한정</span>` : ''}
             <div class="w-16 h-16 poke-silhouette">${monsterSVG(entry.id, 'w-full h-full', true)}</div>
             <div class="text-sm font-black text-[var(--muted-foreground)]">?</div>
-            <div class="text-xs text-[var(--muted-foreground)] truncate w-full">🔒 ${entry.hint}</div>
-            <span class="text-xs font-bold text-[var(--muted-foreground)]">미포획</span>
+            <div class="text-xs ${isExcl ? 'text-fuchsia-700 dark:text-fuchsia-300 font-bold' : 'text-[var(--muted-foreground)]'} truncate w-full" title="${entry.hint}">🔒 ${entry.hint}</div>
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">${isExcl ? '볼 획득 불가' : '미포획'}</span>
           </div>
         `;
       }).join('');
@@ -3139,6 +3500,11 @@
   // Weakness Training Button
   document.getElementById('btn-start-weakness').addEventListener('click', () => {
     startWorld('volcano', true);
+  });
+
+  // Claim Exclusive 100% Region Master Pokémon Reward
+  document.getElementById('btn-claim-region-reward').addEventListener('click', () => {
+    claimRegionMasterReward(state.activeLeagueId || 'kanto');
   });
 
   // Battle Controls
@@ -3371,6 +3737,7 @@
   showView('worlds');
   hydrateFullPokedex();
   hydrateCurriculum();
+  hydrateLeaguePacks();
   if (!state.hasChosenStarter) {
     openStarterModal(true);
   }
