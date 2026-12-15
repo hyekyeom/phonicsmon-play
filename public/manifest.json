@@ -1,0 +1,18 @@
+{
+  "name": "파닉스몬 어드벤처 (PhonicsMon)",
+  "short_name": "파닉스몬",
+  "description": "포켓몬 포획·진화 + 알 부화로 즐기는 초등 영어 파닉스 읽기 앱",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#ef4444",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

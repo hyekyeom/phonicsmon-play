@@ -1,0 +1,9 @@
+services:
+  phonicsmon:
+    image: nginx:alpine
+    container_name: phonicsmon-play
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro

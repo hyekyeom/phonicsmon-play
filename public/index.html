@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>파닉스몬 어드벤처 — PhonicsMon Adventure</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <meta name="theme-color" content="#ef4444" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="파닉스몬" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    :root {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+      }
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; overscroll-behavior-y: contain; }
+
+    @keyframes floatIdle {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+    @keyframes lungeRight {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(36px) scale(1.12) rotate(6deg); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes hitShake {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      20% { transform: translateX(-10px) rotate(-6deg); filter: brightness(1.8); }
+      45% { transform: translateX(10px) rotate(6deg); filter: brightness(0.6); }
+      70% { transform: translateX(-6px); filter: brightness(1.5); }
+    }
+    @keyframes ballThrow {
+      0% { transform: translate(-90px, 70px) scale(0.6) rotate(0deg); opacity: 0.4; }
+      50% { transform: translate(0px, -45px) scale(1.15) rotate(360deg); opacity: 1; }
+      100% { transform: translate(0px, 0px) scale(1) rotate(720deg); opacity: 1; }
+    }
+    @keyframes ballWobble {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-22deg); }
+      40% { transform: rotate(20deg); }
+      60% { transform: rotate(-14deg); }
+      80% { transform: rotate(10deg); }
+    }
+    @keyframes eggShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-14deg) scale(1.06); }
+      40% { transform: rotate(14deg) scale(1.06); }
+      60% { transform: rotate(-10deg) scale(1.04); }
+      80% { transform: rotate(10deg) scale(1.04); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes floatDamage {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-48px) scale(1.25); opacity: 0; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    @keyframes sparkleSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .anim-float { animation: floatIdle 2.6s ease-in-out infinite; }
+    .anim-lunge { animation: lungeRight 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-hit { animation: hitShake 0.42s ease-in-out; }
+    .anim-ball-throw { animation: ballThrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-ball-wobble { animation: ballWobble 0.7s ease-in-out 2; }
+    .anim-egg-shake { animation: eggShake 0.45s ease-in-out; }
+    .anim-pop { animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-dmg { animation: floatDamage 0.9s ease-out forwards; }
+    .anim-mic-ring { animation: pulseRing 1.3s ease-out infinite; }
+    .anim-sparkle { animation: sparkleSpin 4s linear infinite; }
+
+    .btn-press { transition: transform 0.1s ease, box-shadow 0.1s ease; }
+    .btn-press:active { transform: scale(0.95); }
+
+    .phonics-tile {
+      transition: transform 0.14s ease, background-color 0.15s ease;
+    }
+    .phonics-tile:active { transform: scale(0.92); }
+    .phonics-tile.speaking {
+      transform: scale(1.14) translateY(-4px);
+    }
+
+    /* Hide scrollbar for clean horizontal strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 36 36" class="w-6 h-6">
+            <circle cx="18" cy="18" r="15" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>
+            <path d="M3 18h30a15 15 0 0 1-30 0z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="3" y1="18" x2="33" y2="18" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="18" cy="18" r="5" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+            <circle cx="18" cy="18" r="2" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">파닉스몬 어드벤처</h1>
+          <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+            <span id="hdr-partner-name" class="font-semibold text-[var(--foreground)] truncate">파이리노</span>
+            <span>Lv.<span id="hdr-partner-lv" class="font-bold tabular-nums">1</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-xs font-bold text-orange-600 dark:text-orange-400" title="연속 정답 콤보">
+          <span>🔥</span>
+          <span id="hdr-streak" class="tabular-nums">0</span>
+        </div>
+        <!-- Coins -->
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-600 dark:text-amber-400" title="보유 코인">
+          <span>🪙</span>
+          <span id="hdr-coins" class="tabular-nums">120</span>
+        </div>
+        <!-- Sound Toggle -->
+        <button id="btn-mute" type="button" aria-label="소리 켜기/끄기"
+          class="btn-press w-9 h-9 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-base">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-3 pt-3 pb-24">
+
+    <!-- ==================== VIEW 1: WORLD MAP ==================== -->
+    <section id="view-worlds" class="space-y-4">
+      <!-- Partner Banner Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="home-partner-art" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center shrink-0 anim-float"></div>
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="home-partner-stage" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">1단계 파트너</span>
+                <span id="home-pet-bonus" class="text-xs font-semibold text-[var(--muted-foreground)] hidden"></span>
+              </div>
+              <div class="text-base sm:text-lg font-extrabold truncate">
+                <span id="home-partner-name">파이리노</span>
+                <span class="text-xs font-bold text-[var(--muted-foreground)] ml-1">Lv.<span id="home-partner-lv">1</span></span>
+              </div>
+              <!-- XP Bar -->
+              <div class="w-40 sm:w-52">
+                <div class="flex justify-between text-xs text-[var(--muted-foreground)] mb-0.5">
+                  <span>진화 경험치</span>
+                  <span id="home-xp-text" class="tabular-nums font-semibold">0 / 100</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                  <div id="home-xp-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button id="btn-switch-starter" type="button"
+            class="btn-press shrink-0 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold hover:border-[var(--primary)]">
+            파트너 변경
+          </button>
+        </div>
+      </div>
+
+      <!-- Weakness Special Training Banner (shown when weak words exist) -->
+      <div id="weakness-banner" class="hidden bg-[var(--card)] border border-rose-500/40 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base">🎯</span>
+              <span class="text-sm font-extrabold">AI 약점 특훈 보스전 준비 완료!</span>
+            </div>
+            <p id="weakness-summary" class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate"></p>
+          </div>
+          <button id="btn-start-weakness" type="button"
+            class="btn-press shrink-0 px-3.5 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-extrabold">
+            특훈 시작
+          </button>
+        </div>
+      </div>
+
+      <!-- World Selection Grid -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold">탐험할 파닉스 월드를 선택하세요</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">초등 2학년 맞춤 추천</span>
+        </div>
+
+        <div id="world-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: BATTLE ARENA ==================== -->
+    <section id="view-battle" class="hidden space-y-3">
+      <!-- Battle Top Bar -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-exit-battle" type="button"
+          class="btn-press px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center gap-1">
+          ← 월드 맵
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="battle-world-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400">
+            불의 화산
+          </span>
+          <span id="battle-stage-counter" class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">
+            1 / 3 배틀
+          </span>
+        </div>
+      </div>
+
+      <!-- Arena Stage Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 relative overflow-hidden">
+        <!-- Boss Ribbon -->
+        <div id="boss-banner" class="hidden mb-2.5 px-3 py-1 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-extrabold text-center">
+          👑 체육관 관장 보스전! 승리하면 보너스 코인 + 레어 포획 기회!
+        </div>
+
+        <!-- Combatants Row -->
+        <div class="grid grid-cols-2 gap-3 items-end">
+          <!-- Player Partner Side -->
+          <div class="space-y-1.5">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span id="b-partner-name" class="truncate">파이리노</span>
+                <span class="text-emerald-600 dark:text-emerald-400 tabular-nums">Lv.<span id="b-partner-lv">1</span></span>
+              </div>
+              <div class="mt-1 h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div id="b-partner-hp" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="relative h-28 sm:h-32 flex items-center justify-center">
+              <div id="b-partner-art" class="w-24 h-24 sm:w-28 sm:h-28 anim-float"></div>
+              <div id="b-pet-mini" class="hidden absolute bottom-1 left-1 w-10 h-10 rounded-full bg-[var(--background)] border border-amber-500/50 flex items-center justify-center p-1" title="장착된 펫"></div>
+            </div>
+          </div>
+
+          <!-- Wild Monster Side -->
+          <div class="space-y-1.5">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2">
+              <div class="flex items-center justify-between text-xs font-bold gap-1">
+                <span id="b-enemy-name" class="truncate">야생 몬스터</span>
+                <span id="b-enemy-rarity" class="text-xs px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0">RARE</span>
+              </div>
+              <div class="mt-1 h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div id="b-enemy-hp" class="h-full bg-rose-500 transition-all duration-300" style="width: 100%"></div>
+              </div>
+              <div class="text-right text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">
+                HP <span id="b-enemy-hp-text">100 / 100</span>
+              </div>
+            </div>
+            <div class="relative h-28 sm:h-32 flex items-center justify-center">
+              <div id="b-enemy-art" class="w-24 h-24 sm:w-28 sm:h-28 anim-float"></div>
+              <!-- Pokéball Capture Overlay -->
+              <div id="b-pokeball-overlay" class="hidden absolute inset-0 flex items-center justify-center">
+                <svg id="b-pokeball-svg" viewBox="0 0 64 64" class="w-16 h-16">
+                  <circle cx="32" cy="32" r="28" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+                  <path d="M4 32h56a28 28 0 0 1-56 0z" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/>
+                  <line x1="4" y1="32" x2="60" y2="32" stroke="#1e293b" stroke-width="5"/>
+                  <circle cx="32" cy="32" r="9" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/>
+                  <circle id="b-pokeball-core" cx="32" cy="32" r="4" fill="#cbd5e1"/>
+                </svg>
+              </div>
+              <!-- Floating Damage Number -->
+              <div id="b-damage-float" class="hidden absolute top-1 left-1/2 -translate-x-1/2 text-lg sm:text-xl font-black pointer-events-none whitespace-nowrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Battle Message Bar -->
+        <div id="b-log" class="mt-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-bold text-center">
+          야생 파닉스몬이 나타났다! 소리 블록을 눌러 읽어보자!
+        </div>
+      </div>
+
+      <!-- CAPTURE PHASE PANEL (Shown when enemy HP <= 30% or 0) -->
+      <div id="panel-capture" class="hidden bg-[var(--card)] border-2 border-amber-500/60 rounded-2xl p-4 text-center space-y-3 anim-pop">
+        <div class="text-base sm:text-lg font-extrabold">
+          ⚡ 야생 <span id="cap-monster-name">몬스터</span>가 약해졌어요!
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          몬스터볼을 던져 내 파닉스몬 도감에 포획하세요!
+        </p>
+        <button id="btn-throw-ball" type="button"
+          class="btn-press w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-base flex items-center justify-center gap-2 mx-auto">
+          <span>🔴</span>
+          <span>몬스터볼 던지기!</span>
+        </button>
+      </div>
+
+      <!-- PHONICS QUESTION PANEL -->
+      <div id="panel-question" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+        <!-- Mode & Phonics Rule Hint -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="q-mode-label" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+            🔤 소리 합쳐 읽기 공격
+          </span>
+          <span id="q-rule-badge" class="text-xs font-bold text-[var(--muted-foreground)]">
+            규칙: sh (쉬~)
+          </span>
+        </div>
+
+        <!-- Interactive Phonics Tiles OR Listen Prompt -->
+        <div id="q-prompt-box" class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4 text-center space-y-3">
+          <!-- Blending Tiles Container -->
+          <div id="q-tiles" class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap"></div>
+
+          <!-- Sentence Display (World 4) -->
+          <div id="q-sentence" class="hidden text-lg sm:text-2xl font-extrabold tracking-wide leading-relaxed flex flex-wrap justify-center gap-1.5"></div>
+
+          <!-- Listen Only Prompt -->
+          <div id="q-listen-prompt" class="hidden py-2 space-y-2">
+            <div id="q-listen-emoji" class="text-4xl sm:text-5xl">🚢</div>
+            <div id="q-listen-meaning" class="text-sm font-extrabold text-[var(--muted-foreground)]">배</div>
+          </div>
+
+          <!-- Audio & Hint Controls -->
+          <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
+            <button id="btn-speak-normal" type="button"
+              class="btn-press px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold flex items-center gap-1.5 hover:border-[var(--primary)]">
+              <span>🔊</span><span>전체 듣기</span>
+            </button>
+            <button id="btn-speak-slow" type="button"
+              class="btn-press px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold flex items-center gap-1.5 hover:border-[var(--primary)]">
+              <span>🐢</span><span>천천히 듣기</span>
+            </button>
+            <button id="btn-show-tip" type="button"
+              class="btn-press px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-extrabold flex items-center gap-1.5">
+              <span>💡</span><span>읽기 힌트</span>
+            </button>
+          </div>
+
+          <!-- Collapsible Phonics Tip -->
+          <div id="q-tip-box" class="hidden text-xs font-bold px-3 py-2 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200"></div>
+        </div>
+
+        <!-- Microphone Critical Hit Button -->
+        <div id="mic-area" class="flex flex-col items-center gap-1.5">
+          <button id="btn-mic-attack" type="button"
+            class="btn-press relative w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2">
+            <span id="mic-icon">🎤</span>
+            <span id="mic-label">소리 내어 읽고 크리티컬 2배 공격!</span>
+          </button>
+          <p id="mic-status" class="text-xs text-[var(--muted-foreground)] text-center">
+            마이크가 어렵다면 아래 보기 카드를 터치해도 공격할 수 있어요!
+          </p>
+        </div>
+
+        <!-- Touch Answer Choices (2x2 Grid) -->
+        <div id="q-choices" class="grid grid-cols-2 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- POST-CAPTURE REWARD MODAL INLINE CARD -->
+      <div id="panel-victory" class="hidden bg-[var(--card)] border-2 border-emerald-500/60 rounded-2xl p-5 text-center space-y-3 anim-pop">
+        <div class="text-3xl">🎉</div>
+        <h3 id="vic-title" class="text-lg font-extrabold">포획 성공! 도감 등록 완료!</h3>
+        <div id="vic-monster-art" class="w-24 h-24 mx-auto anim-float"></div>
+        <div id="vic-rewards" class="flex items-center justify-center gap-2 flex-wrap text-xs font-extrabold"></div>
+        <div id="vic-evo-notice" class="hidden p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 text-sm font-extrabold"></div>
+        <div class="flex gap-2.5 pt-1">
+          <button id="btn-next-battle" type="button"
+            class="btn-press flex-1 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold text-sm">
+            다음 배틀 도전 →
+          </button>
+          <button id="btn-go-shop-after" type="button"
+            class="btn-press px-4 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] font-extrabold text-sm">
+            🥚 알 뽑기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ROBLOX EGG SHOP ==================== -->
+    <section id="view-eggs" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-base font-extrabold">🥚 로블록스 스타일 펫 알 상점</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              읽기 배틀로 모은 코인으로 알을 부화시켜 강력한 펫을 장착하세요!
+            </p>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-extrabold text-amber-700 dark:text-amber-300">
+            행운 보너스: <span id="egg-luck-bonus">+0%</span> (연속 콤보)
+          </div>
+        </div>
+      </div>
+
+      <!-- Egg Cards -->
+      <div id="egg-shop-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Interactive Hatching Stage -->
+      <div id="egg-hatch-stage" class="hidden bg-[var(--card)] border-2 border-amber-500/50 rounded-2xl p-6 text-center space-y-4 anim-pop">
+        <div id="hatch-prompt" class="text-base font-extrabold">알을 3번 톡톡 두드려 부화시키세요! (남은 터치: 3)</div>
+        <button id="btn-tap-egg" type="button" class="btn-press mx-auto block p-3 rounded-3xl focus:outline-none">
+          <div id="hatch-egg-svg" class="w-32 h-32 mx-auto"></div>
+        </button>
+        <div id="hatch-result" class="hidden space-y-3 anim-pop">
+          <div id="hatch-rarity-badge" class="inline-block px-3 py-1 rounded-full text-xs font-black tracking-wider"></div>
+          <div id="hatch-pet-art" class="w-28 h-28 mx-auto anim-float"></div>
+          <div id="hatch-pet-name" class="text-lg font-extrabold"></div>
+          <div id="hatch-pet-buff" class="text-xs font-bold text-emerald-600 dark:text-emerald-400"></div>
+          <div class="flex justify-center gap-2 pt-1">
+            <button id="btn-equip-hatched" type="button"
+              class="btn-press px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+              바로 장착하기
+            </button>
+            <button id="btn-close-hatch" type="button"
+              class="btn-press px-4 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-extrabold">
+              닫기
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: DEX & LEARNING REPORT ==================== -->
+    <section id="view-dex" class="hidden space-y-4">
+      <!-- Sub-tabs -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar">
+        <button data-dextab="monsters" class="dex-tab-btn btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
+          👾 내 몬스터 & 펫 (<span id="dex-count-mon">1</span>)
+        </button>
+        <button data-dextab="words" class="dex-tab-btn btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[var(--card)] border border-[var(--border)] shrink-0">
+          📖 파닉스 단어 도감 (<span id="dex-count-words">0</span>)
+        </button>
+        <button data-dextab="report" class="dex-tab-btn btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[var(--card)] border border-[var(--border)] shrink-0">
+          📊 학습 리포트
+        </button>
+      </div>
+
+      <!-- Sub-panel: Monsters & Pets -->
+      <div id="dex-panel-monsters" class="space-y-3">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          펫을 터치해서 장착하면 배틀 공격력과 코인 보너스가 올라가요!
+        </div>
+        <div id="dex-monsters-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Sub-panel: Wordbook -->
+      <div id="dex-panel-words" class="hidden space-y-3">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          단어 카드를 누르면 원어민 발음을 들을 수 있어요!
+        </div>
+        <div id="dex-words-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Sub-panel: Parent / Kid Report -->
+      <div id="dex-panel-report" class="hidden space-y-3">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">읽은 단어</div>
+            <div id="rep-total-correct" class="text-xl font-black tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">정답률</div>
+            <div id="rep-accuracy" class="text-xl font-black tabular-nums mt-0.5 text-emerald-600 dark:text-emerald-400">0%</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">마이크 크리티컬</div>
+            <div id="rep-mic-crits" class="text-xl font-black tabular-nums mt-0.5 text-amber-600 dark:text-amber-400">0</div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-sm font-extrabold">파닉스 영역별 숙련도</h3>
+          <div id="rep-pattern-bars" class="space-y-2.5"></div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="btn-reset-save" type="button"
+            class="btn-press px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-rose-600 dark:text-rose-400">
+            저장 데이터 초기화
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Starter Switch Modal -->
+  <div id="modal-starter" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-5 space-y-4 anim-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">파트너 파닉스몬 선택</h3>
+        <button id="btn-close-starter" type="button" class="text-sm font-bold text-[var(--muted-foreground)] px-2 py-1">✕</button>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)]">
+        함께 모험할 파트너를 골라주세요! 경험치가 쌓이면 3단계까지 진화해요.
+      </p>
+      <div id="starter-options" class="grid grid-cols-3 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar (Mobile & Tablet Thumb-Friendly) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[var(--card)] border-t border-[var(--border)] px-2 py-1.5">
+    <div class="max-w-3xl mx-auto grid grid-cols-3 gap-1.5">
+      <button data-nav="worlds" class="nav-btn btn-press flex flex-col items-center justify-center py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)]">
+        <span class="text-lg leading-none">🗺️</span>
+        <span class="text-xs font-extrabold mt-0.5">모험 월드</span>
+      </button>
+      <button data-nav="eggs" class="nav-btn btn-press flex flex-col items-center justify-center py-1.5 rounded-xl text-[var(--muted-foreground)]">
+        <span class="text-lg leading-none">🥚</span>
+        <span class="text-xs font-extrabold mt-0.5">알 부화</span>
+      </button>
+      <button data-nav="dex" class="nav-btn btn-press flex flex-col items-center justify-center py-1.5 rounded-xl text-[var(--muted-foreground)]">
+        <span class="text-lg leading-none">📖</span>
+        <span class="text-xs font-extrabold mt-0.5">도감 · 리포트</span>
+      </button>
+    </div>
+  </nav>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     1. CUSTOM SVG MONSTER & EGG ART ENGINE
+     ========================================================= */
+  function monsterSVG(id, sizeClass = 'w-full h-full') {
+    const arts = {
+      // Starter 1: Fire Dino Line
+      pyrodino_1: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="86" rx="28" ry="7" fill="rgba(0,0,0,0.14)"/>
+        <path d="M68 68 Q88 64 86 48 Q82 58 72 56" fill="#f97316" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M84 44 Q90 34 94 42 Q90 50 84 48 Z" fill="#facc15" stroke="#ea580c" stroke-width="2"/>
+        <ellipse cx="50" cy="60" rx="24" ry="23" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+        <ellipse cx="50" cy="66" rx="14" ry="13" fill="#fef08a"/>
+        <circle cx="48" cy="36" r="20" fill="#f97316" stroke="#1e293b" stroke-width="3.5"/>
+        <polygon points="34,20 42,10 46,22" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="48,17 56,8 58,21" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="41" cy="35" r="4.5" fill="#1e293b"/><circle cx="42.5" cy="33.5" r="1.6" fill="#fff"/>
+        <circle cx="56" cy="35" r="4.5" fill="#1e293b"/><circle cx="57.5" cy="33.5" r="1.6" fill="#fff"/>
+        <path d="M43 44 Q49 49 55 44" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="38" cy="80" rx="8" ry="6" fill="#ea580c" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="62" cy="80" rx="8" ry="6" fill="#ea580c" stroke="#1e293b" stroke-width="3"/>
+      </svg>`,
+      pyrodino_2: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="88" rx="30" ry="7" fill="rgba(0,0,0,0.16)"/>
+        <path d="M70 66 Q94 58 90 36 Q84 48 72 52" fill="#ea580c" stroke="#1e293b" stroke-width="3.5"/>
+        <path d="M86 32 Q95 18 97 32 Q94 42 84 38 Z" fill="#fde047" stroke="#ef4444" stroke-width="2.5"/>
+        <ellipse cx="48" cy="58" rx="26" ry="25" fill="#ef4444" stroke="#1e293b" stroke-width="3.5"/>
+        <ellipse cx="48" cy="64" rx="15" ry="15" fill="#fde047"/>
+        <path d="M28 32 Q48 10 68 32 L64 48 L32 48 Z" fill="#dc2626" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="32,24 38,8 46,20" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="50,18 60,6 64,22" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+        <path d="M36 33 L44 36 L38 39 Z" fill="#fef08a"/><path d="M60 33 L52 36 L58 39 Z" fill="#fef08a"/>
+        <path d="M40 44 L44 47 L48 44 L52 47 L56 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="36" cy="81" rx="9" ry="6" fill="#b91c1c" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="60" cy="81" rx="9" ry="6" fill="#b91c1c" stroke="#1e293b" stroke-width="3"/>
+      </svg>`,
+      pyrodino_3: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="90" rx="34" ry="7" fill="rgba(0,0,0,0.18)"/>
+        <path d="M22 48 L4 22 L28 32 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M78 48 L96 22 L72 32 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="50" cy="58" rx="26" ry="26" fill="#b91c1c" stroke="#1e293b" stroke-width="3.5"/>
+        <ellipse cx="50" cy="64" rx="15" ry="16" fill="#facc15"/>
+        <path d="M28 30 L50 10 L72 30 L64 46 L36 46 Z" fill="#dc2626" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="36,16 42,2 48,14" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="52,14 58,2 64,16" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="41" cy="34" r="4" fill="#fef08a"/><circle cx="59" cy="34" r="4" fill="#fef08a"/>
+        <path d="M40 42 Q50 48 60 42" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="36" cy="82" rx="10" ry="6" fill="#991b1b" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="64" cy="82" rx="10" ry="6" fill="#991b1b" stroke="#1e293b" stroke-width="3"/>
+      </svg>`,
+
+      // Starter 2: Electric Bot Line
+      voltkid_1: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="87" rx="26" ry="6" fill="rgba(0,0,0,0.14)"/>
+        <polygon points="50,6 42,22 50,22 46,32 58,18 50,18" fill="#facc15" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="26" y="30" width="48" height="44" rx="16" fill="#facc15" stroke="#1e293b" stroke-width="3.5"/>
+        <rect x="33" y="38" width="34" height="22" rx="8" fill="#0f172a"/>
+        <circle cx="43" cy="49" r="4.5" fill="#38bdf8"/><circle cx="57" cy="49" r="4.5" fill="#38bdf8"/>
+        <path d="M44 66 Q50 70 56 66" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="22" cy="52" r="6" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="78" cy="52" r="6" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+        <rect x="35" y="74" width="10" height="10" rx="4" fill="#334155" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="55" y="74" width="10" height="10" rx="4" fill="#334155" stroke="#1e293b" stroke-width="2.5"/>
+      </svg>`,
+      voltkid_2: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="88" rx="28" ry="6" fill="rgba(0,0,0,0.16)"/>
+        <polygon points="24,18 34,28 28,34" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="76,18 66,28 72,34" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="22" y="24" width="56" height="52" rx="14" fill="#eab308" stroke="#1e293b" stroke-width="3.5"/>
+        <rect x="30" y="34" width="40" height="20" rx="6" fill="#0f172a"/>
+        <polygon points="36,44 46,40 46,48" fill="#fde047"/>
+        <polygon points="64,44 54,40 54,48" fill="#fde047"/>
+        <polygon points="50,58 44,67 50,67 47,74 56,64 50,64" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+        <rect x="32" y="76" width="12" height="10" rx="4" fill="#1e293b"/>
+        <rect x="56" y="76" width="12" height="10" rx="4" fill="#1e293b"/>
+      </svg>`,
+      voltkid_3: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="90" rx="32" ry="6" fill="rgba(0,0,0,0.18)"/>
+        <polygon points="10,40 24,22 24,52" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+        <polygon points="90,40 76,22 76,52" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+        <polygon points="50,4 38,24 62,24" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+        <rect x="22" y="22" width="56" height="56" rx="12" fill="#0284c7" stroke="#1e293b" stroke-width="3.5"/>
+        <rect x="29" y="30" width="42" height="22" rx="6" fill="#0f172a"/>
+        <rect x="35" y="38" width="11" height="6" rx="2" fill="#facc15"/>
+        <rect x="54" y="38" width="11" height="6" rx="2" fill="#facc15"/>
+        <polygon points="50,56 42,68 50,68 46,77 58,64 50,64" fill="#fde047" stroke="#1e293b" stroke-width="2"/>
+        <rect x="30" y="78" width="14" height="10" rx="4" fill="#1e293b"/>
+        <rect x="56" y="78" width="14" height="10" rx="4" fill="#1e293b"/>
+      </svg>`,
+
+      // Starter 3: Water Shark Line
+      aquafin_1: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="87" rx="26" ry="6" fill="rgba(0,0,0,0.14)"/>
+        <path d="M50 12 Q64 20 58 34 L42 34 Q40 20 50 12 Z" fill="#0284c7" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="50" cy="56" rx="28" ry="26" fill="#38bdf8" stroke="#1e293b" stroke-width="3.5"/>
+        <ellipse cx="50" cy="66" rx="18" ry="14" fill="#e0f2fe"/>
+        <circle cx="39" cy="48" r="4.5" fill="#1e293b"/><circle cx="40.5" cy="46.5" r="1.6" fill="#fff"/>
+        <circle cx="61" cy="48" r="4.5" fill="#1e293b"/><circle cx="62.5" cy="46.5" r="1.6" fill="#fff"/>
+        <path d="M42 58 Q50 64 58 58" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="22" cy="58" rx="8" ry="5" fill="#0284c7" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="78" cy="58" rx="8" ry="5" fill="#0284c7" stroke="#1e293b" stroke-width="3"/>
+      </svg>`,
+      aquafin_2: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="88" rx="30" ry="6" fill="rgba(0,0,0,0.16)"/>
+        <path d="M50 6 L66 32 L34 32 Z" fill="#0369a1" stroke="#1e293b" stroke-width="3.5"/>
+        <ellipse cx="50" cy="56" rx="30" ry="27" fill="#0ea5e9" stroke="#1e293b" stroke-width="3.5"/>
+        <ellipse cx="50" cy="66" rx="20" ry="15" fill="#bae6fd"/>
+        <polygon points="34,44 45,48 36,52" fill="#1e293b"/>
+        <polygon points="66,44 55,48 64,52" fill="#1e293b"/>
+        <path d="M38 60 L43 64 L48 60 L53 64 L58 60 L62 63" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+      </svg>`,
+      aquafin_3: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="90" rx="34" ry="6" fill="rgba(0,0,0,0.18)"/>
+        <polygon points="50,4 68,28 32,28" fill="#06b6d4" stroke="#1e293b" stroke-width="3.5"/>
+        <polygon points="10,48 26,34 26,64" fill="#0284c7" stroke="#1e293b" stroke-width="3"/>
+        <polygon points="90,48 74,34 74,64" fill="#0284c7" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="50" cy="56" rx="29" ry="28" fill="#0369a1" stroke="#1e293b" stroke-width="3.5"/>
+        <ellipse cx="50" cy="66" rx="18" ry="16" fill="#67e8f9"/>
+        <circle cx="39" cy="46" r="4.5" fill="#fde047"/><circle cx="61" cy="46" r="4.5" fill="#fde047"/>
+        <path d="M38 58 L44 63 L50 58 L56 63 L62 58" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+
+      // Wild & Egg Monsters
+      leafhopper: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="86" rx="26" ry="6" fill="rgba(0,0,0,0.14)"/>
+        <path d="M50 12 Q68 10 64 30 Q50 32 50 12 Z" fill="#22c55e" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="50" cy="58" r="26" fill="#4ade80" stroke="#1e293b" stroke-width="3.5"/>
+        <circle cx="40" cy="54" r="4.5" fill="#1e293b"/><circle cx="41.5" cy="52.5" r="1.5" fill="#fff"/>
+        <circle cx="60" cy="54" r="4.5" fill="#1e293b"/><circle cx="61.5" cy="52.5" r="1.5" fill="#fff"/>
+        <path d="M44 65 Q50 70 56 65" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      magmacrab: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="86" rx="28" ry="6" fill="rgba(0,0,0,0.14)"/>
+        <circle cx="20" cy="40" r="11" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="80" cy="40" r="11" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="50" cy="58" rx="28" ry="22" fill="#f97316" stroke="#1e293b" stroke-width="3.5"/>
+        <circle cx="40" cy="50" r="5" fill="#fff" stroke="#1e293b" stroke-width="2.5"/><circle cx="40" cy="50" r="2.2" fill="#1e293b"/>
+        <circle cx="60" cy="50" r="5" fill="#fff" stroke="#1e293b" stroke-width="2.5"/><circle cx="60" cy="50" r="2.2" fill="#1e293b"/>
+        <path d="M42 64 Q50 60 58 64" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      sparkowl: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="88" rx="24" ry="6" fill="rgba(0,0,0,0.14)"/>
+        <polygon points="28,28 36,14 44,28" fill="#eab308" stroke="#1e293b" stroke-width="3"/>
+        <polygon points="56,28 64,14 72,28" fill="#eab308" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="50" cy="56" rx="26" ry="28" fill="#facc15" stroke="#1e293b" stroke-width="3.5"/>
+        <circle cx="39" cy="48" r="8" fill="#fff" stroke="#1e293b" stroke-width="2.5"/><circle cx="39" cy="48" r="3.5" fill="#1e293b"/>
+        <circle cx="61" cy="48" r="8" fill="#fff" stroke="#1e293b" stroke-width="2.5"/><circle cx="61" cy="48" r="3.5" fill="#1e293b"/>
+        <polygon points="46,56 54,56 50,64" fill="#f97316" stroke="#1e293b" stroke-width="2"/>
+      </svg>`,
+      shadowknight: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="88" rx="28" ry="6" fill="rgba(0,0,0,0.18)"/>
+        <path d="M24 38 L50 12 L76 38 L72 78 L28 78 Z" fill="#475569" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="33" y="40" width="34" height="14" rx="5" fill="#0f172a"/>
+        <circle cx="43" cy="47" r="3.5" fill="#f43f5e"/><circle cx="57" cy="47" r="3.5" fill="#f43f5e"/>
+        <polygon points="50,58 43,72 57,72" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5"/>
+      </svg>`,
+      astrocub: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="87" rx="24" ry="6" fill="rgba(0,0,0,0.14)"/>
+        <circle cx="32" cy="30" r="9" fill="#60a5fa" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="68" cy="30" r="9" fill="#60a5fa" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="50" cy="54" r="27" fill="#93c5fd" stroke="#1e293b" stroke-width="3.5"/>
+        <circle cx="50" cy="54" r="20" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+        <circle cx="42" cy="50" r="4" fill="#1e293b"/><circle cx="58" cy="50" r="4" fill="#1e293b"/>
+        <path d="M44 60 Q50 65 56 60" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+      cyberrex: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="89" rx="30" ry="6" fill="rgba(0,0,0,0.18)"/>
+        <rect x="24" y="22" width="52" height="32" rx="10" fill="#10b981" stroke="#1e293b" stroke-width="3.5"/>
+        <rect x="30" y="54" width="40" height="28" rx="10" fill="#059669" stroke="#1e293b" stroke-width="3.5"/>
+        <rect x="32" y="30" width="36" height="12" rx="4" fill="#0f172a"/>
+        <circle cx="42" cy="36" r="3.5" fill="#34d399"/><circle cx="58" cy="36" r="3.5" fill="#34d399"/>
+        <path d="M36 48 L41 44 L46 48 L51 44 L56 48 L61 44" fill="none" stroke="#fff" stroke-width="2.5"/>
+      </svg>`,
+      mythicdragon: `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="50" cy="90" rx="34" ry="7" fill="rgba(0,0,0,0.2)"/>
+        <path d="M18 52 L2 18 L30 34 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/>
+        <path d="M82 52 L98 18 L70 34 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/>
+        <polygon points="50,4 58,20 42,20" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="50" cy="54" r="28" fill="#0ea5e9" stroke="#1e293b" stroke-width="3.5"/>
+        <circle cx="50" cy="60" r="17" fill="#fef08a"/>
+        <polygon points="36,44 46,48 38,52" fill="#facc15"/>
+        <polygon points="64,44 54,48 62,52" fill="#facc15"/>
+        <path d="M40 62 Q50 69 60 62" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    };
+    return arts[id] || arts.leafhopper;
+  }
+
+  function eggSVG(tier, cracks = 0) {
+    const colors = {
+      normal: { body: '#f8fafc', spots: '#34d399', ring: '#10b981' },
+      rare:   { body: '#e0f2fe', spots: '#0ea5e9', ring: '#0284c7' },
+      legend: { body: '#fef3c7', spots: '#f59e0b', ring: '#d97706' }
+    }[tier] || { body: '#f8fafc', spots: '#34d399', ring: '#10b981' };
+
+    const crackPath = cracks >= 1
+      ? `<path d="M36 42 L46 50 L41 58 L54 64 ${cracks >= 2 ? 'L48 74 L62 66' : ''}" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`
+      : '';
+
+    return `<svg viewBox="0 0 100 100" class="w-full h-full">
+      <ellipse cx="50" cy="90" rx="24" ry="6" fill="rgba(0,0,0,0.16)"/>
+      <path d="M50 12 C72 12 82 44 82 64 C82 80 68 88 50 88 C32 88 18 80 18 64 C18 44 28 12 50 12 Z"
+        fill="${colors.body}" stroke="#1e293b" stroke-width="4"/>
+      <circle cx="36" cy="40" r="8" fill="${colors.spots}" opacity="0.85"/>
+      <circle cx="64" cy="54" r="10" fill="${colors.spots}" opacity="0.85"/>
+      <circle cx="42" cy="70" r="6" fill="${colors.ring}" opacity="0.8"/>
+      <ellipse cx="38" cy="28" rx="5" ry="9" transform="rotate(-18 38 28)" fill="#ffffff" opacity="0.65"/>
+      ${crackPath}
+    </svg>`;
+  }
+
+  /* =========================================================
+     2. PHONICS CURRICULUM (2nd Grade: Blends/Digraphs & Magic E)
+     ========================================================= */
+  const WORLDS = [
+    {
+      id: 'volcano',
+      name: '불의 화산',
+      subtitle: '이중자음 · 자음군 (sh, ch, fr, st)',
+      tag: '⭐ 2학년 추천 시작',
+      icon: '🌋',
+      accentBg: 'bg-orange-500/15 text-orange-600 dark:text-orange-400',
+      borderCls: 'border-orange-500/40',
+      monsters: [
+        { id: 'magmacrab', name: '마그마랩', rarity: 'COMMON' },
+        { id: 'pyrodino_1', name: '야생 파이리노', rarity: 'RARE' },
+        { id: 'shadowknight', name: '화산 기사 (보스)', rarity: 'EPIC', isBoss: true }
+      ],
+      words: [
+        { word: 'ship', chunks: ['sh', 'i', 'p'], meaning: '배', emoji: '🚢', rule: 'sh (쉬~)', tip: 's와 h가 만나면 "쉬~" 소리가 나요! sh + i + p → ship', distractors: ['chip', 'shop', 'shin'] },
+        { word: 'fish', chunks: ['f', 'i', 'sh'], meaning: '물고기', emoji: '🐟', rule: 'sh (쉬~)', tip: '끝에 있는 sh도 "쉬~" 소리! f + i + sh → fish', distractors: ['dish', 'fin', 'fit'] },
+        { word: 'shop', chunks: ['sh', 'o', 'p'], meaning: '가게', emoji: '🏪', rule: 'sh (쉬~)', tip: 'sh(쉬) + o(아) + p(프) → shop!', distractors: ['chop', 'ship', 'stop'] },
+        { word: 'chip', chunks: ['ch', 'i', 'p'], meaning: '감자칩', emoji: '🍟', rule: 'ch (취~)', tip: 'c와 h가 만나면 기차 소리 "취~"! ch + i + p → chip', distractors: ['ship', 'chin', 'chop'] },
+        { word: 'chin', chunks: ['ch', 'i', 'n'], meaning: '턱', emoji: '🧔', rule: 'ch (취~)', tip: 'ch(취) + i(이) + n(은) → chin!', distractors: ['shin', 'chip', 'thin'] },
+        { word: 'frog', chunks: ['fr', 'o', 'g'], meaning: '개구리', emoji: '🐸', rule: 'fr (프르)', tip: 'f와 r을 빠르게 이어서 "프르~"! fr + o + g → frog', distractors: ['flag', 'log', 'fog'] },
+        { word: 'star', chunks: ['st', 'ar'], meaning: '별', emoji: '⭐', rule: 'st (스트)', tip: 's와 t를 이어서 "스트~", ar은 "아르"! st + ar → star', distractors: ['scar', 'step', 'stop'] },
+        { word: 'crab', chunks: ['cr', 'a', 'b'], meaning: '게', emoji: '🦀', rule: 'cr (크르)', tip: 'c와 r을 이어서 "크르~"! cr + a + b → crab', distractors: ['clap', 'cab', 'crib'] },
+        { word: 'drum', chunks: ['dr', 'u', 'm'], meaning: '드럼', emoji: '🥁', rule: 'dr (드르)', tip: 'd와 r이 만나면 "드르~"! dr + u + m → drum', distractors: ['drop', 'plum', 'swim'] },
+        { word: 'swim', chunks: ['sw', 'i', 'm'], meaning: '수영하다', emoji: '🏊', rule: 'sw (스우)', tip: 'sw(스우) + i(이) + m(음) → swim!', distractors: ['spin', 'slim', 'skin'] }
+      ]
+    },
+    {
+      id: 'thunder',
+      name: '번개 기지',
+      subtitle: '매직 E · 장모음 (cake, bike, bone)',
+      tag: '⚡ 핵심 레벨업',
+      icon: '⚡',
+      accentBg: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+      borderCls: 'border-amber-500/40',
+      monsters: [
+        { id: 'sparkowl', name: '스파크부엉', rarity: 'RARE' },
+        { id: 'voltkid_1', name: '야생 볼트키드', rarity: 'RARE' },
+        { id: 'cyberrex', name: '사이버렉스 (보스)', rarity: 'LEGENDARY', isBoss: true }
+      ],
+      words: [
+        { word: 'cake', chunks: ['c', 'a', 'k', 'e✨'], meaning: '케이크', emoji: '🎂', rule: '매직 E (a_e)', tip: '끝의 마법 e가 a를 "에이~" 하고 길게 읽게 해요! cake', distractors: ['cap', 'lake', 'bake'] },
+        { word: 'lake', chunks: ['l', 'a', 'k', 'e✨'], meaning: '호수', emoji: '🏞️', rule: '매직 E (a_e)', tip: 'l + 에이(a) + 크(k), 끝 e는 소리 안 나요! lake', distractors: ['cake', 'late', 'make'] },
+        { word: 'game', chunks: ['g', 'a', 'm', 'e✨'], meaning: '게임', emoji: '🎮', rule: '매직 E (a_e)', tip: '마법 e 덕분에 a가 "에이"! g + a + m + e → game', distractors: ['name', 'gate', 'gum'] },
+        { word: 'bike', chunks: ['b', 'i', 'k', 'e✨'], meaning: '자전거', emoji: '🚲', rule: '매직 E (i_e)', tip: '마법 e가 i를 "아이~"로 바꿔요! b + i + k + e → bike', distractors: ['kite', 'bite', 'big'] },
+        { word: 'kite', chunks: ['k', 'i', 't', 'e✨'], meaning: '연', emoji: '🪁', rule: '매직 E (i_e)', tip: 'k + 아이(i) + 트(t) → kite!', distractors: ['bike', 'kit', 'king'] },
+        { word: 'fire', chunks: ['f', 'i', 'r', 'e✨'], meaning: '불', emoji: '🔥', rule: '매직 E (i_e)', tip: 'f + 아이(i) + 어(re) → fire!', distractors: ['five', 'fine', 'fir'] },
+        { word: 'bone', chunks: ['b', 'o', 'n', 'e✨'], meaning: '뼈다귀', emoji: '🦴', rule: '매직 E (o_e)', tip: '마법 e가 o를 "오우~"로 길게! b + o + n + e → bone', distractors: ['cone', 'box', 'boat'] },
+        { word: 'home', chunks: ['h', 'o', 'm', 'e✨'], meaning: '집', emoji: '🏠', rule: '매직 E (o_e)', tip: 'h + 오우(o) + 음(m) → home!', distractors: ['hope', 'hole', 'hot'] },
+        { word: 'nose', chunks: ['n', 'o', 's', 'e✨'], meaning: '코', emoji: '👃', rule: '매직 E (o_e)', tip: 'n + 오우(o) + 즈(se) → nose!', distractors: ['rose', 'note', 'nod'] },
+        { word: 'cube', chunks: ['c', 'u', 'b', 'e✨'], meaning: '큐브', emoji: '🧊', rule: '매직 E (u_e)', tip: '마법 e가 u를 "유~"로 바꿔요! c + u + b + e → cube', distractors: ['cub', 'tube', 'cup'] }
+      ]
+    },
+    {
+      id: 'forest',
+      name: '풀의 숲',
+      subtitle: '단모음 워밍업 (cat, fox, sun)',
+      tag: '🌿 콤보 쌓기',
+      icon: '🌿',
+      accentBg: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+      borderCls: 'border-emerald-500/40',
+      monsters: [
+        { id: 'leafhopper', name: '리프호퍼', rarity: 'COMMON' },
+        { id: 'astrocub', name: '숲속 아기곰', rarity: 'RARE' },
+        { id: 'aquafin_2', name: '폭포 상어 (보스)', rarity: 'EPIC', isBoss: true }
+      ],
+      words: [
+        { word: 'cat', chunks: ['c', 'a', 't'], meaning: '고양이', emoji: '🐱', rule: '단모음 a', tip: 'c(크) + a(애) + t(트) → cat!', distractors: ['hat', 'cap', 'cut'] },
+        { word: 'fox', chunks: ['f', 'o', 'x'], meaning: '여우', emoji: '🦊', rule: '단모음 o', tip: 'f(프) + o(아) + x(크스) → fox!', distractors: ['box', 'dog', 'fix'] },
+        { word: 'sun', chunks: ['s', 'u', 'n'], meaning: '태양', emoji: '☀️', rule: '단모음 u', tip: 's(스) + u(어) + n(은) → sun!', distractors: ['run', 'son', 'sit'] },
+        { word: 'dog', chunks: ['d', 'o', 'g'], meaning: '강아지', emoji: '🐶', rule: '단모음 o', tip: 'd(드) + o(아) + g(그) → dog!', distractors: ['log', 'dig', 'dot'] },
+        { word: 'bug', chunks: ['b', 'u', 'g'], meaning: '벌레', emoji: '🐞', rule: '단모음 u', tip: 'b(브) + u(어) + g(그) → bug!', distractors: ['big', 'bag', 'bus'] },
+        { word: 'hat', chunks: ['h', 'a', 't'], meaning: '모자', emoji: '🎩', rule: '단모음 a', tip: 'h(흐) + a(애) + t(트) → hat!', distractors: ['hot', 'hit', 'cat'] }
+      ]
+    },
+    {
+      id: 'castle',
+      name: '전설의 성',
+      subtitle: '짧은 영어 문장 읽기 챌린지',
+      tag: '👑 문장 마스터',
+      icon: '🏰',
+      accentBg: 'bg-sky-500/15 text-sky-600 dark:text-sky-400',
+      borderCls: 'border-sky-500/40',
+      isSentenceWorld: true,
+      monsters: [
+        { id: 'shadowknight', name: '성문 수호기사', rarity: 'EPIC' },
+        { id: 'cyberrex', name: '드래곤 가드', rarity: 'LEGENDARY' },
+        { id: 'mythicdragon', name: '전설의 파닉스 드래곤', rarity: 'MYTHIC', isBoss: true }
+      ],
+      words: [
+        { word: 'The frog can swim.', chunks: ['The', 'frog', 'can', 'swim.'], meaning: '개구리는 수영할 수 있어요', emoji: '🐸🏊', rule: '문장 읽기', tip: 'frog(개구리) + swim(수영하다)를 또박또박 읽어보세요!', distractors: ['강아지가 뼈를 먹어요', '고양이가 자고 있어요', '별이 빛나고 있어요'] },
+        { word: 'I ride my bike to the lake.', chunks: ['I', 'ride', 'my', 'bike', 'to', 'the', 'lake.'], meaning: '호수까지 자전거를 타요', emoji: '🚲🏞️', rule: '매직 E 문장', tip: 'ride, bike, lake 모두 매직 E 단어예요!', distractors: ['집에서 케이크를 만들어요', '배 위에 게가 있어요', '가게에 물고기가 있어요'] },
+        { word: 'A red crab is on a ship.', chunks: ['A', 'red', 'crab', 'is', 'on', 'a', 'ship.'], meaning: '빨간 게가 배 위에 있어요', emoji: '🦀🚢', rule: '자음군 문장', tip: 'crab(게)과 ship(배) 소리에 집중해 읽어보세요!', distractors: ['개구리가 수영을 해요', '호수에서 연을 날려요', '강아지가 뼈다귀를 찾아요'] },
+        { word: 'We make a cake at home.', chunks: ['We', 'make', 'a', 'cake', 'at', 'home.'], meaning: '집에서 케이크를 만들어요', emoji: '🎂🏠', rule: '매직 E 문장', tip: 'make, cake, home — 끝의 e가 마법을 부려요!', distractors: ['빨간 게가 배 위에 있어요', '호수까지 자전거를 타요', '물고기가 가게에 있어요'] },
+        { word: 'The dog has a big bone.', chunks: ['The', 'dog', 'has', 'a', 'big', 'bone.'], meaning: '강아지가 큰 뼈다귀를 가졌어요', emoji: '🐶🦴', rule: '문장 읽기', tip: 'dog(강아지) + big(큰) + bone(뼈다귀)!', distractors: ['집에서 케이크를 만들어요', '개구리가 수영을 해요', '별이 하늘에서 빛나요'] },
+        { word: 'The fish is in the shop.', chunks: ['The', 'fish', 'is', 'in', 'the', 'shop.'], meaning: '물고기가 가게 안에 있어요', emoji: '🐟🏪', rule: 'sh 문장', tip: 'fish와 shop에 모두 "쉬~(sh)" 소리가 들어있어요!', distractors: ['강아지가 뼈다귀를 가졌어요', '호수까지 자전거를 타요', '개구리가 수영할 수 있어요'] }
+      ]
+    }
+  ];
+
+  const STARTERS = {
+    pyrodino: {
+      id: 'pyrodino',
+      stages: [
+        { name: '파이리노', art: 'pyrodino_1', title: '1단계 불꽃 공룡' },
+        { name: '블레이즈렉스', art: 'pyrodino_2', title: '2단계 진화!' },
+        { name: '인페르노드래곤', art: 'pyrodino_3', title: '3단계 최종 진화!' }
+      ]
+    },
+    voltkid: {
+      id: 'voltkid',
+      stages: [
+        { name: '볼트키드', art: 'voltkid_1', title: '1단계 번개 로봇' },
+        { name: '썬더봇', art: 'voltkid_2', title: '2단계 진화!' },
+        { name: '기가볼트킹', art: 'voltkid_3', title: '3단계 최종 진화!' }
+      ]
+    },
+    aquafin: {
+      id: 'aquafin',
+      stages: [
+        { name: '아쿠아핀', art: 'aquafin_1', title: '1단계 아기 상어' },
+        { name: '샤크웨이브', art: 'aquafin_2', title: '2단계 진화!' },
+        { name: '타이달로드', art: 'aquafin_3', title: '3단계 최종 진화!' }
+      ]
+    }
+  };
+
+  const EGG_TIERS = [
+    {
+      id: 'normal', name: '초원 일반 알', cost: 50,
+      desc: '커먼 60% · 레어 30% · 에픽 9% · 전설 1%',
+      weights: { COMMON: 60, RARE: 30, EPIC: 9, LEGENDARY: 1, MYTHIC: 0 }
+    },
+    {
+      id: 'rare', name: '스카이 레어 알', cost: 120,
+      desc: '레어 50% · 에픽 35% · 전설 12% · 신화 3%',
+      weights: { COMMON: 0, RARE: 50, EPIC: 35, LEGENDARY: 12, MYTHIC: 3 }
+    },
+    {
+      id: 'legend', name: '황금 전설 알', cost: 250,
+      desc: '에픽 45% · 전설 40% · 신화 15%',
+      weights: { COMMON: 0, RARE: 0, EPIC: 45, LEGENDARY: 40, MYTHIC: 15 }
+    }
+  ];
+
+  const PET_POOL = {
+    COMMON: [
+      { id: 'leafhopper', name: '리프호퍼', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 },
+      { id: 'magmacrab', name: '마그마랩', rarity: 'COMMON', coinBonus: 15, atkBonus: 5 }
+    ],
+    RARE: [
+      { id: 'sparkowl', name: '스파크부엉', rarity: 'RARE', coinBonus: 30, atkBonus: 10 },
+      { id: 'astrocub', name: '우주 아기곰', rarity: 'RARE', coinBonus: 30, atkBonus: 10 }
+    ],
+    EPIC: [
+      { id: 'shadowknight', name: '다크나이트', rarity: 'EPIC', coinBonus: 50, atkBonus: 18 },
+      { id: 'aquafin_2', name: '샤크웨이브', rarity: 'EPIC', coinBonus: 50, atkBonus: 18 }
+    ],
+    LEGENDARY: [
+      { id: 'cyberrex', name: '사이버렉스', rarity: 'LEGENDARY', coinBonus: 80, atkBonus: 28 },
+      { id: 'voltkid_3', name: '기가볼트킹', rarity: 'LEGENDARY', coinBonus: 80, atkBonus: 28 }
+    ],
+    MYTHIC: [
+      { id: 'mythicdragon', name: '신화 파닉스 드래곤', rarity: 'MYTHIC', coinBonus: 150, atkBonus: 45 }
+    ]
+  };
+
+  const RARITY_STYLES = {
+    COMMON:    'bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30',
+    RARE:      'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
+    EPIC:      'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/30',
+    LEGENDARY: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40',
+    MYTHIC:    'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40'
+  };
+
+  /* =========================================================
+     3. AUDIO SYNTH & SPEECH ENGINE (Zero External Dependencies)
+     ========================================================= */
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, dur = 0.12, type = 'triangle', vol = 0.14, delay = 0) {
+    if (state.muted) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + delay);
+    osc.stop(ctx.currentTime + delay + dur);
+  }
+
+  const SFX = {
+    tap:     () => playTone(520, 0.06, 'sine', 0.09),
+    hit:     () => { playTone(320, 0.08, 'square', 0.12); playTone(540, 0.12, 'triangle', 0.14, 0.06); },
+    crit:    () => { playTone(523, 0.08, 'sawtooth', 0.12); playTone(659, 0.08, 'sawtooth', 0.12, 0.07); playTone(1046, 0.22, 'triangle', 0.16, 0.14); },
+    wrong:   () => { playTone(220, 0.14, 'sawtooth', 0.1); playTone(170, 0.18, 'sawtooth', 0.1, 0.12); },
+    capture: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.16, 'triangle', 0.15, i * 0.1)); },
+    crack:   () => { playTone(400, 0.06, 'square', 0.12); playTone(620, 0.08, 'triangle', 0.12, 0.05); },
+    mythic:  () => { [523, 659, 784, 988, 1046, 1318].forEach((f, i) => playTone(f, 0.2, 'triangle', 0.16, i * 0.09)); }
+  };
+
+  function speakEnglish(text, rate = 0.88) {
+    if (state.muted || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/✨/g, '').trim();
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = 'en-US';
+    utter.rate = rate;
+    utter.pitch = 1.05;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Phonetic chunk pronunciation helper so single chunks sound natural
+  const CHUNK_SPEECH = {
+    'sh': 'shh', 'ch': 'chuh', 'fr': 'fru', 'st': 'stuh', 'cr': 'cru',
+    'dr': 'dru', 'sw': 'swuh', 'ar': 'ar', 'e✨': 'magic e'
+  };
+
+  /* =========================================================
+     4. PERSISTENT STATE
+     ========================================================= */
+  const STORAGE_KEY = 'phonicsmon_adventure_v1';
+  const DEFAULT_STATE = {
+    coins: 120,
+    streak: 0,
+    bestStreak: 0,
+    starterId: 'pyrodino',
+    partnerLv: 1,
+    partnerXp: 0,
+    muted: false,
+    equippedPetId: null,
+    collection: [
+      { id: 'pyrodino_1', name: '파이리노', rarity: 'RARE', coinBonus: 10, atkBonus: 5, source: '파트너' }
+    ],
+    wordStats: {}, // { word: { correct: 0, wrong: 0, rule: '...' } }
+    totalCorrect: 0,
+    totalAttempts: 0,
+    micCrits: 0
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+    } catch {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function getPartnerInfo() {
+    const line = STARTERS[state.starterId] || STARTERS.pyrodino;
+    const stageIdx = state.partnerLv >= 6 ? 2 : state.partnerLv >= 3 ? 1 : 0;
+    return { ...line.stages[stageIdx], stageIdx, lv: state.partnerLv };
+  }
+
+  function getEquippedPet() {
+    if (!state.equippedPetId) return null;
+    return state.collection.find(m => m.id === state.equippedPetId) || null;
+  }
+
+  function xpNeededForNext(lv) {
+    return 80 + (lv - 1) * 40;
+  }
+
+  /* =========================================================
+     5. BATTLE & GAMEPLAY CONTROLLER
+     ========================================================= */
+  const battle = {
+    world: null,
+    isWeaknessMode: false,
+    stageIdx: 0,
+    enemy: null,
+    enemyHp: 100,
+    enemyMaxHp: 100,
+    partnerHp: 100,
+    currentWord: null,
+    questionMode: 'blend', // 'blend' | 'listen' | 'sentence'
+    locked: false,
+    recognition: null,
+    isListening: false
+  };
+
+  function allWordsList() {
+    return WORLDS.flatMap(w => w.words.map(item => ({ ...item, worldId: w.id })));
+  }
+
+  function getWeakWords() {
+    const all = allWordsList();
+    return all.filter(item => {
+      const st = state.wordStats[item.word];
+      return st && st.wrong > 0 && st.wrong >= st.correct;
+    });
+  }
+
+  function startWorld(worldId, isWeakness = false) {
+    SFX.tap();
+    battle.isWeaknessMode = isWeakness;
+    battle.world = WORLDS.find(w => w.id === worldId) || WORLDS[0];
+    battle.stageIdx = 0;
+    showView('battle');
+    setupEncounter();
+  }
+
+  function setupEncounter() {
+    const w = battle.world;
+    const monTemplate = w.monsters[battle.stageIdx % w.monsters.length];
+    const isBoss = Boolean(monTemplate.isBoss) || battle.isWeaknessMode;
+    battle.enemy = { ...monTemplate, isBoss };
+    battle.enemyMaxHp = isBoss ? 140 : 100;
+    battle.enemyHp = battle.enemyMaxHp;
+    battle.partnerHp = 100;
+    battle.locked = false;
+
+    document.getElementById('battle-world-badge').textContent =
+      battle.isWeaknessMode ? '🎯 AI 약점 특훈' : `${w.icon} ${w.name}`;
+    document.getElementById('battle-stage-counter').textContent =
+      `${battle.stageIdx + 1} / ${w.monsters.length} 배틀`;
+    document.getElementById('boss-banner').classList.toggle('hidden', !isBoss);
+
+    // Render combatants
+    const partner = getPartnerInfo();
+    document.getElementById('b-partner-name').textContent = partner.name;
+    document.getElementById('b-partner-lv').textContent = partner.lv;
+    document.getElementById('b-partner-art').innerHTML = monsterSVG(partner.art);
+
+    const pet = getEquippedPet();
+    const petMini = document.getElementById('b-pet-mini');
+    if (pet) {
+      petMini.innerHTML = monsterSVG(pet.id);
+      petMini.classList.remove('hidden');
+    } else {
+      petMini.classList.add('hidden');
+    }
+
+    document.getElementById('b-enemy-name').textContent = battle.enemy.name;
+    const rarityEl = document.getElementById('b-enemy-rarity');
+    rarityEl.textContent = battle.enemy.rarity;
+    rarityEl.className = `text-xs font-extrabold px-1.5 py-0.5 rounded border shrink-0 ${RARITY_STYLES[battle.enemy.rarity]}`;
+    document.getElementById('b-enemy-art').innerHTML = monsterSVG(battle.enemy.id);
+    document.getElementById('b-enemy-art').classList.remove('opacity-0');
+    document.getElementById('b-pokeball-overlay').classList.add('hidden');
+
+    updateBattleBars();
+    document.getElementById('panel-capture').classList.add('hidden');
+    document.getElementById('panel-victory').classList.add('hidden');
+    document.getElementById('panel-question').classList.remove('hidden');
+
+    setBattleLog(`야생 ${battle.enemy.name}이(가) 나타났다! 영어 단어를 읽어 공격하자!`);
+    nextQuestion();
+  }
+
+  function updateBattleBars() {
+    const ePct = Math.max(0, Math.round((battle.enemyHp / battle.enemyMaxHp) * 100));
+    document.getElementById('b-enemy-hp').style.width = `${ePct}%`;
+    document.getElementById('b-enemy-hp-text').textContent = `${Math.max(0, battle.enemyHp)} / ${battle.enemyMaxHp}`;
+    document.getElementById('b-partner-hp').style.width = `${Math.max(0, battle.partnerHp)}%`;
+  }
+
+  function setBattleLog(msg) {
+    document.getElementById('b-log').textContent = msg;
+  }
+
+  function pickNextWord() {
+    let pool = battle.isWeaknessMode ? getWeakWords() : battle.world.words;
+    if (!pool.length) pool = battle.world.words;
+    // Prefer words with higher wrong ratio or not just asked
+    const filtered = pool.length > 1 && battle.currentWord
+      ? pool.filter(w => w.word !== battle.currentWord.word)
+      : pool;
+    // Weight weak words slightly higher
+    const weighted = [];
+    filtered.forEach(item => {
+      const st = state.wordStats[item.word];
+      const weight = st && st.wrong > st.correct ? 3 : 1;
+      for (let i = 0; i < weight; i++) weighted.push(item);
+    });
+    return weighted[Math.floor(Math.random() * weighted.length)];
+  }
+
+  function nextQuestion() {
+    battle.locked = false;
+    stopMicIfRunning();
+
+    const item = pickNextWord();
+    battle.currentWord = item;
+
+    const isSentence = Boolean(battle.world.isSentenceWorld) && !battle.isWeaknessMode;
+    battle.questionMode = isSentence ? 'sentence' : (Math.random() < 0.65 ? 'blend' : 'listen');
+
+    const modeLabel = document.getElementById('q-mode-label');
+    const ruleBadge = document.getElementById('q-rule-badge');
+    const tilesEl = document.getElementById('q-tiles');
+    const sentenceEl = document.getElementById('q-sentence');
+    const listenEl = document.getElementById('q-listen-prompt');
+    const tipBox = document.getElementById('q-tip-box');
+
+    ruleBadge.textContent = `규칙: ${item.rule}`;
+    tipBox.textContent = `💡 ${item.tip}`;
+    tipBox.classList.add('hidden');
+
+    tilesEl.classList.add('hidden');
+    sentenceEl.classList.add('hidden');
+    listenEl.classList.add('hidden');
+
+    if (battle.questionMode === 'blend') {
+      modeLabel.textContent = '🔤 소리 블록 합쳐 읽기 공격';
+      tilesEl.classList.remove('hidden');
+      tilesEl.innerHTML = item.chunks.map((ch, idx) => {
+        const isSpecial = ch.length >= 2 || ch.includes('✨');
+        const cls = isSpecial
+          ? 'bg-amber-500/20 border-amber-500/50 text-amber-700 dark:text-amber-300'
+          : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]';
+        return `<button type="button" data-chunk="${idx}"
+          class="phonics-tile min-w-[52px] sm:min-w-[64px] h-14 sm:h-16 px-3 rounded-2xl border-2 font-black text-2xl sm:text-3xl tracking-wide flex items-center justify-center ${cls}">
+          ${ch}
+        </button>`;
+      }).join('');
+
+      tilesEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ch = item.chunks[Number(btn.dataset.chunk)];
+          btn.classList.add('speaking');
+          setTimeout(() => btn.classList.remove('speaking'), 350);
+          speakEnglish(CHUNK_SPEECH[ch] || ch, 0.78);
+        });
+      });
+      renderMeaningChoices(item);
+    } else if (battle.questionMode === 'listen') {
+      modeLabel.textContent = '👂 듣고 알맞은 영어 단어 찾기';
+      listenEl.classList.remove('hidden');
+      document.getElementById('q-listen-emoji').textContent = item.emoji;
+      document.getElementById('q-listen-meaning').textContent = item.meaning;
+      renderSpellingChoices(item);
+      setTimeout(() => speakEnglish(item.word, 0.85), 250);
+    } else {
+      modeLabel.textContent = '📖 짧은 문장 읽기 챌린지';
+      sentenceEl.classList.remove('hidden');
+      sentenceEl.innerHTML = item.chunks.map(word =>
+        `<button type="button" class="phonics-tile px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold text-lg sm:text-xl">${word}</button>`
+      ).join('');
+      sentenceEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.add('speaking');
+          setTimeout(() => btn.classList.remove('speaking'), 300);
+          speakEnglish(btn.textContent, 0.82);
+        });
+      });
+      renderSentenceChoices(item);
+    }
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderMeaningChoices(target) {
+    const others = shuffle(allWordsList().filter(w => w.word !== target.word && !w.word.includes(' '))).slice(0, 3);
+    const options = shuffle([target, ...others]);
+    const container = document.getElementById('q-choices');
+    container.innerHTML = options.map(opt => `
+      <button type="button" data-answer="${opt.word}"
+        class="btn-press p-3.5 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] hover:border-[var(--primary)] flex flex-col items-center justify-center gap-1 min-h-[82px]">
+        <span class="text-2xl sm:text-3xl leading-none">${opt.emoji}</span>
+        <span class="text-sm font-extrabold">${opt.meaning}</span>
+      </button>
+    `).join('');
+    bindChoiceHandlers(target.word);
+  }
+
+  function renderSpellingChoices(target) {
+    const options = shuffle([target.word, ...target.distractors.slice(0, 3)]);
+    const container = document.getElementById('q-choices');
+    container.innerHTML = options.map(word => `
+      <button type="button" data-answer="${word}"
+        class="btn-press p-4 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-xl sm:text-2xl font-black tracking-wide min-h-[72px]">
+        ${word}
+      </button>
+    `).join('');
+    bindChoiceHandlers(target.word);
+  }
+
+  function renderSentenceChoices(target) {
+    const options = shuffle([
+      { label: target.meaning, emoji: target.emoji, isCorrect: true },
+      ...target.distractors.slice(0, 3).map(d => ({ label: d, emoji: '💬', isCorrect: false }))
+    ]);
+    const container = document.getElementById('q-choices');
+    container.innerHTML = options.map(opt => `
+      <button type="button" data-answer="${opt.isCorrect ? target.word : 'wrong'}"
+        class="btn-press p-3 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] hover:border-[var(--primary)] flex flex-col items-center justify-center gap-1 min-h-[78px] text-center">
+        <span class="text-xl leading-none">${opt.emoji}</span>
+        <span class="text-xs sm:text-sm font-extrabold leading-snug">${opt.label}</span>
+      </button>
+    `).join('');
+    bindChoiceHandlers(target.word);
+  }
+
+  function bindChoiceHandlers(correctValue) {
+    document.querySelectorAll('#q-choices button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (battle.locked) return;
+        const isCorrect = btn.dataset.answer === correctValue;
+        handleAnswer(isCorrect, false, btn);
+      });
+    });
+  }
+
+  function handleAnswer(isCorrect, isMicCrit = false, clickedBtn = null) {
+    battle.locked = true;
+    const item = battle.currentWord;
+    if (!state.wordStats[item.word]) {
+      state.wordStats[item.word] = { correct: 0, wrong: 0, rule: item.rule, meaning: item.meaning, emoji: item.emoji };
+    }
+    state.totalAttempts += 1;
+
+    if (isCorrect) {
+      state.wordStats[item.word].correct += 1;
+      state.totalCorrect += 1;
+      state.streak += 1;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      if (isMicCrit) state.micCrits += 1;
+
+      if (clickedBtn) {
+        clickedBtn.classList.add('border-emerald-500', 'bg-emerald-500/15');
+      }
+
+      const pet = getEquippedPet();
+      const baseDmg = 38 + state.partnerLv * 4 + (pet ? pet.atkBonus : 0);
+      const streakBonus = Math.min(20, state.streak * 3);
+      const dmg = isMicCrit ? (baseDmg + streakBonus) * 2 : (baseDmg + streakBonus);
+
+      battle.enemyHp = Math.max(0, battle.enemyHp - dmg);
+      isMicCrit ? SFX.crit() : SFX.hit();
+      speakEnglish(item.word, 0.9);
+
+      // Animate lunge + enemy hit + floating damage
+      const pArt = document.getElementById('b-partner-art');
+      const eArt = document.getElementById('b-enemy-art');
+      pArt.classList.remove('anim-float');
+      pArt.classList.add('anim-lunge');
+      eArt.classList.remove('anim-float');
+      eArt.classList.add('anim-hit');
+      showDamageFloat(isMicCrit ? `⚡ CRIT -${dmg}!` : `-${dmg}!`, isMicCrit ? 'text-amber-500' : 'text-rose-500');
+
+      setTimeout(() => {
+        pArt.classList.remove('anim-lunge'); pArt.classList.add('anim-float');
+        eArt.classList.remove('anim-hit'); eArt.classList.add('anim-float');
+      }, 450);
+
+      updateBattleBars();
+      setBattleLog(isMicCrit
+        ? `⚡ 엄청난 발음! 크리티컬 2배 공격 (${dmg} 데미지)!`
+        : `💥 정답! "${item.word}" 공격으로 ${dmg} 데미지!`);
+
+      saveState();
+      updateHeader();
+
+      // Ready for Pokéball capture if HP <= 30%
+      setTimeout(() => {
+        if (battle.enemyHp <= Math.round(battle.enemyMaxHp * 0.3)) {
+          enterCapturePhase();
+        } else {
+          nextQuestion();
+        }
+      }, 950);
+    } else {
+      state.wordStats[item.word].wrong += 1;
+      state.streak = 0;
+      SFX.wrong();
+
+      if (clickedBtn) {
+        clickedBtn.classList.add('border-rose-500', 'bg-rose-500/15');
+      }
+      battle.partnerHp = Math.max(20, battle.partnerHp - 15);
+      updateBattleBars();
+      document.getElementById('q-tip-box').classList.remove('hidden');
+      setBattleLog(`아쉬워요! 힌트를 보고 다시 읽어볼까요? (${item.rule})`);
+      speakEnglish(item.word, 0.72);
+      saveState();
+      updateHeader();
+
+      setTimeout(() => { battle.locked = false; }, 600);
+    }
+  }
+
+  function showDamageFloat(text, colorCls) {
+    const el = document.getElementById('b-damage-float');
+    el.textContent = text;
+    el.className = `absolute top-1 left-1/2 -translate-x-1/2 text-lg sm:text-xl font-black pointer-events-none whitespace-nowrap anim-dmg ${colorCls}`;
+    el.classList.remove('hidden');
+    setTimeout(() => el.classList.add('hidden'), 900);
+  }
+
+  function enterCapturePhase() {
+    document.getElementById('panel-question').classList.add('hidden');
+    document.getElementById('panel-capture').classList.remove('hidden');
+    document.getElementById('cap-monster-name').textContent = battle.enemy.name;
+    setBattleLog(`지금이야! 몬스터볼을 던져 ${battle.enemy.name}을(를) 잡자!`);
+  }
+
+  function throwPokeball() {
+    const btn = document.getElementById('btn-throw-ball');
+    btn.disabled = true;
+    SFX.tap();
+
+    const overlay = document.getElementById('b-pokeball-overlay');
+    const svg = document.getElementById('b-pokeball-svg');
+    const core = document.getElementById('b-pokeball-core');
+    const enemyArt = document.getElementById('b-enemy-art');
+
+    overlay.classList.remove('hidden');
+    svg.classList.remove('anim-ball-wobble');
+    svg.classList.add('anim-ball-throw');
+    core.setAttribute('fill', '#f59e0b');
+    setBattleLog('🔴 몬스터볼을 던졌다!');
+
+    setTimeout(() => {
+      enemyArt.classList.add('opacity-0');
+      svg.classList.remove('anim-ball-throw');
+      svg.classList.add('anim-ball-wobble');
+      SFX.crack();
+      setBattleLog('흔들... 흔들... 과연 잡힐까?');
+    }, 650);
+
+    setTimeout(() => {
+      core.setAttribute('fill', '#10b981');
+      SFX.capture();
+      btn.disabled = false;
+      completeCapture();
+    }, 1950);
+  }
+
+  function completeCapture() {
+    const pet = getEquippedPet();
+    const coinMult = 1 + (pet ? pet.coinBonus / 100 : 0);
+    const baseCoins = battle.enemy.isBoss ? 70 : 35;
+    const earnedCoins = Math.round(baseCoins * coinMult);
+    const earnedXp = battle.enemy.isBoss ? 65 : 40;
+
+    state.coins += earnedCoins;
+    state.partnerXp += earnedXp;
+
+    // Check Level Up & Evolution
+    const prevStage = getPartnerInfo().stageIdx;
+    let leveledUp = false;
+    while (state.partnerXp >= xpNeededForNext(state.partnerLv)) {
+      state.partnerXp -= xpNeededForNext(state.partnerLv);
+      state.partnerLv += 1;
+      leveledUp = true;
+    }
+    const newPartner = getPartnerInfo();
+    const evolved = newPartner.stageIdx > prevStage;
+
+    // Register caught monster in collection if new
+    const alreadyOwned = state.collection.some(m => m.id === battle.enemy.id);
+    if (!alreadyOwned) {
+      const bonusMap = { COMMON: [15, 5], RARE: [25, 10], EPIC: [45, 16], LEGENDARY: [75, 25], MYTHIC: [140, 40] };
+      const [cb, ab] = bonusMap[battle.enemy.rarity] || [15, 5];
+      state.collection.push({
+        id: battle.enemy.id,
+        name: battle.enemy.name.replace(' (보스)', ''),
+        rarity: battle.enemy.rarity,
+        coinBonus: cb,
+        atkBonus: ab,
+        source: '포획'
+      });
+    }
+
+    saveState();
+    updateHeader();
+
+    document.getElementById('panel-capture').classList.add('hidden');
+    document.getElementById('panel-victory').classList.remove('hidden');
+    document.getElementById('vic-title').textContent = alreadyOwned
+      ? `✨ ${battle.enemy.name} 포획 성공! (보너스 획득)`
+      : `🎉 신난다! ${battle.enemy.name} 도감 신규 등록!`;
+    document.getElementById('vic-monster-art').innerHTML = monsterSVG(battle.enemy.id);
+    document.getElementById('vic-rewards').innerHTML = `
+      <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">🪙 +${earnedCoins} 코인</span>
+      <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">⭐ +${earnedXp} XP</span>
+      ${leveledUp ? `<span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400">🆙 Lv.${state.partnerLv} 달성!</span>` : ''}
+    `;
+
+    const evoBox = document.getElementById('vic-evo-notice');
+    if (evolved) {
+      evoBox.textContent = `🌟 진화 대성공! 파트너가 [${newPartner.name}]으로 진화했어요!`;
+      evoBox.classList.remove('hidden');
+      SFX.mythic();
+    } else {
+      evoBox.classList.add('hidden');
+    }
+
+    setBattleLog(`포획 완료! 코인 ${earnedCoins}개와 경험치 ${earnedXp}을 얻었어요!`);
+  }
+
+  /* =========================================================
+     6. WEB SPEECH RECOGNITION (MIC CRITICAL HIT)
+     ========================================================= */
+  function stopMicIfRunning() {
+    if (battle.recognition && battle.isListening) {
+      try { battle.recognition.stop(); } catch {}
+    }
+    battle.isListening = false;
+    updateMicUI(false);
+  }
+
+  function updateMicUI(listening, statusText = null) {
+    const btn = document.getElementById('btn-mic-attack');
+    const label = document.getElementById('mic-label');
+    const status = document.getElementById('mic-status');
+    if (listening) {
+      btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+      btn.classList.add('bg-rose-500', 'hover:bg-rose-600');
+      label.textContent = '듣고 있어요! 영어로 크게 읽어주세요...';
+      status.textContent = statusText || '마이크에 대고 또박또박 말해보세요!';
+    } else {
+      btn.classList.remove('bg-rose-500', 'hover:bg-rose-600');
+      btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+      label.textContent = '소리 내어 읽고 크리티컬 2배 공격!';
+      status.textContent = statusText || '마이크가 어렵다면 아래 보기 카드를 터치해도 공격할 수 있어요!';
+    }
+  }
+
+  function startMicAttack() {
+    if (battle.locked) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      updateMicUI(false, '이 브라우저에서는 음성 인식이 지원되지 않아요. 아래 카드를 터치해 공격하세요!');
+      return;
+    }
+    if (battle.isListening) {
+      stopMicIfRunning();
+      return;
+    }
+
+    const rec = new SR();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+    battle.recognition = rec;
+    battle.isListening = true;
+    updateMicUI(true);
+
+    rec.onresult = (e) => {
+      battle.isListening = false;
+      const transcripts = [];
+      for (let i = 0; i < e.results[0].length; i++) {
+        transcripts.push(e.results[0][i].transcript.toLowerCase().replace(/[^a-z\s]/g, '').trim());
+      }
+      const targetClean = battle.currentWord.word.toLowerCase().replace(/[^a-z\s]/g, '').trim();
+      const targetWords = targetClean.split(/\s+/);
+
+      // Kid-friendly matching: exact, contains, or >=60% words matched for sentences
+      const matched = transcripts.some(t => {
+        if (!t) return false;
+        if (t === targetClean || t.includes(targetClean) || targetClean.includes(t)) return true;
+        if (targetWords.length > 1) {
+          const hitCount = targetWords.filter(tw => t.includes(tw)).length;
+          return hitCount >= Math.ceil(targetWords.length * 0.6);
+        }
+        // Forgiving edit distance 1 for short words (e.g. ship/sheep)
+        return Math.abs(t.length - targetClean.length) <= 1 && t[0] === targetClean[0];
+      });
+
+      if (matched) {
+        updateMicUI(false, `🎤 인식 성공: "${transcripts[0]}" → 크리티컬 히트!`);
+        handleAnswer(true, true);
+      } else {
+        updateMicUI(false, `🎤 "${transcripts[0] || '...'}"로 들렸어요! 다시 읽거나 아래 카드를 눌러보세요.`);
+        SFX.wrong();
+      }
+    };
+
+    rec.onerror = () => {
+      battle.isListening = false;
+      updateMicUI(false, '마이크 권한이 없거나 소리가 작아요. 아래 카드를 터치해도 공격할 수 있어요!');
+    };
+    rec.onend = () => {
+      if (battle.isListening) {
+        battle.isListening = false;
+        updateMicUI(false);
+      }
+    };
+
+    try { rec.start(); } catch {
+      battle.isListening = false;
+      updateMicUI(false, '마이크를 시작할 수 없어요. 아래 카드를 터치해 공격하세요!');
+    }
+  }
+
+  /* =========================================================
+     7. ROBLOX EGG HATCHING SYSTEM
+     ========================================================= */
+  const hatchState = { activeTier: null, tapsLeft: 3, rolledPet: null };
+
+  function renderEggShop() {
+    const luckPct = Math.min(25, state.streak * 2);
+    document.getElementById('egg-luck-bonus').textContent = `+${luckPct}%`;
+
+    const grid = document.getElementById('egg-shop-grid');
+    grid.innerHTML = EGG_TIERS.map(egg => {
+      const canBuy = state.coins >= egg.cost;
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col items-center text-center gap-2.5">
+          <div class="w-20 h-20 anim-float">${eggSVG(egg.id, 0)}</div>
+          <div>
+            <div class="text-sm font-extrabold">${egg.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${egg.desc}</div>
+          </div>
+          <button type="button" data-buy-egg="${egg.id}"
+            class="btn-press w-full py-2.5 rounded-xl font-extrabold text-xs ${canBuy ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] opacity-60'}">
+            🪙 ${egg.cost} 코인으로 뽑기
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-buy-egg]').forEach(btn => {
+      btn.addEventListener('click', () => buyEgg(btn.dataset.buyEgg));
+    });
+  }
+
+  function buyEgg(tierId) {
+    const tier = EGG_TIERS.find(e => e.id === tierId);
+    if (!tier || state.coins < tier.cost) {
+      SFX.wrong();
+      return;
+    }
+    state.coins -= tier.cost;
+    saveState();
+    updateHeader();
+    renderEggShop();
+
+    // Roll rarity with streak luck boost
+    const luckBoost = Math.min(20, state.streak * 2);
+    const w = { ...tier.weights };
+    if (w.LEGENDARY > 0) w.LEGENDARY += Math.round(luckBoost * 0.6);
+    if (w.MYTHIC > 0) w.MYTHIC += Math.round(luckBoost * 0.4);
+    const total = Object.values(w).reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    let rarity = 'COMMON';
+    for (const [k, val] of Object.entries(w)) {
+      r -= val;
+      if (r <= 0) { rarity = k; break; }
+    }
+    const pool = PET_POOL[rarity] || PET_POOL.COMMON;
+    const pet = { ...pool[Math.floor(Math.random() * pool.length)], source: '알 부화' };
+
+    hatchState.activeTier = tierId;
+    hatchState.tapsLeft = 3;
+    hatchState.rolledPet = pet;
+
+    const stage = document.getElementById('egg-hatch-stage');
+    stage.classList.remove('hidden');
+    document.getElementById('hatch-result').classList.add('hidden');
+    document.getElementById('btn-tap-egg').classList.remove('hidden');
+    document.getElementById('hatch-prompt').classList.remove('hidden');
+    document.getElementById('hatch-prompt').textContent = '알을 3번 톡톡 두드려 부화시키세요! (남은 터치: 3)';
+    document.getElementById('hatch-egg-svg').innerHTML = eggSVG(tierId, 0);
+    stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    SFX.tap();
+  }
+
+  function tapHatchEgg() {
+    if (!hatchState.activeTier || hatchState.tapsLeft <= 0) return;
+    hatchState.tapsLeft -= 1;
+    SFX.crack();
+
+    const svgWrap = document.getElementById('hatch-egg-svg');
+    svgWrap.classList.remove('anim-egg-shake');
+    void svgWrap.offsetWidth;
+    svgWrap.classList.add('anim-egg-shake');
+
+    if (hatchState.tapsLeft > 0) {
+      svgWrap.innerHTML = eggSVG(hatchState.activeTier, 3 - hatchState.tapsLeft);
+      document.getElementById('hatch-prompt').textContent = `쩌적! 금이 가고 있어요! (남은 터치: ${hatchState.tapsLeft})`;
+    } else {
+      // Hatched!
+      const pet = hatchState.rolledPet;
+      const exists = state.collection.some(m => m.id === pet.id);
+      if (!exists) state.collection.push(pet);
+      saveState();
+
+      if (pet.rarity === 'MYTHIC' || pet.rarity === 'LEGENDARY') SFX.mythic();
+      else SFX.capture();
+
+      document.getElementById('btn-tap-egg').classList.add('hidden');
+      document.getElementById('hatch-prompt').classList.add('hidden');
+
+      const badge = document.getElementById('hatch-rarity-badge');
+      badge.textContent = `★ ${pet.rarity} ★`;
+      badge.className = `inline-block px-3.5 py-1 rounded-full text-xs font-black tracking-wider border ${RARITY_STYLES[pet.rarity]}`;
+
+      document.getElementById('hatch-pet-art').innerHTML = monsterSVG(pet.id);
+      document.getElementById('hatch-pet-name').textContent = exists ? `${pet.name} (중복 보너스 +20 코인!)` : `${pet.name} 탄생!`;
+      document.getElementById('hatch-pet-buff').textContent = `장착 효과: 공격력 +${pet.atkBonus} · 코인 +${pet.coinBonus}%`;
+
+      if (exists) {
+        state.coins += 20;
+        saveState();
+        updateHeader();
+      }
+      document.getElementById('hatch-result').classList.remove('hidden');
+    }
+  }
+
+  /* =========================================================
+     8. RENDERING VIEWS (HOME, DEX, REPORT)
+     ========================================================= */
+  function updateHeader() {
+    const partner = getPartnerInfo();
+    document.getElementById('hdr-partner-name').textContent = partner.name;
+    document.getElementById('hdr-partner-lv').textContent = partner.lv;
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-coins').textContent = state.coins;
+    document.getElementById('btn-mute').textContent = state.muted ? '🔇' : '🔊';
+  }
+
+  function renderHome() {
+    const partner = getPartnerInfo();
+    const xpNeed = xpNeededForNext(state.partnerLv);
+    const xpPct = Math.min(100, Math.round((state.partnerXp / xpNeed) * 100));
+
+    document.getElementById('home-partner-art').innerHTML = monsterSVG(partner.art);
+    document.getElementById('home-partner-stage').textContent = partner.title;
+    document.getElementById('home-partner-name').textContent = partner.name;
+    document.getElementById('home-partner-lv').textContent = partner.lv;
+    document.getElementById('home-xp-text').textContent = `${state.partnerXp} / ${xpNeed}`;
+    document.getElementById('home-xp-bar').style.width = `${xpPct}%`;
+
+    const pet = getEquippedPet();
+    const petBadge = document.getElementById('home-pet-bonus');
+    if (pet) {
+      petBadge.textContent = `펫: ${pet.name} (코인 +${pet.coinBonus}%)`;
+      petBadge.classList.remove('hidden');
+    } else {
+      petBadge.classList.add('hidden');
+    }
+
+    // Weakness banner
+    const weak = getWeakWords();
+    const wBanner = document.getElementById('weakness-banner');
+    if (weak.length > 0) {
+      wBanner.classList.remove('hidden');
+      document.getElementById('weakness-summary').textContent =
+        `복습 추천 단어 ${weak.length}개: ${weak.slice(0, 4).map(w => w.word).join(', ')}`;
+    } else {
+      wBanner.classList.add('hidden');
+    }
+
+    // World cards
+    const grid = document.getElementById('world-grid');
+    grid.innerHTML = WORLDS.map(w => {
+      const mastered = w.words.filter(item => (state.wordStats[item.word]?.correct || 0) >= 2).length;
+      const pct = Math.round((mastered / w.words.length) * 100);
+      return `
+        <button type="button" data-world="${w.id}"
+          class="btn-press text-left bg-[var(--card)] border-2 ${w.borderCls} rounded-2xl p-4 space-y-2.5 hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">
+                ${w.icon}
+              </div>
+              <div>
+                <div class="text-base font-extrabold">${w.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${w.subtitle}</div>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.accentBg}">${w.tag}</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>단어 마스터</span>
+              <span class="font-bold tabular-nums">${mastered} / ${w.words.length} (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-world]').forEach(btn => {
+      btn.addEventListener('click', () => startWorld(btn.dataset.world, false));
+    });
+  }
+
+  function renderDex() {
+    document.getElementById('dex-count-mon').textContent = state.collection.length;
+    const learnedWords = Object.entries(state.wordStats);
+    document.getElementById('dex-count-words').textContent = learnedWords.length;
+
+    // Monsters & Pets grid
+    const mGrid = document.getElementById('dex-monsters-grid');
+    mGrid.innerHTML = state.collection.map(m => {
+      const isEquipped = state.equippedPetId === m.id;
+      return `
+        <button type="button" data-equip-pet="${m.id}"
+          class="btn-press bg-[var(--card)] border-2 ${isEquipped ? 'border-emerald-500' : 'border-[var(--border)]'} rounded-2xl p-3 flex flex-col items-center text-center gap-1.5">
+          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full border ${RARITY_STYLES[m.rarity]}">${m.rarity}</span>
+          <div class="w-16 h-16">${monsterSVG(m.id)}</div>
+          <div class="text-xs sm:text-sm font-extrabold truncate w-full">${m.name}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">공격+${m.atkBonus} · 코인+${m.coinBonus}%</div>
+          <span class="text-xs font-extrabold ${isEquipped ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--muted-foreground)]'}">
+            ${isEquipped ? '✅ 장착 중' : '터치해 장착'}
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    mGrid.querySelectorAll('[data-equip-pet]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.tap();
+        const id = btn.dataset.equipPet;
+        state.equippedPetId = state.equippedPetId === id ? null : id;
+        saveState();
+        renderDex();
+      });
+    });
+
+    // Wordbook grid
+    const wGrid = document.getElementById('dex-words-grid');
+    if (!learnedWords.length) {
+      wGrid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">
+        아직 배틀에서 만난 단어가 없어요! 모험 월드에서 첫 배틀을 시작해 보세요.
+      </div>`;
+    } else {
+      wGrid.innerHTML = learnedWords.map(([word, st]) => {
+        const stars = st.correct >= 3 ? '⭐⭐⭐' : st.correct >= 2 ? '⭐⭐' : st.correct >= 1 ? '⭐' : '🌱';
+        return `
+          <button type="button" data-speak-word="${word}"
+            class="btn-press bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 text-left space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-lg">${st.emoji || '🔤'}</span>
+              <span class="text-xs">${stars}</span>
+            </div>
+            <div class="text-sm sm:text-base font-black truncate">${word}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${st.meaning || ''} · ${st.rule || ''}</div>
+          </button>
+        `;
+      }).join('');
+      wGrid.querySelectorAll('[data-speak-word]').forEach(btn => {
+        btn.addEventListener('click', () => speakEnglish(btn.dataset.speakWord, 0.85));
+      });
+    }
+
+    // Report panel
+    document.getElementById('rep-total-correct').textContent = state.totalCorrect;
+    const acc = state.totalAttempts ? Math.round((state.totalCorrect / state.totalAttempts) * 100) : 0;
+    document.getElementById('rep-accuracy').textContent = `${acc}%`;
+    document.getElementById('rep-mic-crits').textContent = state.micCrits;
+
+    const byRule = {};
+    Object.values(state.wordStats).forEach(st => {
+      const r = st.rule || '기타';
+      if (!byRule[r]) byRule[r] = { c: 0, w: 0 };
+      byRule[r].c += st.correct;
+      byRule[r].w += st.wrong;
+    });
+    const barsEl = document.getElementById('rep-pattern-bars');
+    const entries = Object.entries(byRule);
+    if (!entries.length) {
+      barsEl.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">배틀을 진행하면 파닉스 규칙별 정답률이 자동으로 기록됩니다.</p>`;
+    } else {
+      barsEl.innerHTML = entries.map(([rule, v]) => {
+        const tot = v.c + v.w;
+        const pct = tot ? Math.round((v.c / tot) * 100) : 0;
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold">
+              <span>${rule}</span>
+              <span class="tabular-nums text-[var(--muted-foreground)]">${pct}% (${v.c}/${tot})</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  /* =========================================================
+     9. NAVIGATION & EVENTS
+     ========================================================= */
+  function showView(viewId) {
+    stopMicIfRunning();
+    ['worlds', 'battle', 'eggs', 'dex'].forEach(v => {
+      document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewId);
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      const active = btn.dataset.nav === viewId || (viewId === 'battle' && btn.dataset.nav === 'worlds');
+      btn.className = active
+        ? 'nav-btn btn-press flex flex-col items-center justify-center py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'nav-btn btn-press flex flex-col items-center justify-center py-1.5 rounded-xl text-[var(--muted-foreground)]';
+    });
+
+    if (viewId === 'worlds') renderHome();
+    if (viewId === 'eggs') renderEggShop();
+    if (viewId === 'dex') renderDex();
+  }
+
+  // Bottom Nav
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => { SFX.tap(); showView(btn.dataset.nav); });
+  });
+
+  // Mute Toggle
+  document.getElementById('btn-mute').addEventListener('click', () => {
+    state.muted = !state.muted;
+    saveState();
+    updateHeader();
+  });
+
+  // Weakness Training Button
+  document.getElementById('btn-start-weakness').addEventListener('click', () => {
+    startWorld('volcano', true);
+  });
+
+  // Battle Controls
+  document.getElementById('btn-exit-battle').addEventListener('click', () => showView('worlds'));
+  document.getElementById('btn-speak-normal').addEventListener('click', () => {
+    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.88);
+  });
+  document.getElementById('btn-speak-slow').addEventListener('click', () => {
+    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.58);
+  });
+  document.getElementById('btn-show-tip').addEventListener('click', () => {
+    SFX.tap();
+    document.getElementById('q-tip-box').classList.toggle('hidden');
+  });
+  document.getElementById('btn-mic-attack').addEventListener('click', startMicAttack);
+  document.getElementById('btn-throw-ball').addEventListener('click', throwPokeball);
+  document.getElementById('btn-next-battle').addEventListener('click', () => {
+    SFX.tap();
+    battle.stageIdx = (battle.stageIdx + 1) % battle.world.monsters.length;
+    setupEncounter();
+  });
+  document.getElementById('btn-go-shop-after').addEventListener('click', () => {
+    SFX.tap();
+    showView('eggs');
+  });
+
+  // Egg Tap & Hatch Buttons
+  document.getElementById('btn-tap-egg').addEventListener('click', tapHatchEgg);
+  document.getElementById('btn-equip-hatched').addEventListener('click', () => {
+    if (hatchState.rolledPet) {
+      state.equippedPetId = hatchState.rolledPet.id;
+      saveState();
+      SFX.tap();
+      document.getElementById('egg-hatch-stage').classList.add('hidden');
+      showView('worlds');
+    }
+  });
+  document.getElementById('btn-close-hatch').addEventListener('click', () => {
+    document.getElementById('egg-hatch-stage').classList.add('hidden');
+  });
+
+  // Dex Sub-tabs
+  document.querySelectorAll('.dex-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      SFX.tap();
+      const target = btn.dataset.dextab;
+      document.querySelectorAll('.dex-tab-btn').forEach(b => {
+        const act = b.dataset.dextab === target;
+        b.className = act
+          ? 'dex-tab-btn btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0'
+          : 'dex-tab-btn btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[var(--card)] border border-[var(--border)] shrink-0';
+      });
+      ['monsters', 'words', 'report'].forEach(p => {
+        document.getElementById(`dex-panel-${p}`).classList.toggle('hidden', p !== target);
+      });
+    });
+  });
+
+  // Starter Switch Modal
+  const starterModal = document.getElementById('modal-starter');
+  document.getElementById('btn-switch-starter').addEventListener('click', () => {
+    SFX.tap();
+    const wrap = document.getElementById('starter-options');
+    wrap.innerHTML = Object.values(STARTERS).map(s => {
+      const selected = state.starterId === s.id;
+      const stg = s.stages[state.partnerLv >= 6 ? 2 : state.partnerLv >= 3 ? 1 : 0];
+      return `
+        <button type="button" data-pick-starter="${s.id}"
+          class="btn-press p-3 rounded-2xl border-2 ${selected ? 'border-emerald-500 bg-emerald-500/10' : 'border-[var(--border)] bg-[var(--background)]'} flex flex-col items-center gap-1.5">
+          <div class="w-16 h-16">${monsterSVG(stg.art)}</div>
+          <span class="text-xs font-extrabold">${stg.name}</span>
+        </button>
+      `;
+    }).join('');
+    wrap.querySelectorAll('[data-pick-starter]').forEach(b => {
+      b.addEventListener('click', () => {
+        SFX.capture();
+        state.starterId = b.dataset.pickStarter;
+        saveState();
+        updateHeader();
+        renderHome();
+        starterModal.classList.add('hidden');
+      });
+    });
+    starterModal.classList.remove('hidden');
+  });
+  document.getElementById('btn-close-starter').addEventListener('click', () => starterModal.classList.add('hidden'));
+
+  // Reset Save
+  document.getElementById('btn-reset-save').addEventListener('click', () => {
+    if (confirm('모은 몬스터와 학습 기록을 처음부터 다시 시작할까요?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      updateHeader();
+      showView('worlds');
+    }
+  });
+
+  // Register PWA Service Worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+
+  // Boot
+  updateHeader();
+  showView('worlds');
+})();
+</script>
+</body>
+</html>
