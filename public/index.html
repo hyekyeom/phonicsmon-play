@@ -242,11 +242,22 @@
         </div>
       </div>
 
+      <!-- Gym Badges Showcase (8 Worlds) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-extrabold">🏅 파닉스 체육관 배지 (80% 마스터 시 획득)</span>
+          <span id="home-badge-count" class="text-xs font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0 / 8</span>
+        </div>
+        <div id="home-badge-case" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
       <!-- World Selection Grid -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold">탐험할 파닉스 월드를 선택하세요</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">초등 2학년 맞춤 추천</span>
+          <h2 class="text-sm font-extrabold">탐험할 파닉스 월드를 선택하세요 (1~8단계)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">규칙 먼저 보기 지원</span>
         </div>
 
         <div id="world-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -263,12 +274,16 @@
           class="btn-press px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center gap-1">
           ← 월드 맵
         </button>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="btn-battle-lesson" type="button"
+            class="btn-press px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-extrabold">
+            📚 규칙
+          </button>
           <span id="battle-world-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400">
             불의 화산
           </span>
           <span id="battle-stage-counter" class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">
-            1 / 3 배틀
+            1 / 3
           </span>
         </div>
       </div>
@@ -389,18 +404,26 @@
           </div>
 
           <!-- Audio & Hint Controls -->
-          <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
+          <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap pt-1">
+            <button id="btn-blend-demo" type="button"
+              class="btn-press px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-700 dark:text-sky-300 text-xs font-extrabold flex items-center gap-1">
+              <span>▶</span><span>이어서 읽기</span>
+            </button>
             <button id="btn-speak-normal" type="button"
-              class="btn-press px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold flex items-center gap-1.5 hover:border-[var(--primary)]">
+              class="btn-press px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold flex items-center gap-1 hover:border-[var(--primary)]">
               <span>🔊</span><span>전체 듣기</span>
             </button>
             <button id="btn-speak-slow" type="button"
-              class="btn-press px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold flex items-center gap-1.5 hover:border-[var(--primary)]">
-              <span>🐢</span><span>천천히 듣기</span>
+              class="btn-press px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-extrabold flex items-center gap-1 hover:border-[var(--primary)]">
+              <span>🐢</span><span>천천히</span>
+            </button>
+            <button id="btn-toggle-phonetic" type="button"
+              class="btn-press px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold flex items-center gap-1">
+              <span>🔤</span><span id="phonetic-toggle-text">소리 도우미 ON</span>
             </button>
             <button id="btn-show-tip" type="button"
-              class="btn-press px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-extrabold flex items-center gap-1.5">
-              <span>💡</span><span>읽기 힌트</span>
+              class="btn-press px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-extrabold flex items-center gap-1">
+              <span>💡</span><span>힌트</span>
             </button>
           </div>
 
@@ -419,6 +442,9 @@
             마이크로 직접 말하면 2배 공격! 또는 아래 정답 카드를 터치해 공격하세요.
           </p>
         </div>
+
+        <!-- Story Comprehension Question (World 8) -->
+        <div id="q-story-question" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm font-black text-center"></div>
 
         <!-- Clear Step 2 Choice Instruction -->
         <div id="q-step2-guide" class="px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-extrabold text-center">
@@ -558,9 +584,10 @@
           <div id="dex-region-summary" class="text-xs text-[var(--muted-foreground)] font-bold">
             포획한 포켓몬을 터치해 펫으로 장착하세요!
           </div>
-          <div class="flex gap-1.5">
+          <div class="flex gap-1.5 flex-wrap">
             <button type="button" data-dexfilter="all" class="dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]">전체</button>
             <button type="button" data-dexfilter="owned" class="dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--card)] border border-[var(--border)]">포획</button>
+            <button type="button" data-dexfilter="evolved" class="dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--card)] border border-[var(--border)]">🌟 직접 진화</button>
             <button type="button" data-dexfilter="missing" class="dex-filter-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--card)] border border-[var(--border)]">미포획 ?</button>
           </div>
         </div>
@@ -608,23 +635,44 @@
 
   </main>
 
-  <!-- Starter Selection / Onboarding Modal -->
+  <!-- Starter / Caught Partner Selection Modal -->
   <div id="modal-starter" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-md w-full p-5 space-y-4 anim-pop my-auto">
-      <div class="flex items-center justify-between gap-2">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-lg w-full p-5 space-y-4 anim-pop my-auto max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 shrink-0">
         <div>
           <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400"><svg viewBox="0 0 36 36" class="w-4 h-4 inline-block align-[-2px]"><circle cx="18" cy="18" r="15" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/><path d="M3 18a15 15 0 0 1 30 0z" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/><line x1="3" y1="18" x2="33" y2="18" stroke="#1e293b" stroke-width="3"/><circle cx="18" cy="18" r="5" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/><circle cx="18" cy="18" r="2" fill="#f59e0b"/></svg> 모험 파트너 선택</span>
           <h3 id="starter-modal-title" class="text-lg font-black mt-1">함께 진화할 포켓몬을 골라줘!</h3>
         </div>
         <button id="btn-close-starter" type="button" class="text-sm font-bold text-[var(--muted-foreground)] px-2 py-1">✕</button>
       </div>
-      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-        영어 단어를 읽어 레벨을 올리면 <b>Lv.3 → 2단계 진화</b>, <b>Lv.6 → 3단계 최종 진화</b>를 해요! 각 포켓몬마다 레벨이 따로 저장됩니다.
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed shrink-0">
+        포획한 <b>1단계 포켓몬</b>도 파트너로 골라 <b>Lv.1부터 직접 진화</b>시킬 수 있어요! 다른 포켓몬으로 바꿔도 키우던 레벨이 그대로 저장됩니다.
       </p>
-      <div id="starter-options" class="grid grid-cols-2 gap-2.5"></div>
+      <div id="starter-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto pr-0.5 flex-1"></div>
       <button id="btn-confirm-starter" type="button"
-        class="btn-press w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base shadow-md">
+        class="btn-press shrink-0 w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base shadow-md">
         파이리, 너로 정했다! ⚡
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Phonics Secret Formula Lesson Modal (For Beginners!) -->
+  <div id="modal-lesson" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-lg w-full p-5 space-y-4 anim-pop my-auto max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">📚 배틀 전 30초 소리 특훈</span>
+          <h3 id="lesson-modal-title" class="text-lg font-black mt-1">얼음 동굴 — 이중모음 비밀 공식</h3>
+        </div>
+        <button id="btn-close-lesson" type="button" class="text-sm font-bold text-[var(--muted-foreground)] px-2 py-1">✕</button>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)] shrink-0">
+        처음 보는 영어 규칙도 걱정 마세요! 아래 예시 단어 버튼을 눌러 소리를 한 번씩 들어본 뒤 배틀에 도전해요.
+      </p>
+      <div id="lesson-cards-wrap" class="space-y-3 overflow-y-auto pr-0.5 flex-1"></div>
+      <button id="btn-lesson-start-battle" type="button"
+        class="btn-press shrink-0 w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base shadow-md">
+        ⚔️ 이해했어요! 배틀 시작하기
       </button>
     </div>
   </div>
@@ -1023,7 +1071,7 @@
   /* =========================================================
      2. PHONICS CURRICULUM (2nd Grade: Blends/Digraphs & Magic E)
      ========================================================= */
-  const WORLDS = [
+  let WORLDS = [
     {
       id: 'volcano',
       name: '불의 화산',
@@ -1222,9 +1270,18 @@
     }, {});
   }
 
-  const WORLD_HINT_NAME = { volcano: '불의 화산', thunder: '번개 기지', forest: '풀의 숲', castle: '전설의 성' };
+  const WORLD_HINT_NAME = {
+    volcano: '불의 화산', thunder: '번개 기지', forest: '풀의 숲', castle: '전설의 성',
+    ice: '얼음 동굴', desert: '사막 유적', sky: '하늘 신전', champion: '챔피언 리그'
+  };
   const RARITY_BY_IDX = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'];
-  const WORLD_BY_IDX = ['volcano', 'thunder', 'forest', 'castle'];
+  const WORLD_BY_IDX = ['volcano', 'thunder', 'forest', 'castle', 'ice', 'desert', 'sky', 'champion'];
+
+  let DEX_BY_NUM = new Map();
+  function rebuildDexIndex() {
+    DEX_BY_NUM = new Map(ALL_DEX_POKEMON.map(p => [p.dex, p]));
+  }
+  rebuildDexIndex();
 
   async function hydrateFullPokedex() {
     try {
@@ -1234,30 +1291,45 @@
       if (!Array.isArray(rows) || rows.length < 151) return;
 
       const existingByDex = new Map(ALL_DEX_POKEMON.map(p => [p.dex, p]));
-      const fullList = rows.map(([dex, name, rIdx, wIdx]) => {
+      const fullList = rows.map(([dex, name, rIdx, wIdx, baseDex, nextDex, stage]) => {
         const existing = existingByDex.get(dex);
-        if (existing) return { ...existing, name };
-        const rarity = RARITY_BY_IDX[rIdx] || 'COMMON';
-        const world = WORLD_BY_IDX[wIdx] || 'forest';
-        const isBoss = rarity === 'LEGENDARY' || rarity === 'MYTHIC' || (rarity === 'EPIC' && dex % 2 === 0);
+        const rarity = existing ? existing.rarity : (RARITY_BY_IDX[rIdx] || 'COMMON');
+        const world = existing && existing.world ? existing.world : (WORLD_BY_IDX[wIdx] || 'forest');
+        const isBoss = existing ? Boolean(existing.isBoss) : (rarity === 'LEGENDARY' || rarity === 'MYTHIC' || (rarity === 'EPIC' && dex % 2 === 0));
         return {
-          id: `poke_${dex}`,
+          id: existing ? existing.id : `poke_${dex}`,
           dex,
           name,
           rarity,
           world,
           isBoss,
-          hint: `${WORLD_HINT_NAME[world]}${isBoss ? ' 보스' : ''} / 몬스터볼`
+          isStarter: existing ? Boolean(existing.isStarter) : false,
+          baseDex: baseDex || dex,
+          nextDex: nextDex || 0,
+          stage: stage || 1,
+          hint: existing && existing.hint ? existing.hint : `${WORLD_HINT_NAME[world]}${isBoss ? ' 보스' : ''} / 몬스터볼`
         };
       });
       fullList.sort((a, b) => a.dex - b.dex);
       ALL_DEX_POKEMON = fullList;
       fullList.forEach(p => { POKEMON_META[p.id] = { dex: p.dex, name: p.name }; });
+      rebuildDexIndex();
       rebuildPetPool();
 
-      // Refresh Dex if currently open
-      if (!document.getElementById('view-dex').classList.contains('hidden')) {
-        renderDex();
+      updateHeader();
+      if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
+      if (!document.getElementById('view-dex').classList.contains('hidden')) renderDex();
+    } catch {}
+  }
+
+  async function hydrateCurriculum() {
+    try {
+      const res = await fetch('/curriculum.json');
+      if (!res.ok) return;
+      const worlds = await res.json();
+      if (Array.isArray(worlds) && worlds.length >= 4) {
+        WORLDS = worlds;
+        if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
       }
     } catch {}
   }
@@ -1323,13 +1395,20 @@
 
   // Phonetic chunk pronunciation helper so single chunks sound natural
   const CHUNK_SPEECH = {
-    'sh': 'shh', 'ch': 'chuh', 'fr': 'fru', 'st': 'stuh', 'cr': 'cru',
-    'dr': 'dru', 'sw': 'swuh', 'ar': 'ar', 'e✨': 'magic e'
+    'sh': 'shh', 'ch': 'chuh', 'th': 'thh', 'wh': 'wuh', 'ck': 'kuh', 'ng': 'ng',
+    'fr': 'fru', 'st': 'stuh', 'cr': 'cru', 'dr': 'dru', 'sw': 'swuh', 'cl': 'cluh',
+    'tr': 'truh', 'sl': 'sluh', 'pl': 'pluh', 'sn': 'snuh',
+    'ee': 'ee', 'ea': 'ee', 'oo': 'oo', 'ai': 'ay', 'ay': 'ay', 'oa': 'oh', 'ow': 'oh',
+    'ar': 'ar', 'or': 'or', 'ir': 'er', 'ur': 'er', 'er': 'er',
+    'ou': 'ow', 'oi': 'oy', 'oy': 'oy', 'e✨': 'magic e'
   };
 
   /* =========================================================
-     4. PERSISTENT STATE
+     4. PERSISTENT STATE & DYNAMIC PARTNER EVOLUTION ENGINE
      ========================================================= */
+  const DEFAULT_STARTER_DEXES = [4, 172, 7, 1]; // 파이리, 피츄, 꼬부기, 이상해씨
+  const LEGACY_STARTER_TO_DEX = { pyrodino: 4, voltkid: 172, aquafin: 7, bulba: 1 };
+
   const STORAGE_KEY = 'phonicsmon_adventure_v1';
   const DEFAULT_STATE = {
     coins: 120,
@@ -1337,6 +1416,7 @@
     bestStreak: 0,
     hasChosenStarter: false,
     starterId: 'pyrodino',
+    activePartnerBaseDex: 4,
     partnerLv: 1,
     partnerXp: 0,
     partnerProgress: {
@@ -1345,12 +1425,21 @@
       aquafin:  { lv: 1, xp: 0 },
       bulba:    { lv: 1, xp: 0 }
     },
+    partnerProgressByDex: {
+      '4':   { lv: 1, xp: 0 },
+      '172': { lv: 1, xp: 0 },
+      '7':   { lv: 1, xp: 0 },
+      '1':   { lv: 1, xp: 0 }
+    },
+    evolvedByPartner: [], // dex numbers personally evolved by the user
+    showPhoneticHelper: true,
+    seenWorldLessons: [],
     muted: false,
     equippedPetId: null,
     collection: [
       { id: 'pyrodino_1', name: '파이리', rarity: 'RARE', coinBonus: 10, atkBonus: 5, source: '파트너' }
     ],
-    wordStats: {}, // { word: { correct: 0, wrong: 0, rule: '...' } }
+    wordStats: {},
     totalCorrect: 0,
     totalAttempts: 0,
     micCrits: 0,
@@ -1364,10 +1453,22 @@
       const parsed = JSON.parse(raw);
       const loaded = { ...structuredClone(DEFAULT_STATE), ...parsed };
       loaded.partnerProgress = { ...structuredClone(DEFAULT_STATE.partnerProgress), ...(parsed.partnerProgress || {}) };
-      // Migrate legacy single partnerLv/Xp into active starter progress if needed
-      if (!parsed.partnerProgress && loaded.starterId && loaded.partnerProgress[loaded.starterId]) {
-        loaded.partnerProgress[loaded.starterId] = { lv: loaded.partnerLv || 1, xp: loaded.partnerXp || 0 };
+      loaded.partnerProgressByDex = { ...structuredClone(DEFAULT_STATE.partnerProgressByDex), ...(parsed.partnerProgressByDex || {}) };
+
+      // Migrate legacy starter progress cleanly into partnerProgressByDex
+      if (!parsed.partnerProgressByDex) {
+        Object.entries(LEGACY_STARTER_TO_DEX).forEach(([key, dex]) => {
+          const leg = loaded.partnerProgress[key];
+          if (leg) loaded.partnerProgressByDex[String(dex)] = { lv: leg.lv || 1, xp: leg.xp || 0 };
+        });
       }
+      if (!parsed.activePartnerBaseDex) {
+        loaded.activePartnerBaseDex = LEGACY_STARTER_TO_DEX[loaded.starterId] || 4;
+      }
+      if (!Array.isArray(loaded.evolvedByPartner)) loaded.evolvedByPartner = [];
+      if (!Array.isArray(loaded.seenWorldLessons)) loaded.seenWorldLessons = [];
+      if (typeof loaded.showPhoneticHelper !== 'boolean') loaded.showPhoneticHelper = true;
+
       if (Array.isArray(loaded.collection)) {
         loaded.collection = loaded.collection.map(m =>
           POKEMON_META[m.id] ? { ...m, name: POKEMON_META[m.id].name } : m
@@ -1385,19 +1486,117 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   }
 
-  function getActiveProgress(starterId = state.starterId) {
-    if (!state.partnerProgress[starterId]) {
-      state.partnerProgress[starterId] = { lv: 1, xp: 0 };
+  function getEvolutionChain(baseDex) {
+    // Check fallback starter lines if full Pokédex hasn't hydrated yet
+    const starterEntry = Object.values(STARTERS).find(s => LEGACY_STARTER_TO_DEX[s.id] === Number(baseDex));
+    const baseEntry = DEX_BY_NUM.get(Number(baseDex));
+
+    if (!baseEntry || !baseEntry.stage) {
+      if (starterEntry) {
+        return {
+          baseDex: Number(baseDex),
+          typeLabel: starterEntry.typeLabel,
+          stages: starterEntry.stages.map(st => ({
+            ...st,
+            dex: POKEMON_META[st.art]?.dex || Number(baseDex)
+          }))
+        };
+      }
+      return {
+        baseDex: Number(baseDex),
+        typeLabel: '⭐ 파트너',
+        stages: [{ name: POKEMON_META[`poke_${baseDex}`]?.name || `#${baseDex}`, art: `poke_${baseDex}`, dex: Number(baseDex), title: '1단계 파트너', reqLv: 1 }]
+      };
     }
-    return state.partnerProgress[starterId];
+
+    const stages = [];
+    let cur = baseEntry;
+    const seen = new Set();
+    const reqLvs = [1, 3, 6];
+    while (cur && !seen.has(cur.dex) && stages.length < 3) {
+      seen.add(cur.dex);
+      const idx = stages.length;
+      stages.push({
+        name: cur.name,
+        art: cur.id,
+        dex: cur.dex,
+        reqLv: reqLvs[idx],
+        title: idx === 0 ? '1단계 파트너' : idx === 1 ? '2단계 진화!' : '3단계 최종 진화!'
+      });
+      cur = cur.nextDex ? DEX_BY_NUM.get(cur.nextDex) : null;
+    }
+    const worldIcons = { volcano: '🔥 불꽃', thunder: '⚡ 전기', forest: '🌿 자연', castle: '🌙 어둠', ice: '❄️ 물·얼음', desert: '🏜️ 대지', sky: '☁️ 비행', champion: '🐉 전설' };
+    return {
+      baseDex: baseEntry.dex,
+      typeLabel: starterEntry ? starterEntry.typeLabel : (worldIcons[baseEntry.world] || '⭐ 파트너'),
+      stages
+    };
   }
 
-  function getPartnerInfo(starterId = state.starterId) {
-    const line = STARTERS[starterId] || STARTERS.pyrodino;
-    const prog = getActiveProgress(line.id);
-    const stageIdx = prog.lv >= 6 ? 2 : prog.lv >= 3 ? 1 : 0;
+  function getActiveProgress(baseDex = state.activePartnerBaseDex) {
+    const key = String(baseDex);
+    if (!state.partnerProgressByDex[key]) {
+      state.partnerProgressByDex[key] = { lv: 1, xp: 0 };
+    }
+    return state.partnerProgressByDex[key];
+  }
+
+  function getPartnerInfo(baseDex = state.activePartnerBaseDex) {
+    const line = getEvolutionChain(baseDex);
+    const prog = getActiveProgress(line.baseDex);
+    let stageIdx = 0;
+    line.stages.forEach((st, idx) => {
+      if (prog.lv >= st.reqLv) stageIdx = idx;
+    });
+    const current = line.stages[stageIdx];
     const nextStage = line.stages[stageIdx + 1] || null;
-    return { ...line.stages[stageIdx], stageIdx, lv: prog.lv, xp: prog.xp, line, nextStage };
+    return { ...current, stageIdx, lv: prog.lv, xp: prog.xp, line, nextStage, baseDex: line.baseDex };
+  }
+
+  function isDirectlyEvolved(dex) {
+    return Array.isArray(state.evolvedByPartner) && state.evolvedByPartner.includes(Number(dex));
+  }
+
+  function getSelectablePartnerBaseDexes() {
+    const set = new Set(DEFAULT_STARTER_DEXES);
+    // Any caught/owned Pokémon that is Stage 1 (base form) can be chosen as partner!
+    state.collection.forEach(m => {
+      const dex = POKEMON_META[m.id]?.dex || (typeof m.id === 'string' && m.id.startsWith('poke_') ? Number(m.id.slice(5)) : null);
+      if (!dex) return;
+      const entry = DEX_BY_NUM.get(dex);
+      if (entry && entry.stage === 1) {
+        set.add(entry.dex);
+      }
+    });
+    return Array.from(set).sort((a, b) => {
+      const aDef = DEFAULT_STARTER_DEXES.includes(a) ? 0 : 1;
+      const bDef = DEFAULT_STARTER_DEXES.includes(b) ? 0 : 1;
+      if (aDef !== bDef) return aDef - bDef;
+      return a - b;
+    });
+  }
+
+  function selectPartnerByBaseDex(baseDex) {
+    const num = Number(baseDex);
+    state.activePartnerBaseDex = num;
+    state.hasChosenStarter = true;
+    const chosen = getPartnerInfo(num);
+    state.partnerLv = chosen.lv;
+    state.partnerXp = chosen.xp;
+    const baseEntry = DEX_BY_NUM.get(num);
+    if (!findOwnedEntry({ id: chosen.art, dex: num })) {
+      state.collection.push({
+        id: baseEntry ? baseEntry.id : chosen.art,
+        name: baseEntry ? baseEntry.name : chosen.name,
+        rarity: baseEntry ? baseEntry.rarity : 'RARE',
+        coinBonus: 10,
+        atkBonus: 5,
+        source: '파트너'
+      });
+    }
+    saveState();
+    updateHeader();
+    renderHome();
   }
 
   function getEquippedPet() {
@@ -1439,13 +1638,66 @@
     });
   }
 
-  function startWorld(worldId, isWeakness = false) {
-    SFX.tap();
+  let lessonPendingWorldId = null;
+
+  function openLessonModal(worldObj, startBattleAfter = false) {
+    if (!worldObj || !Array.isArray(worldObj.lessons) || !worldObj.lessons.length) {
+      if (startBattleAfter) launchWorldBattle(worldObj.id, false);
+      return;
+    }
+    lessonPendingWorldId = startBattleAfter ? worldObj.id : null;
+    document.getElementById('lesson-modal-title').textContent = `${worldObj.icon} ${worldObj.name} — 소리 비밀 공식`;
+    const wrap = document.getElementById('lesson-cards-wrap');
+    wrap.innerHTML = worldObj.lessons.map(ls => `
+      <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-black">${ls.pattern}</span>
+          <span class="text-xs font-black text-amber-600 dark:text-amber-400">소리: ${ls.sound}</span>
+        </div>
+        <div class="text-sm font-extrabold">${ls.title}</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${ls.desc}</p>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          ${(ls.examples || []).map(ex => `
+            <button type="button" data-lesson-speak="${ex.word}"
+              class="btn-press px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-left text-xs">
+              <span class="font-black text-sm">🔊 ${ex.word}</span>
+              <span class="block text-[var(--muted-foreground)]">${ex.chunks} · ${ex.ko}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    wrap.querySelectorAll('[data-lesson-speak]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.tap();
+        speakEnglish(btn.dataset.lessonSpeak, 0.8);
+      });
+    });
+
+    const startBtn = document.getElementById('btn-lesson-start-battle');
+    startBtn.textContent = startBattleAfter ? '⚔️ 이해했어요! 배틀 시작하기' : '👍 확인했어요! 배틀로 돌아가기';
+    document.getElementById('modal-lesson').classList.remove('hidden');
+  }
+
+  function launchWorldBattle(worldId, isWeakness = false) {
     battle.isWeaknessMode = isWeakness;
     battle.world = WORLDS.find(w => w.id === worldId) || WORLDS[0];
     battle.stageIdx = 0;
     showView('battle');
     setupEncounter();
+  }
+
+  function startWorld(worldId, isWeakness = false) {
+    SFX.tap();
+    const w = WORLDS.find(x => x.id === worldId) || WORLDS[0];
+    if (!isWeakness && Array.isArray(w.lessons) && w.lessons.length && !state.seenWorldLessons.includes(w.id)) {
+      state.seenWorldLessons.push(w.id);
+      saveState();
+      openLessonModal(w, true);
+      return;
+    }
+    launchWorldBattle(worldId, isWeakness);
   }
 
   function pickWorldEncounter(worldId, stageIdx) {
@@ -1480,7 +1732,7 @@
     document.getElementById('battle-world-badge').textContent =
       battle.isWeaknessMode ? '🎯 AI 약점 특훈' : `${w.icon} ${w.name}`;
     document.getElementById('battle-stage-counter').textContent =
-      `${battle.stageIdx + 1} / ${w.monsters.length} 배틀`;
+      `${(battle.stageIdx % 3) + 1} / 3`;
     document.getElementById('boss-banner').classList.toggle('hidden', !isBoss);
 
     // Render combatants
@@ -1551,15 +1803,90 @@
     return weighted[Math.floor(Math.random() * weighted.length)];
   }
 
+  function updatePhoneticToggleUI() {
+    const btn = document.getElementById('btn-toggle-phonetic');
+    const txt = document.getElementById('phonetic-toggle-text');
+    if (!btn || !txt) return;
+    if (state.showPhoneticHelper) {
+      txt.textContent = '소리 도우미 ON';
+      btn.className = 'btn-press px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold flex items-center gap-1';
+    } else {
+      txt.textContent = '소리 도우미 OFF';
+      btn.className = 'btn-press px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs font-extrabold flex items-center gap-1';
+    }
+  }
+
+  let blendDemoTimers = [];
+  function clearBlendDemo() {
+    blendDemoTimers.forEach(t => clearTimeout(t));
+    blendDemoTimers = [];
+  }
+
+  function playSequentialBlendDemo() {
+    clearBlendDemo();
+    const item = battle.currentWord;
+    if (!item) return;
+    if (battle.questionMode !== 'blend') {
+      speakEnglish(item.word, 0.72);
+      return;
+    }
+    const btns = Array.from(document.querySelectorAll('#q-tiles button'));
+    btns.forEach((btn, idx) => {
+      const t = setTimeout(() => {
+        const ch = item.chunks[idx];
+        btn.classList.add('speaking');
+        setTimeout(() => btn.classList.remove('speaking'), 460);
+        speakEnglish(CHUNK_SPEECH[ch] || ch, 0.78);
+      }, idx * 540);
+      blendDemoTimers.push(t);
+    });
+    const finalT = setTimeout(() => {
+      btns.forEach(b => b.classList.add('speaking'));
+      speakEnglish(item.word, 0.82);
+      setTimeout(() => btns.forEach(b => b.classList.remove('speaking')), 550);
+    }, btns.length * 540 + 260);
+    blendDemoTimers.push(finalT);
+  }
+
+  function renderBlendTiles(item) {
+    const tilesEl = document.getElementById('q-tiles');
+    const hints = item.hints || [];
+    tilesEl.innerHTML = item.chunks.map((ch, idx) => {
+      const isSpecial = ch.length >= 2 || ch.includes('✨');
+      const cls = isSpecial
+        ? 'bg-amber-500/20 border-amber-500/50 text-amber-700 dark:text-amber-300'
+        : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]';
+      const koHint = state.showPhoneticHelper && hints[idx]
+        ? `<span class="text-xs font-bold opacity-80 leading-none mt-0.5">${hints[idx]}</span>`
+        : '';
+      return `<button type="button" data-chunk="${idx}"
+        class="phonics-tile min-w-[54px] sm:min-w-[66px] min-h-[60px] sm:min-h-[68px] px-3 py-1.5 rounded-2xl border-2 flex flex-col items-center justify-center ${cls}">
+        <span class="font-black text-2xl sm:text-3xl tracking-wide leading-none">${ch}</span>
+        ${koHint}
+      </button>`;
+    }).join('');
+
+    tilesEl.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ch = item.chunks[Number(btn.dataset.chunk)];
+        btn.classList.add('speaking');
+        setTimeout(() => btn.classList.remove('speaking'), 350);
+        speakEnglish(CHUNK_SPEECH[ch] || ch, 0.78);
+      });
+    });
+  }
+
   function nextQuestion() {
     battle.locked = false;
     stopMicIfRunning();
+    clearBlendDemo();
+    updatePhoneticToggleUI();
 
     const item = pickNextWord();
     battle.currentWord = item;
 
     const isSentence = Boolean(battle.world.isSentenceWorld) && !battle.isWeaknessMode;
-    battle.questionMode = isSentence ? 'sentence' : (Math.random() < 0.65 ? 'blend' : 'listen');
+    battle.questionMode = isSentence ? 'sentence' : (Math.random() < 0.72 ? 'blend' : 'listen');
 
     const modeLabel = document.getElementById('q-mode-label');
     const ruleBadge = document.getElementById('q-rule-badge');
@@ -1567,10 +1894,12 @@
     const sentenceEl = document.getElementById('q-sentence');
     const listenEl = document.getElementById('q-listen-prompt');
     const tipBox = document.getElementById('q-tip-box');
+    const storyQEl = document.getElementById('q-story-question');
 
     ruleBadge.textContent = `규칙: ${item.rule}`;
     tipBox.textContent = `💡 ${item.tip}`;
     tipBox.classList.add('hidden');
+    storyQEl.classList.add('hidden');
 
     tilesEl.classList.add('hidden');
     sentenceEl.classList.add('hidden');
@@ -1578,31 +1907,15 @@
 
     const step1 = document.getElementById('q-step1-guide');
     const step2 = document.getElementById('q-step2-guide');
+    document.getElementById('btn-blend-demo').classList.toggle('hidden', battle.questionMode !== 'blend');
+    document.getElementById('btn-toggle-phonetic').classList.toggle('hidden', battle.questionMode !== 'blend');
 
     if (battle.questionMode === 'blend') {
       modeLabel.textContent = '🔤 소리 블록 합쳐 읽기 공격';
-      step1.textContent = '① 글자 블록을 눌러 소리를 듣고 따라 읽어보세요!';
+      step1.textContent = '① 글자 블록이나 [▶ 이어서 읽기]를 눌러 소리를 따라 읽어보세요!';
       step2.textContent = '👇 ② 아래에서 알맞은 뜻(해석) 카드를 골라 공격하세요!';
       tilesEl.classList.remove('hidden');
-      tilesEl.innerHTML = item.chunks.map((ch, idx) => {
-        const isSpecial = ch.length >= 2 || ch.includes('✨');
-        const cls = isSpecial
-          ? 'bg-amber-500/20 border-amber-500/50 text-amber-700 dark:text-amber-300'
-          : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]';
-        return `<button type="button" data-chunk="${idx}"
-          class="phonics-tile min-w-[52px] sm:min-w-[64px] h-14 sm:h-16 px-3 rounded-2xl border-2 font-black text-2xl sm:text-3xl tracking-wide flex items-center justify-center ${cls}">
-          ${ch}
-        </button>`;
-      }).join('');
-
-      tilesEl.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ch = item.chunks[Number(btn.dataset.chunk)];
-          btn.classList.add('speaking');
-          setTimeout(() => btn.classList.remove('speaking'), 350);
-          speakEnglish(CHUNK_SPEECH[ch] || ch, 0.78);
-        });
-      });
+      renderBlendTiles(item);
       renderMeaningChoices(item);
     } else if (battle.questionMode === 'listen') {
       modeLabel.textContent = '👂 듣고 알맞은 영어 단어 찾기';
@@ -1614,12 +1927,18 @@
       renderSpellingChoices(item);
       setTimeout(() => speakEnglish(item.word, 0.85), 250);
     } else {
-      modeLabel.textContent = '📖 짧은 문장 읽기 챌린지';
+      modeLabel.textContent = item.question ? '🏆 스토리 독해 챌린지' : '📖 짧은 문장 읽기 챌린지';
       step1.textContent = '① 단어를 하나씩 눌러 문장을 따라 읽어보세요!';
-      step2.textContent = '👇 ② 아래에서 문장의 알맞은 해석 카드를 골라 공격하세요!';
+      if (item.question) {
+        storyQEl.textContent = item.question;
+        storyQEl.classList.remove('hidden');
+        step2.textContent = '👇 ② 이야기를 읽고 위 질문에 알맞은 정답 카드를 고르세요!';
+      } else {
+        step2.textContent = '👇 ② 아래에서 문장의 알맞은 해석 카드를 골라 공격하세요!';
+      }
       sentenceEl.classList.remove('hidden');
       sentenceEl.innerHTML = item.chunks.map(word =>
-        `<button type="button" class="phonics-tile px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold text-lg sm:text-xl">${word}</button>`
+        `<button type="button" class="phonics-tile px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-extrabold text-base sm:text-xl">${word}</button>`
       ).join('');
       sentenceEl.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1964,16 +2283,21 @@
     const newPartner = getPartnerInfo();
     const evolved = newPartner.stageIdx > prevPartner.stageIdx;
 
-    // Register evolved partner in Pokédex collection
-    if (evolved && !state.collection.some(m => m.id === newPartner.art)) {
-      state.collection.push({
-        id: newPartner.art,
-        name: newPartner.name,
-        rarity: newPartner.stageIdx === 2 ? 'LEGENDARY' : 'EPIC',
-        coinBonus: newPartner.stageIdx === 2 ? 45 : 30,
-        atkBonus: newPartner.stageIdx === 2 ? 28 : 18,
-        source: '진화'
-      });
+    // Register evolved partner in Pokédex collection AND mark as directly evolved!
+    if (evolved) {
+      if (!state.evolvedByPartner.includes(newPartner.dex)) {
+        state.evolvedByPartner.push(newPartner.dex);
+      }
+      if (!findOwnedEntry({ id: newPartner.art, dex: newPartner.dex })) {
+        state.collection.push({
+          id: newPartner.art,
+          name: newPartner.name,
+          rarity: newPartner.stageIdx === 2 ? 'LEGENDARY' : 'EPIC',
+          coinBonus: newPartner.stageIdx === 2 ? 45 : 30,
+          atkBonus: newPartner.stageIdx === 2 ? 28 : 18,
+          source: '직접 진화'
+        });
+      }
     }
 
     // Register caught monster in collection if caught & new
@@ -2274,17 +2598,20 @@
     document.getElementById('home-xp-bar').style.width = `${xpPct}%`;
     document.getElementById('home-evo-hint').textContent = partner.nextStage
       ? `Lv.${partner.nextStage.reqLv}에 ${partner.nextStage.name} 진화!`
-      : '👑 최종 진화 달성!';
+      : (partner.line.stages.length > 1 ? '👑 최종 진화 달성!' : '⭐ 파트너 성장 중!');
 
-    // 3-Stage Evolution Roadmap
+    // Dynamic 1/2/3-Stage Evolution Roadmap
     const roadmap = document.getElementById('home-evo-roadmap');
+    const colCls = partner.line.stages.length === 1 ? 'grid-cols-1' : partner.line.stages.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+    roadmap.className = `pt-2.5 border-t border-[var(--border)] grid ${colCls} gap-2`;
     roadmap.innerHTML = partner.line.stages.map((stg, idx) => {
       const unlocked = partner.lv >= stg.reqLv;
       const isCurrent = idx === partner.stageIdx;
+      const evolvedBadge = idx > 0 && isDirectlyEvolved(stg.dex) ? ' 🌟' : '';
       return `
         <div class="rounded-xl p-2 border ${isCurrent ? 'border-emerald-500 bg-emerald-500/10' : 'border-[var(--border)] bg-[var(--background)]'} flex flex-col items-center text-center gap-0.5">
           <div class="w-11 h-11 ${unlocked ? '' : 'poke-silhouette'}">${monsterSVG(stg.art)}</div>
-          <div class="text-xs font-extrabold truncate w-full">${unlocked ? stg.name : '???'}</div>
+          <div class="text-xs font-extrabold truncate w-full">${unlocked ? stg.name + evolvedBadge : '???'}</div>
           <div class="text-xs font-bold ${isCurrent ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--muted-foreground)]'}">
             ${isCurrent ? '현재 단계' : unlocked ? '달성 ✅' : `🔒 Lv.${stg.reqLv}`}
           </div>
@@ -2312,41 +2639,85 @@
       wBanner.classList.add('hidden');
     }
 
-    // World cards
-    const grid = document.getElementById('world-grid');
-    grid.innerHTML = WORLDS.map(w => {
+    // Compute world progress & Gym Badges (80% mastery = cleared)
+    const worldProgress = WORLDS.map(w => {
       const mastered = w.words.filter(item => (state.wordStats[item.word]?.correct || 0) >= 2).length;
-      const pct = Math.round((mastered / w.words.length) * 100);
+      const pct = w.words.length ? Math.round((mastered / w.words.length) * 100) : 0;
+      const cleared = pct >= 80;
+      return { w, mastered, pct, cleared };
+    });
+
+    const earnedBadges = worldProgress.filter(x => x.cleared).length;
+    document.getElementById('home-badge-count').textContent = `${earnedBadges} / ${WORLDS.length}`;
+    document.getElementById('home-badge-case').innerHTML = worldProgress.map(({ w, cleared }) => `
+      <div class="rounded-xl p-1.5 border ${cleared ? 'border-amber-400 bg-amber-500/15' : 'border-[var(--border)] bg-[var(--background)] opacity-45'} flex flex-col items-center text-center"
+        title="${w.badgeName || w.name}">
+        <span class="text-lg leading-none ${cleared ? '' : 'grayscale'}">${w.badgeIcon || w.icon}</span>
+        <span class="text-[11px] font-extrabold truncate w-full mt-0.5">${w.name.slice(0, 4)}</span>
+      </div>
+    `).join('');
+
+    // Highlight first un-cleared world starting from Volcano (2nd grade) or earliest un-cleared
+    const nextRec = worldProgress.find(x => !x.cleared && x.w.id !== 'forest') || worldProgress.find(x => !x.cleared);
+
+    // 8 World Cards with Lesson + Battle buttons
+    const grid = document.getElementById('world-grid');
+    grid.innerHTML = worldProgress.map(({ w, mastered, pct, cleared }) => {
+      const isRec = nextRec && nextRec.w.id === w.id;
       return `
-        <button type="button" data-world="${w.id}"
-          class="btn-press text-left bg-[var(--card)] border-2 ${w.borderCls} rounded-2xl p-4 space-y-2.5 hover:shadow-md transition-shadow">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-11 h-11 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">
-                ${w.icon}
+        <div class="bg-[var(--card)] border-2 ${cleared ? 'border-amber-400/70' : isRec ? 'border-emerald-500' : w.borderCls} rounded-2xl p-3.5 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xl shrink-0">
+                  ${w.icon}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-extrabold truncate">
+                    ${w.name} ${cleared ? '🏅' : ''}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] leading-snug">${w.subtitle}</div>
+                </div>
               </div>
-              <div>
-                <div class="text-base font-extrabold">${w.name}</div>
-                <div class="text-xs text-[var(--muted-foreground)]">${w.subtitle}</div>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0 ${cleared ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : isRec ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : w.accentBg}">
+                ${cleared ? '클리어!' : isRec ? '⭐ 추천' : w.tag}
+              </span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>단어 마스터 (80% 배지)</span>
+                <span class="font-bold tabular-nums">${mastered} / ${w.words.length} (${pct}%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                <div class="h-full ${cleared ? 'bg-amber-500' : 'bg-emerald-500'} rounded-full" style="width: ${pct}%"></div>
               </div>
             </div>
-            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.accentBg}">${w.tag}</span>
           </div>
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
-              <span>단어 마스터</span>
-              <span class="font-bold tabular-nums">${mastered} / ${w.words.length} (${pct}%)</span>
-            </div>
-            <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
-              <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
-            </div>
+          <div class="flex gap-2 pt-0.5">
+            ${Array.isArray(w.lessons) && w.lessons.length ? `
+              <button type="button" data-lesson-world="${w.id}"
+                class="btn-press px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold shrink-0">
+                📚 규칙 배우기
+              </button>
+            ` : ''}
+            <button type="button" data-world="${w.id}"
+              class="btn-press flex-1 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">
+              ⚔️ 배틀 도전
+            </button>
           </div>
-        </button>
+        </div>
       `;
     }).join('');
 
     grid.querySelectorAll('[data-world]').forEach(btn => {
       btn.addEventListener('click', () => startWorld(btn.dataset.world, false));
+    });
+    grid.querySelectorAll('[data-lesson-world]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.tap();
+        const w = WORLDS.find(x => x.id === btn.dataset.lessonWorld);
+        if (w) openLessonModal(w, true);
+      });
     });
   }
 
@@ -2427,33 +2798,59 @@
     ` : '';
 
     const filteredList = regionList
-      .map(entry => ({ entry, owned: findOwnedEntry(entry) }))
-      .filter(item => dexFilter === 'all' ? true : dexFilter === 'owned' ? Boolean(item.owned) : !item.owned);
+      .map(entry => ({ entry, owned: findOwnedEntry(entry), directEvo: isDirectlyEvolved(entry.dex) }))
+      .filter(item => {
+        if (dexFilter === 'owned') return Boolean(item.owned);
+        if (dexFilter === 'evolved') return Boolean(item.owned && item.directEvo);
+        if (dexFilter === 'missing') return !item.owned;
+        return true;
+      });
 
     if (!filteredList.length) {
-      mGrid.innerHTML = lockBannerHtml + `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">
-        ${dexFilter === 'owned' ? `${activeReg.name} 지방에서 아직 포획한 포켓몬이 없어요! 배틀이나 몬스터볼로 모아보세요.` : `${activeReg.name} 지방 포켓몬을 모두 포획했어요! 🎉`}
-      </div>`;
+      const emptyMsg = dexFilter === 'evolved'
+        ? `${activeReg.name} 지방에서 아직 파트너로 직접 진화시킨 포켓몬이 없어요! 1단계 포켓몬을 파트너로 키워 진화시켜 보세요.`
+        : dexFilter === 'owned'
+          ? `${activeReg.name} 지방에서 아직 포획한 포켓몬이 없어요! 배틀이나 몬스터볼로 모아보세요.`
+          : `${activeReg.name} 지방 포켓몬을 모두 포획했어요! 🎉`;
+      mGrid.innerHTML = lockBannerHtml + `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">${emptyMsg}</div>`;
     } else {
-      mGrid.innerHTML = lockBannerHtml + filteredList.map(({ entry, owned }) => {
+      mGrid.innerHTML = lockBannerHtml + filteredList.map(({ entry, owned, directEvo }) => {
         const numLabel = `No.${String(entry.dex).padStart(4, '0')}`;
 
         if (owned) {
           const isEquipped = state.equippedPetId === owned.id;
+          const canBePartner = (entry.stage || 1) === 1;
+          const isCurrentPartnerBase = canBePartner && Number(state.activePartnerBaseDex) === entry.dex;
+          const savedProg = canBePartner ? state.partnerProgressByDex[String(entry.dex)] : null;
+          const cardStyle = directEvo
+            ? 'border-amber-400 bg-amber-500/10 shadow-sm'
+            : isEquipped
+              ? 'border-emerald-500 bg-emerald-500/5'
+              : 'border-[var(--border)] bg-[var(--card)]';
+
           return `
-            <button type="button" data-equip-pet="${owned.id}"
-              class="btn-press bg-[var(--card)] border-2 ${isEquipped ? 'border-emerald-500 bg-emerald-500/5' : 'border-[var(--border)]'} rounded-2xl p-3 flex flex-col items-center text-center gap-1.5">
+            <div class="border-2 ${cardStyle} rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 relative">
               <div class="w-full flex items-center justify-between gap-1">
                 <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">${numLabel}</span>
                 <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-full border ${RARITY_STYLES[entry.rarity]}">${entry.rarity}</span>
               </div>
+              ${directEvo ? `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[11px] font-black">🌟 직접 진화</span>` : ''}
               <div class="w-16 h-16">${monsterSVG(entry.id, 'w-full h-full', true)}</div>
               <div class="text-xs sm:text-sm font-extrabold truncate w-full">${entry.name}</div>
               <div class="text-xs text-[var(--muted-foreground)]">공격+${owned.atkBonus} · 코인+${owned.coinBonus}%</div>
-              <span class="text-xs font-extrabold ${isEquipped ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--muted-foreground)]'}">
-                ${isEquipped ? '✅ 장착 중' : '터치해 장착'}
-              </span>
-            </button>
+              <div class="w-full flex flex-col gap-1 pt-0.5">
+                <button type="button" data-equip-pet="${owned.id}"
+                  class="btn-press w-full py-1.5 rounded-xl text-xs font-extrabold border ${isEquipped ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]'}">
+                  ${isEquipped ? '✅ 펫 장착 중' : '펫 장착'}
+                </button>
+                ${canBePartner ? `
+                  <button type="button" data-raise-partner="${entry.dex}"
+                    class="btn-press w-full py-1.5 rounded-xl text-xs font-extrabold border ${isCurrentPartnerBase ? 'bg-rose-500 text-white border-rose-500' : 'bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300'}">
+                    ${isCurrentPartnerBase ? `⭐ 육성 중 (Lv.${savedProg?.lv || 1})` : savedProg && savedProg.lv > 1 ? `⚡ 이어서 키우기 (Lv.${savedProg.lv})` : '⚡ 파트너로 키우기'}
+                  </button>
+                ` : ''}
+              </div>
+            </div>
           `;
         }
 
@@ -2478,6 +2875,14 @@
         const id = btn.dataset.equipPet;
         state.equippedPetId = state.equippedPetId === id ? null : id;
         saveState();
+        renderDex();
+      });
+    });
+
+    mGrid.querySelectorAll('[data-raise-partner]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.capture();
+        selectPartnerByBaseDex(Number(btn.dataset.raisePartner));
         renderDex();
       });
     });
@@ -2584,6 +2989,23 @@
 
   // Battle Controls
   document.getElementById('btn-exit-battle').addEventListener('click', () => showView('worlds'));
+  document.getElementById('btn-battle-lesson').addEventListener('click', () => {
+    SFX.tap();
+    if (battle.world) openLessonModal(battle.world, false);
+  });
+  document.getElementById('btn-blend-demo').addEventListener('click', () => {
+    SFX.tap();
+    playSequentialBlendDemo();
+  });
+  document.getElementById('btn-toggle-phonetic').addEventListener('click', () => {
+    SFX.tap();
+    state.showPhoneticHelper = !state.showPhoneticHelper;
+    saveState();
+    updatePhoneticToggleUI();
+    if (battle.currentWord && battle.questionMode === 'blend') {
+      renderBlendTiles(battle.currentWord);
+    }
+  });
   document.getElementById('btn-speak-normal').addEventListener('click', () => {
     if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.88);
   });
@@ -2598,7 +3020,7 @@
   document.getElementById('btn-throw-ball').addEventListener('click', throwPokeball);
   document.getElementById('btn-next-battle').addEventListener('click', () => {
     SFX.tap();
-    battle.stageIdx = (battle.stageIdx + 1) % battle.world.monsters.length;
+    battle.stageIdx = (battle.stageIdx + 1) % 3;
     setupEncounter();
   });
   document.getElementById('btn-go-shop-after').addEventListener('click', () => {
@@ -2612,6 +3034,21 @@
   document.getElementById('btn-defeat-home').addEventListener('click', () => {
     SFX.tap();
     showView('worlds');
+  });
+
+  // Phonics Lesson Modal Controls
+  document.getElementById('btn-close-lesson').addEventListener('click', () => {
+    document.getElementById('modal-lesson').classList.add('hidden');
+    lessonPendingWorldId = null;
+  });
+  document.getElementById('btn-lesson-start-battle').addEventListener('click', () => {
+    SFX.capture();
+    document.getElementById('modal-lesson').classList.add('hidden');
+    if (lessonPendingWorldId) {
+      const targetId = lessonPendingWorldId;
+      lessonPendingWorldId = null;
+      launchWorldBattle(targetId, false);
+    }
   });
 
   // Egg Tap & Hatch Buttons
@@ -2671,47 +3108,50 @@
     }
   });
 
-  // Starter Selection / Onboarding Modal
+  // Partner Selection / Onboarding Modal (4 Starters + All Caught 1st-Stage Pokémon!)
   const starterModal = document.getElementById('modal-starter');
-  let draftStarterId = state.starterId;
+  let draftBaseDex = state.activePartnerBaseDex || 4;
 
   function renderStarterCards() {
     const wrap = document.getElementById('starter-options');
-    wrap.innerHTML = Object.values(STARTERS).map(s => {
-      const info = getPartnerInfo(s.id);
-      const selected = draftStarterId === s.id;
-      const evoChain = s.stages.map((st, idx) => idx <= info.stageIdx ? st.name : '?').join(' → ');
+    const selectableDexes = getSelectablePartnerBaseDexes();
+
+    wrap.innerHTML = selectableDexes.map(baseDex => {
+      const info = getPartnerInfo(baseDex);
+      const selected = Number(draftBaseDex) === Number(baseDex);
+      const evoChain = info.line.stages.map((st, idx) => idx <= info.stageIdx ? st.name : '?').join(' → ');
+      const isRaised = info.lv > 1 || info.xp > 0;
       return `
-        <button type="button" data-pick-starter="${s.id}"
-          class="btn-press p-3 rounded-2xl border-2 text-center transition-all ${selected ? 'border-rose-500 bg-rose-500/10 scale-[1.02]' : 'border-[var(--border)] bg-[var(--background)]'} flex flex-col items-center gap-1">
-          <div class="w-full flex items-center justify-between text-xs font-bold">
-            <span>${s.typeLabel}</span>
-            <span class="text-[var(--muted-foreground)] tabular-nums">Lv.${info.lv}</span>
+        <button type="button" data-pick-starter="${baseDex}"
+          class="btn-press p-2.5 rounded-2xl border-2 text-center transition-all ${selected ? 'border-rose-500 bg-rose-500/10 scale-[1.02]' : 'border-[var(--border)] bg-[var(--background)]'} flex flex-col items-center gap-1">
+          <div class="w-full flex items-center justify-between text-[11px] font-bold gap-1">
+            <span class="truncate">${info.line.typeLabel}</span>
+            <span class="tabular-nums ${isRaised ? 'text-emerald-600 dark:text-emerald-400 font-black' : 'text-[var(--muted-foreground)]'}">Lv.${info.lv}</span>
           </div>
-          <div class="w-20 h-20 my-0.5">${monsterSVG(info.art)}</div>
-          <div class="text-sm font-black">${info.name}</div>
-          <div class="text-xs text-[var(--muted-foreground)] truncate w-full">${evoChain}</div>
+          <div class="w-16 h-16 my-0.5">${monsterSVG(info.art, 'w-full h-full', true)}</div>
+          <div class="text-xs sm:text-sm font-black truncate w-full">${info.name}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate w-full">${evoChain}</div>
         </button>
       `;
     }).join('');
 
-    const draftInfo = getPartnerInfo(draftStarterId);
-    document.getElementById('btn-confirm-starter').textContent = `${draftInfo.name}, 너로 정했다! ⚡`;
+    const draftInfo = getPartnerInfo(draftBaseDex);
+    document.getElementById('btn-confirm-starter').textContent = `${draftInfo.name} (Lv.${draftInfo.lv}), 너로 정했다! ⚡`;
 
     wrap.querySelectorAll('[data-pick-starter]').forEach(b => {
       b.addEventListener('click', () => {
         SFX.tap();
-        draftStarterId = b.dataset.pickStarter;
+        draftBaseDex = Number(b.dataset.pickStarter);
         renderStarterCards();
       });
     });
   }
 
   function openStarterModal(isOnboarding = false) {
-    draftStarterId = state.starterId || 'pyrodino';
+    draftBaseDex = state.activePartnerBaseDex || 4;
     document.getElementById('starter-modal-title').textContent = isOnboarding
       ? '너의 첫 번째 포켓몬을 골라줘!'
-      : '함께 모험할 파트너 포켓몬 선택';
+      : '파트너 포켓몬 선택 (포획한 1단계도 육성 가능!)';
     document.getElementById('btn-close-starter').classList.toggle('hidden', isOnboarding);
     renderStarterCards();
     starterModal.classList.remove('hidden');
@@ -2724,19 +3164,7 @@
 
   document.getElementById('btn-confirm-starter').addEventListener('click', () => {
     SFX.capture();
-    state.starterId = draftStarterId;
-    state.hasChosenStarter = true;
-    const chosen = getPartnerInfo(draftStarterId);
-    state.partnerLv = chosen.lv;
-    state.partnerXp = chosen.xp;
-    if (!state.collection.some(m => m.id === chosen.art)) {
-      state.collection.push({
-        id: chosen.art, name: chosen.name, rarity: 'RARE', coinBonus: 10, atkBonus: 5, source: '파트너'
-      });
-    }
-    saveState();
-    updateHeader();
-    renderHome();
+    selectPartnerByBaseDex(draftBaseDex);
     starterModal.classList.add('hidden');
   });
 
@@ -2764,6 +3192,7 @@
   updateHeader();
   showView('worlds');
   hydrateFullPokedex();
+  hydrateCurriculum();
   if (!state.hasChosenStarter) {
     openStarterModal(true);
   }

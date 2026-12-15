@@ -1,0 +1,390 @@
+[
+  {
+    "id": "forest",
+    "order": 1,
+    "name": "풀의 숲",
+    "badgeName": "그린 배지",
+    "badgeIcon": "🍃",
+    "subtitle": "단모음 기초 워밍업 (cat, fox, sun, pen)",
+    "tag": "1단계 · 워밍업",
+    "icon": "🌿",
+    "accentBg": "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+    "borderCls": "border-emerald-500/40",
+    "lessons": [
+      {
+        "pattern": "a · e · i · o · u",
+        "sound": "애 · 에 · 이 · 아 · 어",
+        "title": "짧게 끊어 읽는 단모음 5형제!",
+        "desc": "자음 사이에 모음 1개만 있으면 짧고 힘 있게 읽어요.",
+        "examples": [
+          { "word": "cat", "chunks": "c-a-t", "ko": "크-애-트 (고양이)" },
+          { "word": "pen", "chunks": "p-e-n", "ko": "프-에-은 (펜)" },
+          { "word": "sun", "chunks": "s-u-n", "ko": "스-어-은 (태양)" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "cat", "chunks": ["c", "a", "t"], "hints": ["크", "애", "트"], "meaning": "고양이", "emoji": "🐱", "rule": "단모음 a", "tip": "c(크) + a(애) + t(트) → cat!", "distractors": ["hat", "cap", "cut"] },
+      { "word": "hat", "chunks": ["h", "a", "t"], "hints": ["흐", "애", "트"], "meaning": "모자", "emoji": "🎩", "rule": "단모음 a", "tip": "h(흐) + a(애) + t(트) → hat!", "distractors": ["hot", "hit", "cat"] },
+      { "word": "map", "chunks": ["m", "a", "p"], "hints": ["음", "애", "프"], "meaning": "지도", "emoji": "🗺️", "rule": "단모음 a", "tip": "m(음) + a(애) + p(프) → map!", "distractors": ["mop", "mat", "man"] },
+      { "word": "pen", "chunks": ["p", "e", "n"], "hints": ["프", "에", "은"], "meaning": "펜", "emoji": "🖊️", "rule": "단모음 e", "tip": "p(프) + e(에) + n(은) → pen!", "distractors": ["pan", "pin", "pet"] },
+      { "word": "bed", "chunks": ["b", "e", "d"], "hints": ["브", "에", "드"], "meaning": "침대", "emoji": "🛏️", "rule": "단모음 e", "tip": "b(브) + e(에) + d(드) → bed!", "distractors": ["bad", "red", "bud"] },
+      { "word": "pig", "chunks": ["p", "i", "g"], "hints": ["프", "이", "그"], "meaning": "돼지", "emoji": "🐷", "rule": "단모음 i", "tip": "p(프) + i(이) + g(그) → pig!", "distractors": ["big", "peg", "dig"] },
+      { "word": "six", "chunks": ["s", "i", "x"], "hints": ["스", "이", "크스"], "meaning": "숫자 6", "emoji": "6️⃣", "rule": "단모음 i", "tip": "s(스) + i(이) + x(크스) → six!", "distractors": ["fox", "box", "sit"] },
+      { "word": "fox", "chunks": ["f", "o", "x"], "hints": ["프", "아", "크스"], "meaning": "여우", "emoji": "🦊", "rule": "단모음 o", "tip": "f(프) + o(아) + x(크스) → fox!", "distractors": ["box", "dog", "fix"] },
+      { "word": "dog", "chunks": ["d", "o", "g"], "hints": ["드", "아", "그"], "meaning": "강아지", "emoji": "🐶", "rule": "단모음 o", "tip": "d(드) + o(아) + g(그) → dog!", "distractors": ["log", "dig", "dot"] },
+      { "word": "box", "chunks": ["b", "o", "x"], "hints": ["브", "아", "크스"], "meaning": "상자", "emoji": "📦", "rule": "단모음 o", "tip": "b(브) + o(아) + x(크스) → box!", "distractors": ["fox", "bus", "boy"] },
+      { "word": "sun", "chunks": ["s", "u", "n"], "hints": ["스", "어", "은"], "meaning": "태양", "emoji": "☀️", "rule": "단모음 u", "tip": "s(스) + u(어) + n(은) → sun!", "distractors": ["run", "son", "sit"] },
+      { "word": "bug", "chunks": ["b", "u", "g"], "hints": ["브", "어", "그"], "meaning": "벌레", "emoji": "🐞", "rule": "단모음 u", "tip": "b(브) + u(어) + g(그) → bug!", "distractors": ["big", "bag", "bus"] },
+      { "word": "bus", "chunks": ["b", "u", "s"], "hints": ["브", "어", "스"], "meaning": "버스", "emoji": "🚌", "rule": "단모음 u", "tip": "b(브) + u(어) + s(스) → bus!", "distractors": ["bug", "cup", "box"] },
+      { "word": "cup", "chunks": ["c", "u", "p"], "hints": ["크", "어", "프"], "meaning": "컵", "emoji": "🥤", "rule": "단모음 u", "tip": "c(크) + u(어) + p(프) → cup!", "distractors": ["cap", "cut", "pup"] }
+    ]
+  },
+  {
+    "id": "volcano",
+    "order": 2,
+    "name": "불의 화산",
+    "badgeName": "플레임 배지",
+    "badgeIcon": "🔥",
+    "subtitle": "이중자음(sh, ch, th, wh, ck, ng) · 자음군",
+    "tag": "2단계 · 초2 추천",
+    "icon": "🌋",
+    "accentBg": "bg-orange-500/15 text-orange-600 dark:text-orange-400",
+    "borderCls": "border-orange-500/40",
+    "lessons": [
+      {
+        "pattern": "sh · ch",
+        "sound": "쉬~ · 취~",
+        "title": "자음 2개가 합체해 새로운 소리!",
+        "desc": "s+h는 조용히 '쉬~', c+h는 기차 소리 '취~'로 읽어요.",
+        "examples": [
+          { "word": "ship", "chunks": "sh-i-p", "ko": "쉬-이-프 (배)" },
+          { "word": "chip", "chunks": "ch-i-p", "ko": "취-이-프 (감자칩)" }
+        ]
+      },
+      {
+        "pattern": "th · wh · ck · ng",
+        "sound": "쓰 · 워 · 크 · 응",
+        "title": "꼭 알아야 할 단짝 자음들!",
+        "desc": "th는 혀끝을 살짝 물고 '쓰~', ck는 힘찬 '크', ng는 콧소리 '응~'!",
+        "examples": [
+          { "word": "bath", "chunks": "b-a-th", "ko": "브-애-쓰 (목욕)" },
+          { "word": "duck", "chunks": "d-u-ck", "ko": "드-어-크 (오리)" },
+          { "word": "king", "chunks": "k-i-ng", "ko": "크-이-응 (왕)" }
+        ]
+      },
+      {
+        "pattern": "fr · st · cr · dr · sw",
+        "sound": "프르 · 스트 · 크르 · 드르 · 스우",
+        "title": "두 자음을 끊지 않고 미끄러지듯 이어 읽기!",
+        "desc": "앞에 자음이 2개 붙으면 빠르게 이어서 한 번에 발음해요.",
+        "examples": [
+          { "word": "frog", "chunks": "fr-o-g", "ko": "프르-아-그 (개구리)" },
+          { "word": "swim", "chunks": "sw-i-m", "ko": "스우-이-음 (수영하다)" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "ship", "chunks": ["sh", "i", "p"], "hints": ["쉬", "이", "프"], "meaning": "배", "emoji": "🚢", "rule": "sh (쉬~)", "tip": "s와 h가 만나면 '쉬~'! sh + i + p → ship", "distractors": ["chip", "shop", "shin"] },
+      { "word": "fish", "chunks": ["f", "i", "sh"], "hints": ["프", "이", "쉬"], "meaning": "물고기", "emoji": "🐟", "rule": "sh (쉬~)", "tip": "끝의 sh도 '쉬~'! f + i + sh → fish", "distractors": ["dish", "fin", "fit"] },
+      { "word": "shop", "chunks": ["sh", "o", "p"], "hints": ["쉬", "아", "프"], "meaning": "가게", "emoji": "🏪", "rule": "sh (쉬~)", "tip": "sh(쉬) + o(아) + p(프) → shop!", "distractors": ["chop", "ship", "stop"] },
+      { "word": "chip", "chunks": ["ch", "i", "p"], "hints": ["취", "이", "프"], "meaning": "감자칩", "emoji": "🍟", "rule": "ch (취~)", "tip": "c와 h가 만나면 기차 소리 '취~'! ch + i + p → chip", "distractors": ["ship", "chin", "chop"] },
+      { "word": "chin", "chunks": ["ch", "i", "n"], "hints": ["취", "이", "은"], "meaning": "턱", "emoji": "🧔", "rule": "ch (취~)", "tip": "ch(취) + i(이) + n(은) → chin!", "distractors": ["shin", "chip", "thin"] },
+      { "word": "bath", "chunks": ["b", "a", "th"], "hints": ["브", "애", "쓰"], "meaning": "목욕", "emoji": "🛁", "rule": "th (쓰~)", "tip": "th는 혀끝을 살짝 내밀며 '쓰~'! b + a + th → bath", "distractors": ["path", "bat", "math"] },
+      { "word": "math", "chunks": ["m", "a", "th"], "hints": ["음", "애", "쓰"], "meaning": "수학", "emoji": "➗", "rule": "th (쓰~)", "tip": "m(음) + a(애) + th(쓰) → math!", "distractors": ["bath", "map", "mat"] },
+      { "word": "whale", "chunks": ["wh", "a", "l", "e✨"], "hints": ["워", "에이", "을", "✨"], "meaning": "고래", "emoji": "🐳", "rule": "wh (워~)", "tip": "wh는 '워~' 소리! 매직 e와 만나 whale!", "distractors": ["wheel", "white", "wall"] },
+      { "word": "duck", "chunks": ["d", "u", "ck"], "hints": ["드", "어", "크"], "meaning": "오리", "emoji": "🦆", "rule": "ck (크)", "tip": "c와 k가 붙으면 짧고 강한 '크'! d + u + ck → duck", "distractors": ["luck", "dock", "bug"] },
+      { "word": "clock", "chunks": ["cl", "o", "ck"], "hints": ["클", "아", "크"], "meaning": "시계", "emoji": "⏰", "rule": "ck (크)", "tip": "cl(클) + o(아) + ck(크) → clock!", "distractors": ["block", "click", "lock"] },
+      { "word": "king", "chunks": ["k", "i", "ng"], "hints": ["크", "이", "응"], "meaning": "왕", "emoji": "👑", "rule": "ng (응~)", "tip": "n과 g가 만나면 콧소리 '응~'! k + i + ng → king", "distractors": ["ring", "sing", "wing"] },
+      { "word": "ring", "chunks": ["r", "i", "ng"], "hints": ["르", "이", "응"], "meaning": "반지", "emoji": "💍", "rule": "ng (응~)", "tip": "r(르) + i(이) + ng(응) → ring!", "distractors": ["king", "sing", "wing"] },
+      { "word": "frog", "chunks": ["fr", "o", "g"], "hints": ["프르", "아", "그"], "meaning": "개구리", "emoji": "🐸", "rule": "fr (프르)", "tip": "f와 r을 빠르게 이어 '프르~'! fr + o + g → frog", "distractors": ["flag", "log", "fog"] },
+      { "word": "crab", "chunks": ["cr", "a", "b"], "hints": ["크르", "애", "브"], "meaning": "게", "emoji": "🦀", "rule": "cr (크르)", "tip": "c와 r을 이어 '크르~'! cr + a + b → crab", "distractors": ["clap", "cab", "crib"] },
+      { "word": "drum", "chunks": ["dr", "u", "m"], "hints": ["드르", "어", "음"], "meaning": "드럼", "emoji": "🥁", "rule": "dr (드르)", "tip": "d와 r이 만나면 '드르~'! dr + u + m → drum", "distractors": ["drop", "plum", "swim"] },
+      { "word": "swim", "chunks": ["sw", "i", "m"], "hints": ["스우", "이", "음"], "meaning": "수영하다", "emoji": "🏊", "rule": "sw (스우)", "tip": "sw(스우) + i(이) + m(음) → swim!", "distractors": ["spin", "slim", "skin"] },
+      { "word": "stop", "chunks": ["st", "o", "p"], "hints": ["스트", "아", "프"], "meaning": "멈추다", "emoji": "🛑", "rule": "st (스트)", "tip": "st(스트) + o(아) + p(프) → stop!", "distractors": ["shop", "step", "spot"] }
+    ]
+  },
+  {
+    "id": "thunder",
+    "order": 3,
+    "name": "번개 기지",
+    "badgeName": "썬더 배지",
+    "badgeIcon": "⚡",
+    "subtitle": "매직 E · 장모음 (cake, bike, bone, cube)",
+    "tag": "3단계 · 핵심",
+    "icon": "⚡",
+    "accentBg": "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+    "borderCls": "border-amber-500/40",
+    "lessons": [
+      {
+        "pattern": "a_e · i_e · o_e · u_e",
+        "sound": "에이 · 아이 · 오우 · 유",
+        "title": "마법의 e✨ 규칙 (Magic E)",
+        "desc": "단어 맨 끝의 e✨는 자기는 소리 안 내고, 앞 모음에게 마법을 걸어 알파벳 이름 그대로 길~게 읽게 해요!",
+        "examples": [
+          { "word": "cake", "chunks": "c-a-k-e✨", "ko": "크-에이-크 (케이크)" },
+          { "word": "bike", "chunks": "b-i-k-e✨", "ko": "브-아이-크 (자전거)" },
+          { "word": "bone", "chunks": "b-o-n-e✨", "ko": "브-오우-은 (뼈다귀)" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "cake", "chunks": ["c", "a", "k", "e✨"], "hints": ["크", "에이", "크", "✨"], "meaning": "케이크", "emoji": "🎂", "rule": "매직 E (a_e)", "tip": "끝의 마법 e가 a를 '에이~'로 길게 읽게 해요! cake", "distractors": ["cap", "lake", "bake"] },
+      { "word": "lake", "chunks": ["l", "a", "k", "e✨"], "hints": ["을", "에이", "크", "✨"], "meaning": "호수", "emoji": "🏞️", "rule": "매직 E (a_e)", "tip": "l + 에이(a) + 크(k), 끝 e는 소리 안 나요! lake", "distractors": ["cake", "late", "make"] },
+      { "word": "game", "chunks": ["g", "a", "m", "e✨"], "hints": ["그", "에이", "음", "✨"], "meaning": "게임", "emoji": "🎮", "rule": "매직 E (a_e)", "tip": "마법 e 덕분에 a가 '에이'! g + a + m + e → game", "distractors": ["name", "gate", "gum"] },
+      { "word": "cave", "chunks": ["c", "a", "v", "e✨"], "hints": ["크", "에이", "브", "✨"], "meaning": "동굴", "emoji": "🕳️", "rule": "매직 E (a_e)", "tip": "c(크) + a(에이) + v(브) → cave!", "distractors": ["cake", "wave", "save"] },
+      { "word": "bike", "chunks": ["b", "i", "k", "e✨"], "hints": ["브", "아이", "크", "✨"], "meaning": "자전거", "emoji": "🚲", "rule": "매직 E (i_e)", "tip": "마법 e가 i를 '아이~'로 바꿔요! b + i + k + e → bike", "distractors": ["kite", "bite", "big"] },
+      { "word": "kite", "chunks": ["k", "i", "t", "e✨"], "hints": ["크", "아이", "트", "✨"], "meaning": "연", "emoji": "🪁", "rule": "매직 E (i_e)", "tip": "k + 아이(i) + 트(t) → kite!", "distractors": ["bike", "kit", "king"] },
+      { "word": "fire", "chunks": ["f", "i", "r", "e✨"], "hints": ["프", "아이", "어", "✨"], "meaning": "불", "emoji": "🔥", "rule": "매직 E (i_e)", "tip": "f + 아이(i) + 어(re) → fire!", "distractors": ["five", "fine", "fir"] },
+      { "word": "time", "chunks": ["t", "i", "m", "e✨"], "hints": ["트", "아이", "음", "✨"], "meaning": "시간", "emoji": "⏳", "rule": "매직 E (i_e)", "tip": "t(트) + i(아이) + m(음) → time!", "distractors": ["dime", "line", "tim"] },
+      { "word": "bone", "chunks": ["b", "o", "n", "e✨"], "hints": ["브", "오우", "은", "✨"], "meaning": "뼈다귀", "emoji": "🦴", "rule": "매직 E (o_e)", "tip": "마법 e가 o를 '오우~'로 길게! b + o + n + e → bone", "distractors": ["cone", "box", "boat"] },
+      { "word": "home", "chunks": ["h", "o", "m", "e✨"], "hints": ["흐", "오우", "음", "✨"], "meaning": "집", "emoji": "🏠", "rule": "매직 E (o_e)", "tip": "h + 오우(o) + 음(m) → home!", "distractors": ["hope", "hole", "hot"] },
+      { "word": "nose", "chunks": ["n", "o", "s", "e✨"], "hints": ["은", "오우", "즈", "✨"], "meaning": "코", "emoji": "👃", "rule": "매직 E (o_e)", "tip": "n + 오우(o) + 즈(se) → nose!", "distractors": ["rose", "note", "nod"] },
+      { "word": "rose", "chunks": ["r", "o", "s", "e✨"], "hints": ["르", "오우", "즈", "✨"], "meaning": "장미", "emoji": "🌹", "rule": "매직 E (o_e)", "tip": "r(르) + o(오우) + se(즈) → rose!", "distractors": ["nose", "rope", "rock"] },
+      { "word": "cube", "chunks": ["c", "u", "b", "e✨"], "hints": ["크", "유", "브", "✨"], "meaning": "큐브", "emoji": "🧊", "rule": "매직 E (u_e)", "tip": "마법 e가 u를 '유~'로 바꿔요! c + u + b + e → cube", "distractors": ["cub", "tube", "cup"] },
+      { "word": "tube", "chunks": ["t", "u", "b", "e✨"], "hints": ["트", "유", "브", "✨"], "meaning": "튜브", "emoji": "🧪", "rule": "매직 E (u_e)", "tip": "t(트) + u(유) + b(브) → tube!", "distractors": ["cube", "tub", "tune"] }
+    ]
+  },
+  {
+    "id": "castle",
+    "order": 4,
+    "name": "전설의 성",
+    "badgeName": "캐슬 배지",
+    "badgeIcon": "🏰",
+    "subtitle": "배운 파닉스 단어로 짧은 문장 읽기",
+    "tag": "4단계 · 문장 입문",
+    "icon": "🏰",
+    "accentBg": "bg-sky-500/15 text-sky-600 dark:text-sky-400",
+    "borderCls": "border-sky-500/40",
+    "isSentenceWorld": true,
+    "lessons": [
+      {
+        "pattern": "문장 읽기 요령",
+        "sound": "단어 덩어리씩!",
+        "title": "모르는 단어는 눌러서 들어봐요!",
+        "desc": "문장 속 단어 블록을 하나씩 눌러 소리를 확인하고, 중요한 명사·동사를 연결하면 뜻이 쏙 들어와요.",
+        "examples": [
+          { "word": "The frog can swim.", "chunks": "frog(개구리) + swim(수영)", "ko": "개구리는 수영할 수 있어요" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "The frog can swim.", "chunks": ["The", "frog", "can", "swim."], "meaning": "개구리는 수영할 수 있어요", "emoji": "🐸🏊", "rule": "문장 읽기", "tip": "frog(개구리) + swim(수영하다)를 연결해 읽어보세요!", "distractors": ["강아지가 뼈를 먹어요", "고양이가 자고 있어요", "오리가 춤을 춰요"] },
+      { "word": "I ride my bike to the lake.", "chunks": ["I", "ride", "my", "bike", "to", "the", "lake."], "meaning": "호수까지 자전거를 타요", "emoji": "🚲🏞️", "rule": "매직 E 문장", "tip": "ride, bike, lake 모두 매직 E 단어예요!", "distractors": ["집에서 케이크를 만들어요", "배 위에 게가 있어요", "가게에 물고기가 있어요"] },
+      { "word": "A red crab is on a ship.", "chunks": ["A", "red", "crab", "is", "on", "a", "ship."], "meaning": "빨간 게가 배 위에 있어요", "emoji": "🦀🚢", "rule": "자음군 문장", "tip": "crab(게)과 ship(배) 소리에 집중해 읽어보세요!", "distractors": ["개구리가 수영을 해요", "호수에서 연을 날려요", "강아지가 뼈다귀를 찾아요"] },
+      { "word": "We make a cake at home.", "chunks": ["We", "make", "a", "cake", "at", "home."], "meaning": "집에서 케이크를 만들어요", "emoji": "🎂🏠", "rule": "매직 E 문장", "tip": "make, cake, home — 끝의 e가 마법을 부려요!", "distractors": ["빨간 게가 배 위에 있어요", "호수까지 자전거를 타요", "물고기가 가게에 있어요"] },
+      { "word": "The dog has a big bone.", "chunks": ["The", "dog", "has", "a", "big", "bone."], "meaning": "강아지가 큰 뼈다귀를 가졌어요", "emoji": "🐶🦴", "rule": "문장 읽기", "tip": "dog(강아지) + big(큰) + bone(뼈다귀)!", "distractors": ["집에서 케이크를 만들어요", "개구리가 수영을 해요", "왕이 반지를 찾았어요"] },
+      { "word": "The fish is in the shop.", "chunks": ["The", "fish", "is", "in", "the", "shop."], "meaning": "물고기가 가게 안에 있어요", "emoji": "🐟🏪", "rule": "sh 문장", "tip": "fish와 shop에 모두 '쉬~(sh)' 소리가 들어있어요!", "distractors": ["강아지가 뼈다귀를 가졌어요", "호수까지 자전거를 타요", "개구리가 수영할 수 있어요"] },
+      { "word": "The king has a gold ring.", "chunks": ["The", "king", "has", "a", "gold", "ring."], "meaning": "왕이 황금 반지를 가졌어요", "emoji": "👑💍", "rule": "ng 문장", "tip": "king(왕)과 ring(반지) 둘 다 '응(ng)' 소리!", "distractors": ["오리가 동굴에 들어갔어요", "고래가 배 옆에 있어요", "빨간 게가 배 위에 있어요"] },
+      { "word": "A white duck is in the bath.", "chunks": ["A", "white", "duck", "is", "in", "the", "bath."], "meaning": "하얀 오리가 목욕탕에 있어요", "emoji": "🦆🛁", "rule": "ck · th 문장", "tip": "duck(오리) + bath(목욕)를 또박또박 읽어보세요!", "distractors": ["왕이 황금 반지를 가졌어요", "호수까지 자전거를 타요", "집에서 케이크를 만들어요"] }
+    ]
+  },
+  {
+    "id": "ice",
+    "order": 5,
+    "name": "얼음 동굴",
+    "badgeName": "아이스 배지",
+    "badgeIcon": "❄️",
+    "subtitle": "이중모음 · 모음팀 (ee, ea, oo, ai, ay, oa, ow)",
+    "tag": "5단계 · 이중모음",
+    "icon": "❄️",
+    "accentBg": "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400",
+    "borderCls": "border-cyan-500/40",
+    "lessons": [
+      {
+        "pattern": "ee · ea",
+        "sound": "이~~~",
+        "title": "비밀 공식 ① 앞 모음이 대표로 길~게 말해요!",
+        "desc": "모음 2개가 나란히 걸어가면 앞 친구(e)가 자기 이름을 '이~~~' 하고 길게 말해요!",
+        "examples": [
+          { "word": "tree", "chunks": "tr-ee", "ko": "트르-이~ (나무)" },
+          { "word": "read", "chunks": "r-ea-d", "ko": "르-이~-드 (읽다)" }
+        ]
+      },
+      {
+        "pattern": "ai · ay",
+        "sound": "에이~",
+        "title": "비밀 공식 ② a가 앞장서면 '에이~'!",
+        "desc": "단어 중간엔 ai, 단어 끝엔 ay가 오고 둘 다 '에이~' 소리가 나요.",
+        "examples": [
+          { "word": "rain", "chunks": "r-ai-n", "ko": "르-에이-은 (비)" },
+          { "word": "play", "chunks": "pl-ay", "ko": "플-에이 (놀다)" }
+        ]
+      },
+      {
+        "pattern": "oa · ow / oo",
+        "sound": "오우~ / 우~~~",
+        "title": "비밀 공식 ③ oa·ow는 '오우~', oo는 '우~'!",
+        "desc": "o가 대표로 '오우~', o가 쌍둥이로 두 개 붙으면(oo) 유령 소리처럼 '우~~~'!",
+        "examples": [
+          { "word": "boat", "chunks": "b-oa-t", "ko": "브-오우-트 (보트)" },
+          { "word": "snow", "chunks": "sn-ow", "ko": "스느-오우 (눈)" },
+          { "word": "moon", "chunks": "m-oo-n", "ko": "음-우~-은 (달)" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "tree", "chunks": ["tr", "ee"], "hints": ["트르", "이~"], "meaning": "나무", "emoji": "🌳", "rule": "ee (이~)", "tip": "e가 두 개 붙으면 길게 '이~'! tr + ee → tree", "distractors": ["free", "three", "bee"] },
+      { "word": "bee", "chunks": ["b", "ee"], "hints": ["브", "이~"], "meaning": "꿀벌", "emoji": "🐝", "rule": "ee (이~)", "tip": "b(브) + ee(이~) → bee!", "distractors": ["see", "tree", "bed"] },
+      { "word": "sleep", "chunks": ["sl", "ee", "p"], "hints": ["슬", "이~", "프"], "meaning": "자다", "emoji": "😴", "rule": "ee (이~)", "tip": "sl(슬) + ee(이~) + p(프) → sleep!", "distractors": ["sheep", "slip", "sweep"] },
+      { "word": "read", "chunks": ["r", "ea", "d"], "hints": ["르", "이~", "드"], "meaning": "읽다", "emoji": "📖", "rule": "ea (이~)", "tip": "ea는 앞의 e가 대표로 '이~'! r + ea + d → read", "distractors": ["red", "road", "bead"] },
+      { "word": "beach", "chunks": ["b", "ea", "ch"], "hints": ["브", "이~", "취"], "meaning": "해변", "emoji": "🏖️", "rule": "ea (이~)", "tip": "b(브) + ea(이~) + ch(취) → beach!", "distractors": ["peach", "bench", "boat"] },
+      { "word": "leaf", "chunks": ["l", "ea", "f"], "hints": ["을", "이~", "프"], "meaning": "나뭇잎", "emoji": "🍃", "rule": "ea (이~)", "tip": "l(을) + ea(이~) + f(프) → leaf!", "distractors": ["loaf", "left", "leap"] },
+      { "word": "moon", "chunks": ["m", "oo", "n"], "hints": ["음", "우~", "은"], "meaning": "달", "emoji": "🌙", "rule": "oo (우~)", "tip": "o가 쌍둥이로 두 개(oo)면 '우~'! m + oo + n → moon", "distractors": ["noon", "man", "spoon"] },
+      { "word": "food", "chunks": ["f", "oo", "d"], "hints": ["프", "우~", "드"], "meaning": "음식", "emoji": "🍱", "rule": "oo (우~)", "tip": "f(프) + oo(우~) + d(드) → food!", "distractors": ["foot", "good", "wood"] },
+      { "word": "book", "chunks": ["b", "oo", "k"], "hints": ["브", "우", "크"], "meaning": "책", "emoji": "📚", "rule": "oo (짧은 우)", "tip": "k 앞의 oo는 짧게 '우'! b + oo + k → book", "distractors": ["boot", "look", "cook"] },
+      { "word": "rain", "chunks": ["r", "ai", "n"], "hints": ["르", "에이", "은"], "meaning": "비", "emoji": "🌧️", "rule": "ai (에이~)", "tip": "ai는 앞의 a가 대표로 '에이~'! r + ai + n → rain", "distractors": ["train", "run", "pain"] },
+      { "word": "train", "chunks": ["tr", "ai", "n"], "hints": ["트르", "에이", "은"], "meaning": "기차", "emoji": "🚆", "rule": "ai (에이~)", "tip": "tr(트르) + ai(에이) + n(은) → train!", "distractors": ["rain", "tail", "tree"] },
+      { "word": "play", "chunks": ["pl", "ay"], "hints": ["플", "에이"], "meaning": "놀다", "emoji": "⚽", "rule": "ay (에이~)", "tip": "끝에 오는 ay도 '에이~'! pl + ay → play", "distractors": ["day", "plan", "clay"] },
+      { "word": "boat", "chunks": ["b", "oa", "t"], "hints": ["브", "오우", "트"], "meaning": "보트", "emoji": "⛵", "rule": "oa (오우~)", "tip": "oa는 앞의 o가 대표로 '오우~'! b + oa + t → boat", "distractors": ["coat", "goat", "boot"] },
+      { "word": "coat", "chunks": ["c", "oa", "t"], "hints": ["크", "오우", "트"], "meaning": "코트(외투)", "emoji": "🧥", "rule": "oa (오우~)", "tip": "c(크) + oa(오우) + t(트) → coat!", "distractors": ["boat", "cat", "goat"] },
+      { "word": "snow", "chunks": ["sn", "ow"], "hints": ["스느", "오우"], "meaning": "눈(겨울)", "emoji": "❄️", "rule": "ow (오우~)", "tip": "sn(스느) + ow(오우~) → snow!", "distractors": ["slow", "show", "now"] }
+    ]
+  },
+  {
+    "id": "desert",
+    "order": 6,
+    "name": "사막 유적",
+    "badgeName": "샌드 배지",
+    "badgeIcon": "🏜️",
+    "subtitle": "R-통제 모음(ar, or, ir, ur) · 이중모음(ou, oi)",
+    "tag": "6단계 · 심화 음가",
+    "icon": "🏜️",
+    "accentBg": "bg-yellow-500/15 text-yellow-700 dark:text-yellow-400",
+    "borderCls": "border-yellow-500/40",
+    "lessons": [
+      {
+        "pattern": "ar · or",
+        "sound": "아르 · 오르",
+        "title": "대장 R이 모음 뒤에 붙으면 소리가 바뀌어요!",
+        "desc": "a+r은 해적 소리 '아르!', o+r은 '오르!' 하고 혀를 살짝 말아 읽어요.",
+        "examples": [
+          { "word": "car", "chunks": "c-ar", "ko": "크-아르 (자동차)" },
+          { "word": "fork", "chunks": "f-or-k", "ko": "프-오르-크 (포크)" }
+        ]
+      },
+      {
+        "pattern": "ir · ur · er",
+        "sound": "어르~",
+        "title": "세 쌍둥이 ir · ur · er는 모두 '어르~'!",
+        "desc": "모양은 달라도 ir, ur, er 모두 똑같이 '어르~' 소리가 나요.",
+        "examples": [
+          { "word": "bird", "chunks": "b-ir-d", "ko": "브-어르-드 (새)" },
+          { "word": "tiger", "chunks": "ti-g-er", "ko": "타이-그-어르 (호랑이)" }
+        ]
+      },
+      {
+        "pattern": "ou · oi · oy",
+        "sound": "아우 · 오이",
+        "title": "입 모양이 변하는 모음 (ou=아우, oi·oy=오이)",
+        "desc": "ou는 아플 때 '아우!', oi와 oy는 '오이!' 하고 이어서 읽어요.",
+        "examples": [
+          { "word": "house", "chunks": "h-ou-se", "ko": "흐-아우-스 (집)" },
+          { "word": "coin", "chunks": "c-oi-n", "ko": "크-오이-은 (동전)" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "star", "chunks": ["st", "ar"], "hints": ["스트", "아르"], "meaning": "별", "emoji": "⭐", "rule": "ar (아르)", "tip": "st(스트) + ar(아르) → star!", "distractors": ["car", "scar", "jar"] },
+      { "word": "car", "chunks": ["c", "ar"], "hints": ["크", "아르"], "meaning": "자동차", "emoji": "🚗", "rule": "ar (아르)", "tip": "c(크) + ar(아르) → car!", "distractors": ["cat", "card", "far"] },
+      { "word": "park", "chunks": ["p", "ar", "k"], "hints": ["프", "아르", "크"], "meaning": "공원", "emoji": "🏞️", "rule": "ar (아르)", "tip": "p(프) + ar(아르) + k(크) → park!", "distractors": ["dark", "bark", "part"] },
+      { "word": "shark", "chunks": ["sh", "ar", "k"], "hints": ["쉬", "아르", "크"], "meaning": "상어", "emoji": "🦈", "rule": "ar (아르)", "tip": "sh(쉬) + ar(아르) + k(크) → shark!", "distractors": ["sharp", "park", "dark"] },
+      { "word": "fork", "chunks": ["f", "or", "k"], "hints": ["프", "오르", "크"], "meaning": "포크", "emoji": "🍴", "rule": "or (오르)", "tip": "f(프) + or(오르) + k(크) → fork!", "distractors": ["corn", "fort", "fox"] },
+      { "word": "corn", "chunks": ["c", "or", "n"], "hints": ["크", "오르", "은"], "meaning": "옥수수", "emoji": "🌽", "rule": "or (오르)", "tip": "c(크) + or(오르) + n(은) → corn!", "distractors": ["horn", "coin", "fork"] },
+      { "word": "bird", "chunks": ["b", "ir", "d"], "hints": ["브", "어르", "드"], "meaning": "새", "emoji": "🐦", "rule": "ir (어르)", "tip": "ir는 '어르'! b + ir + d → bird", "distractors": ["bed", "girl", "dirt"] },
+      { "word": "girl", "chunks": ["g", "ir", "l"], "hints": ["그", "어르", "을"], "meaning": "소녀", "emoji": "👧", "rule": "ir (어르)", "tip": "g(그) + ir(어르) + l(을) → girl!", "distractors": ["bird", "gift", "grill"] },
+      { "word": "turtle", "chunks": ["t", "ur", "tle"], "hints": ["트", "어르", "틀"], "meaning": "거북이", "emoji": "🐢", "rule": "ur (어르)", "tip": "ur도 '어르'! t + ur + tle → turtle", "distractors": ["turkey", "purple", "turn"] },
+      { "word": "tiger", "chunks": ["ti", "g", "er"], "hints": ["타이", "그", "어르"], "meaning": "호랑이", "emoji": "🐯", "rule": "er (어르)", "tip": "끝의 er는 가볍게 '어르'! ti + g + er → tiger", "distractors": ["river", "timer", "spider"] },
+      { "word": "house", "chunks": ["h", "ou", "se"], "hints": ["흐", "아우", "스"], "meaning": "집", "emoji": "🏡", "rule": "ou (아우)", "tip": "ou는 '아우'! h + ou + se → house", "distractors": ["mouse", "horse", "hose"] },
+      { "word": "cloud", "chunks": ["cl", "ou", "d"], "hints": ["클", "아우", "드"], "meaning": "구름", "emoji": "☁️", "rule": "ou (아우)", "tip": "cl(클) + ou(아우) + d(드) → cloud!", "distractors": ["clown", "loud", "clock"] },
+      { "word": "coin", "chunks": ["c", "oi", "n"], "hints": ["크", "오이", "은"], "meaning": "동전(코인)", "emoji": "🪙", "rule": "oi (오이)", "tip": "oi는 '오이'! c + oi + n → coin", "distractors": ["corn", "join", "cone"] },
+      { "word": "boy", "chunks": ["b", "oy"], "hints": ["브", "오이"], "meaning": "소년", "emoji": "👦", "rule": "oy (오이)", "tip": "끝에 오는 oy도 '오이'! b + oy → boy", "distractors": ["toy", "box", "joy"] },
+      { "word": "toy", "chunks": ["t", "oy"], "hints": ["트", "오이"], "meaning": "장난감", "emoji": "🧸", "rule": "oy (오이)", "tip": "t(트) + oy(오이) → toy!", "distractors": ["boy", "top", "joy"] }
+    ]
+  },
+  {
+    "id": "sky",
+    "order": 7,
+    "name": "하늘 신전",
+    "badgeName": "스카이 배지",
+    "badgeIcon": "☁️",
+    "subtitle": "2음절 모험 단어 & 필수 사이트워드",
+    "tag": "7단계 · 어휘 확장",
+    "icon": "☁️",
+    "accentBg": "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
+    "borderCls": "border-indigo-500/40",
+    "lessons": [
+      {
+        "pattern": "2음절 끊어 읽기",
+        "sound": "앞 박자 + 뒤 박자",
+        "title": "긴 단어도 두 토막으로 쪼개면 쉬워요!",
+        "desc": "박수를 두 번 치듯 ro-bot, dra-gon, pla-net처럼 절반으로 나누어 읽어보세요.",
+        "examples": [
+          { "word": "robot", "chunks": "ro - bot", "ko": "로우 - 밧 (로봇)" },
+          { "word": "dragon", "chunks": "dra - gon", "ko": "드래 - 건 (드래곤)" },
+          { "word": "rocket", "chunks": "rock - et", "ko": "락 - 킷 (로켓)" }
+        ]
+      },
+      {
+        "pattern": "Sight Words",
+        "sound": "눈으로 찰칵!",
+        "title": "영어책에 맨날 나오는 필수 단어!",
+        "desc": "friend, because, always 같은 단어는 소리를 들으며 모양을 통째로 기억해요.",
+        "examples": [
+          { "word": "friend", "chunks": "friend", "ko": "프렌드 (친구)" },
+          { "word": "always", "chunks": "al - ways", "ko": "올-웨이즈 (항상)" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "robot", "chunks": ["ro", "bot"], "hints": ["로우", "밧"], "meaning": "로봇", "emoji": "🤖", "rule": "2음절", "tip": "ro(로우) + bot(밧) → robot!", "distractors": ["rocket", "rabbit", "robin"] },
+      { "word": "dragon", "chunks": ["dra", "gon"], "hints": ["드래", "건"], "meaning": "드래곤(용)", "emoji": "🐉", "rule": "2음절", "tip": "dra(드래) + gon(건) → dragon!", "distractors": ["wagon", "drum", "dinosaur"] },
+      { "word": "rocket", "chunks": ["rock", "et"], "hints": ["락", "킷"], "meaning": "로켓", "emoji": "🚀", "rule": "2음절", "tip": "rock(락) + et(킷) → rocket!", "distractors": ["pocket", "robot", "jacket"] },
+      { "word": "planet", "chunks": ["plan", "et"], "hints": ["플래", "닛"], "meaning": "행성", "emoji": "🪐", "rule": "2음절", "tip": "plan(플래) + et(닛) → planet!", "distractors": ["plant", "plane", "plate"] },
+      { "word": "monster", "chunks": ["mon", "ster"], "hints": ["몬", "스터"], "meaning": "몬스터", "emoji": "👾", "rule": "2음절", "tip": "mon(몬) + ster(스터) → monster!", "distractors": ["master", "mother", "monkey"] },
+      { "word": "apple", "chunks": ["ap", "ple"], "hints": ["애", "플"], "meaning": "사과", "emoji": "🍎", "rule": "2음절", "tip": "ap(애) + ple(플) → apple!", "distractors": ["table", "purple", "maple"] },
+      { "word": "rabbit", "chunks": ["rab", "bit"], "hints": ["래", "빗"], "meaning": "토끼", "emoji": "🐰", "rule": "2음절", "tip": "rab(래) + bit(빗) → rabbit!", "distractors": ["robot", "habit", "ribbon"] },
+      { "word": "castle", "chunks": ["cas", "tle"], "hints": ["캐", "슬"], "meaning": "성(캐슬)", "emoji": "🏰", "rule": "묵음 t", "tip": "castle의 t는 소리 안 나요! 캐-슬!", "distractors": ["camel", "cattle", "candle"] },
+      { "word": "friend", "chunks": ["fr", "ie", "nd"], "hints": ["프르", "에", "엔드"], "meaning": "친구", "emoji": "🤝", "rule": "사이트워드", "tip": "i는 살짝 숨고 '프렌드'로 읽어요! friend", "distractors": ["field", "front", "fried"] },
+      { "word": "because", "chunks": ["be", "cause"], "hints": ["비", "커즈"], "meaning": "왜냐하면", "emoji": "💭", "rule": "사이트워드", "tip": "be(비) + cause(커즈) → because!", "distractors": ["before", "become", "behind"] },
+      { "word": "always", "chunks": ["al", "ways"], "hints": ["올", "웨이즈"], "meaning": "항상", "emoji": "♾️", "rule": "사이트워드", "tip": "al(올) + ways(웨이즈) → always!", "distractors": ["away", "already", "almost"] },
+      { "word": "before", "chunks": ["be", "fore"], "hints": ["비", "포어"], "meaning": "~전에", "emoji": "⏪", "rule": "사이트워드", "tip": "be(비) + fore(포어) → before!", "distractors": ["because", "behind", "below"] },
+      { "word": "every", "chunks": ["ev", "er", "y"], "hints": ["에", "브", "리"], "meaning": "모든", "emoji": "🌟", "rule": "사이트워드", "tip": "ev-er-y → '에브리'!", "distractors": ["very", "ever", "even"] },
+      { "word": "water", "chunks": ["wa", "ter"], "hints": ["워", "터"], "meaning": "물", "emoji": "💧", "rule": "사이트워드", "tip": "wa(워) + ter(터) → water!", "distractors": ["watch", "winter", "waiter"] }
+    ]
+  },
+  {
+    "id": "champion",
+    "order": 8,
+    "name": "챔피언 리그",
+    "badgeName": "챔피언 트로피",
+    "badgeIcon": "🏆",
+    "subtitle": "2~3문장 영어 스토리 읽고 내용 맞히기",
+    "tag": "8단계 · 스토리 독해",
+    "icon": "🏆",
+    "accentBg": "bg-rose-500/15 text-rose-600 dark:text-rose-400",
+    "borderCls": "border-rose-500/40",
+    "isSentenceWorld": true,
+    "lessons": [
+      {
+        "pattern": "스토리 독해 미션",
+        "sound": "누가 · 어디서 · 무엇을!",
+        "title": "짧은 영어 이야기를 읽고 퀴즈를 맞혀요!",
+        "desc": "문장이 길어도 당황하지 마세요! 모르는 단어를 터치해 들으며 '누가, 무엇을 했는지' 찾으면 성공!",
+        "examples": [
+          { "word": "A red dragon flies over the lake. It sees a big fish.", "chunks": "드래곤이 호수 위를 날다 큰 물고기를 봐요!", "ko": "질문: 드래곤이 무엇을 보았나요? → 큰 물고기!" }
+        ]
+      }
+    ],
+    "words": [
+      { "word": "A red dragon flies over the lake. It sees a big fish.", "chunks": ["A", "red", "dragon", "flies", "over", "the", "lake.", "It", "sees", "a", "big", "fish."], "question": "❓ 드래곤은 호수에서 무엇을 보았나요?", "meaning": "큰 물고기 (big fish)", "emoji": "🐟", "rule": "스토리 독해", "tip": "'It sees a big fish' → 큰 물고기를 보았다는 뜻이에요!", "distractors": ["파란 보트 (blue boat)", "하얀 토끼 (white rabbit)", "황금 동전 (gold coin)"] },
+      { "word": "The boy rides a train in the rain. He reads a comic book.", "chunks": ["The", "boy", "rides", "a", "train", "in", "the", "rain.", "He", "reads", "a", "comic", "book."], "question": "❓ 소년은 기차 안에서 무엇을 하고 있나요?", "meaning": "만화책을 읽고 있어요", "emoji": "📚", "rule": "이중모음 스토리", "tip": "train(기차), rain(비), reads(읽다), book(책)!", "distractors": ["케이크를 먹고 있어요", "드럼을 치고 있어요", "잠을 자고 있어요"] },
+      { "word": "A blue robot walks to the park. It finds a gold coin under a tree.", "chunks": ["A", "blue", "robot", "walks", "to", "the", "park.", "It", "finds", "a", "gold", "coin", "under", "a", "tree."], "question": "❓ 파란 로봇은 나무 아래에서 무엇을 찾았나요?", "meaning": "황금 동전 (gold coin)", "emoji": "🪙", "rule": "2음절·ar·oi 스토리", "tip": "'finds a gold coin under a tree' → 나무 아래 황금 동전!", "distractors": ["빨간 모자 (red hat)", "큰 뼈다귀 (big bone)", "장난감 로켓 (toy rocket)"] },
+      { "word": "It is snowing outside. The girl puts on her warm coat and plays in the snow.", "chunks": ["It", "is", "snowing", "outside.", "The", "girl", "puts", "on", "her", "warm", "coat", "and", "plays", "in", "the", "snow."], "question": "❓ 소녀는 눈 속에서 놀기 위해 무엇을 입었나요?", "meaning": "따뜻한 코트 (warm coat)", "emoji": "🧥", "rule": "ow·oa·ay 스토리", "tip": "snow(눈), coat(코트), plays(놀다)를 찾아보세요!", "distractors": ["수영복", "왕관과 반지", "우주 헬멧"] },
+      { "word": "A green turtle swims near the beach. A friendly shark waves hello.", "chunks": ["A", "green", "turtle", "swims", "near", "the", "beach.", "A", "friendly", "shark", "waves", "hello."], "question": "❓ 초록 거북이에게 인사한 동물은 누구인가요?", "meaning": "친절한 상어 (shark)", "emoji": "🦈", "rule": "ur·ea·ar 스토리", "tip": "'A friendly shark waves hello' → 친절한 상어가 인사해요!", "distractors": ["작은 꿀벌 (bee)", "빨간 여우 (fox)", "호랑이 (tiger)"] },
+      { "word": "The rocket flies to a far planet. Inside the ship, a cat sleeps on a bed.", "chunks": ["The", "rocket", "flies", "to", "a", "far", "planet.", "Inside", "the", "ship,", "a", "cat", "sleeps", "on", "a", "bed."], "question": "❓ 우주선(ship) 안에서 고양이는 무엇을 하고 있나요?", "meaning": "침대에서 자고 있어요", "emoji": "😴", "rule": "2음절·ee 스토리", "tip": "'a cat sleeps on a bed' → 고양이가 침대에서 자고 있어요!", "distractors": ["로켓을 운전하고 있어요", "사과를 먹고 있어요", "게임을 하고 있어요"] },
+      { "word": "My friend has a cute rabbit. Every day, it eats a red apple in the house.", "chunks": ["My", "friend", "has", "a", "cute", "rabbit.", "Every", "day,", "it", "eats", "a", "red", "apple", "in", "the", "house."], "question": "❓ 친구의 토끼는 매일 무엇을 먹나요?", "meaning": "빨간 사과 (red apple)", "emoji": "🍎", "rule": "사이트워드 스토리", "tip": "friend(친구), rabbit(토끼), eats a red apple(빨간 사과를 먹어요)!", "distractors": ["감자칩 (chip)", "옥수수 (corn)", "생선 (fish)"] },
+      { "word": "Look at the night sky! A bright moon shines over the dark castle.", "chunks": ["Look", "at", "the", "night", "sky!", "A", "bright", "moon", "shines", "over", "the", "dark", "castle."], "question": "❓ 어두운 성 위에서 무엇이 빛나고 있나요?", "meaning": "밝은 달 (bright moon)", "emoji": "🌙", "rule": "oo·ar 스토리", "tip": "'A bright moon shines over the dark castle' → 밝은 달!", "distractors": ["뜨거운 태양 (hot sun)", "하얀 구름 (white cloud)", "작은 새 (bird)"] }
+    ]
+  }
+]
