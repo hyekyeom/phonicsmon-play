@@ -173,6 +173,12 @@
           <span>🪙</span>
           <span id="hdr-coins" class="tabular-nums">120</span>
         </div>
+        <!-- Cloud Account / Sync Button -->
+        <button id="btn-cloud-account" type="button" aria-label="로그인 및 클라우드 저장"
+          class="btn-press h-9 px-2.5 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-700 dark:text-sky-300 flex items-center gap-1 text-xs font-extrabold max-w-[106px]">
+          <span id="hdr-cloud-icon">☁️</span>
+          <span id="hdr-cloud-label" class="truncate">로그인</span>
+        </button>
         <!-- Sound Toggle -->
         <button id="btn-mute" type="button" aria-label="소리 켜기/끄기"
           class="btn-press w-9 h-9 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-base">
@@ -731,6 +737,10 @@
         class="btn-press shrink-0 w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base shadow-md">
         파이리, 너로 정했다! ⚡
       </button>
+      <button id="btn-starter-cloud-login" type="button"
+        class="hidden btn-press shrink-0 w-full py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-700 dark:text-sky-300 font-extrabold text-xs">
+        ☁️ 다른 폰에서 하던 기록이 있나요? 로그인해서 이어하기
+      </button>
     </div>
   </div>
 
@@ -777,6 +787,109 @@
     </div>
   </div>
 
+  <!-- Cloud Login & Cross-Device Sync Modal -->
+  <div id="modal-cloud" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-md w-full p-5 space-y-4 anim-pop my-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300">☁️ 클라우드 저장 · 기기 연동</span>
+          <h3 class="text-lg font-black mt-1">다른 폰에서도 이어서 하기</h3>
+        </div>
+        <button id="btn-close-cloud" type="button" class="text-sm font-bold text-[var(--muted-foreground)] px-2 py-1">✕</button>
+      </div>
+
+      <!-- Logged-out View: Register / Login -->
+      <div id="cloud-view-auth" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+          <button id="tab-cloud-register" type="button"
+            class="btn-press py-2 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            🆕 새 계정 (현재 백업)
+          </button>
+          <button id="tab-cloud-login" type="button"
+            class="btn-press py-2 rounded-xl text-xs font-extrabold text-[var(--muted-foreground)]">
+            🔑 로그인 (이어하기)
+          </button>
+        </div>
+
+        <p id="cloud-auth-hint" class="text-xs text-[var(--muted-foreground)] leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3">
+          지금 이 폰에 모은 포켓몬·레벨·학습 기록을 그대로 서버에 저장해요! 나중에 다른 폰에서 같은 아이디로 로그인하면 바로 이어서 할 수 있어요.
+        </p>
+
+        <form id="form-cloud-auth" class="space-y-3">
+          <div class="space-y-1">
+            <label for="cloud-username" class="text-xs font-extrabold block">트레이너 아이디 (2~20글자)</label>
+            <input id="cloud-username" type="text" maxlength="20" autocomplete="username" required
+              placeholder="예: 지우, pikachu7"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-bold focus:outline-none focus:border-sky-500" />
+          </div>
+          <div class="space-y-1">
+            <label for="cloud-pin" class="text-xs font-extrabold block">비밀번호 / PIN (4자리 이상)</label>
+            <input id="cloud-pin" type="password" maxlength="24" autocomplete="current-password" required
+              placeholder="숫자나 영문 4자리 이상"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-bold focus:outline-none focus:border-sky-500" />
+          </div>
+          <div id="cloud-auth-error" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+          <button id="btn-cloud-submit" type="submit"
+            class="btn-press w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow-md">
+            ☁️ 새 계정 만들고 현재 기록 저장하기
+          </button>
+        </form>
+      </div>
+
+      <!-- Conflict Resolution View (when both local and cloud have progress) -->
+      <div id="cloud-view-conflict" class="hidden space-y-3">
+        <div class="rounded-2xl bg-amber-500/10 border border-amber-500/35 p-3 text-xs font-bold text-amber-800 dark:text-amber-200 leading-relaxed">
+          ⚠️ 서버에도 저장된 기록이 있고, 지금 폰에도 진행 중인 기록이 있어요! 어떤 기록으로 이어서 할까요?
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-2xl bg-[var(--background)] border-2 border-sky-500/50 p-3 space-y-1">
+            <div class="text-xs font-black text-sky-600 dark:text-sky-400">☁️ 서버 기록</div>
+            <div id="conflict-cloud-summary" class="text-xs font-bold leading-relaxed"></div>
+          </div>
+          <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+            <div class="text-xs font-black">📱 지금 폰 기록</div>
+            <div id="conflict-local-summary" class="text-xs font-bold leading-relaxed"></div>
+          </div>
+        </div>
+        <button id="btn-conflict-use-cloud" type="button"
+          class="btn-press w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm">
+          📥 서버 기록 불러오기 (추천)
+        </button>
+        <button id="btn-conflict-use-local" type="button"
+          class="btn-press w-full py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-extrabold">
+          📤 지금 폰 기록으로 서버 덮어쓰기
+        </button>
+      </div>
+
+      <!-- Logged-in View -->
+      <div id="cloud-view-active" class="hidden space-y-3.5">
+        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/35 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-emerald-700 dark:text-emerald-300">✅ 클라우드 자동 저장 연결됨</span>
+            <span id="cloud-sync-badge" class="text-[11px] font-bold text-[var(--muted-foreground)]">동기화 완료</span>
+          </div>
+          <div class="text-base font-black">트레이너: <span id="cloud-active-user">-</span></div>
+          <div id="cloud-active-stats" class="text-xs font-bold text-[var(--muted-foreground)]"></div>
+          <div id="cloud-last-sync" class="text-[11px] text-[var(--muted-foreground)]"></div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          문제를 풀거나 포켓몬을 잡을 때마다 자동으로 서버에 저장됩니다. 새 폰이나 태블릿에서 같은 아이디·비밀번호로 로그인하면 바로 이어서 플레이할 수 있어요!
+        </p>
+        <div id="cloud-active-msg" class="hidden text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-xl px-3 py-2"></div>
+        <div class="flex gap-2">
+          <button id="btn-cloud-sync-now" type="button"
+            class="btn-press flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs">
+            🔄 지금 동기화
+          </button>
+          <button id="btn-cloud-logout" type="button"
+            class="btn-press px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-rose-600 dark:text-rose-400 font-extrabold text-xs">
+            🚪 로그아웃
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Bottom Navigation Bar (Mobile & Tablet Thumb-Friendly) -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-[var(--card)] border-t border-[var(--border)] px-2 py-1.5">
     <div class="max-w-3xl mx-auto grid grid-cols-3 gap-1.5">
@@ -803,15 +916,15 @@
      1. 60-POKEMON MASTER CATALOG + OFFICIAL ARTWORK ENGINE
      ========================================================= */
   const DEX_REGIONS = [
-    { id: 'kanto',  name: '관동',   lo: 1,   hi: 151,  unlockCaught: 0,   unlockWords: 0   },
-    { id: 'johto',  name: '성도',   lo: 152, hi: 251,  unlockCaught: 15,  unlockWords: 30  },
-    { id: 'hoenn',  name: '호연',   lo: 252, hi: 386,  unlockCaught: 35,  unlockWords: 80  },
-    { id: 'sinnoh', name: '신오',   lo: 387, hi: 493,  unlockCaught: 60,  unlockWords: 150 },
-    { id: 'unova',  name: '하나',   lo: 494, hi: 649,  unlockCaught: 90,  unlockWords: 240 },
-    { id: 'kalos',  name: '칼로스', lo: 650, hi: 721,  unlockCaught: 125, unlockWords: 350 },
-    { id: 'alola',  name: '알로라', lo: 722, hi: 809,  unlockCaught: 160, unlockWords: 480 },
-    { id: 'galar',  name: '가라르', lo: 810, hi: 905,  unlockCaught: 200, unlockWords: 630 },
-    { id: 'paldea', name: '팔데아', lo: 906, hi: 1025, unlockCaught: 250, unlockWords: 800 }
+    { id: 'kanto',  name: '관동',   lo: 1,   hi: 151,  prevId: null,     unlockPrevPct: 0,  legacyCaught: 0,   legacyWords: 0   },
+    { id: 'johto',  name: '성도',   lo: 152, hi: 251,  prevId: 'kanto',  unlockPrevPct: 75, legacyCaught: 15,  legacyWords: 30  },
+    { id: 'hoenn',  name: '호연',   lo: 252, hi: 386,  prevId: 'johto',  unlockPrevPct: 75, legacyCaught: 35,  legacyWords: 80  },
+    { id: 'sinnoh', name: '신오',   lo: 387, hi: 493,  prevId: 'hoenn',  unlockPrevPct: 75, legacyCaught: 60,  legacyWords: 150 },
+    { id: 'unova',  name: '하나',   lo: 494, hi: 649,  prevId: 'sinnoh', unlockPrevPct: 75, legacyCaught: 90,  legacyWords: 240 },
+    { id: 'kalos',  name: '칼로스', lo: 650, hi: 721,  prevId: 'unova',  unlockPrevPct: 75, legacyCaught: 125, legacyWords: 350 },
+    { id: 'alola',  name: '알로라', lo: 722, hi: 809,  prevId: 'kalos',  unlockPrevPct: 75, legacyCaught: 160, legacyWords: 480 },
+    { id: 'galar',  name: '가라르', lo: 810, hi: 905,  prevId: 'alola',  unlockPrevPct: 75, legacyCaught: 200, legacyWords: 630 },
+    { id: 'paldea', name: '팔데아', lo: 906, hi: 1025, prevId: 'galar',  unlockPrevPct: 75, legacyCaught: 250, legacyWords: 800 }
   ];
 
   let ALL_DEX_POKEMON = [
@@ -1335,14 +1448,92 @@
     Object.entries(REGION_CHAMPION_REWARDS).map(([regId, dex]) => [dex, regId])
   );
 
+  const STARTER_FAMILY_DEXES = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 25, 26, 172]);
+  let CURRICULUM_READY = false;
+  let PACKS_READY = false;
+
   function getTotalOwnedCount() {
     return ALL_DEX_POKEMON.filter(entry => Boolean(findOwnedEntry(entry))).length;
   }
 
   function isRegionUnlocked(reg) {
-    if (reg.unlockCaught === 0 && reg.unlockWords === 0) return true;
-    const owned = getTotalOwnedCount();
-    return owned >= reg.unlockCaught && (state.totalCorrect || 0) >= reg.unlockWords;
+    if (!reg || reg.id === 'kanto' || !reg.prevId) return true;
+    const savedUnlocked = Array.isArray(state?.unlockedRegions) ? state.unlockedRegions : [];
+    if (savedUnlocked.includes(reg.id)) return true;
+
+    const prevReg = DEX_REGIONS.find(r => r.id === reg.prevId);
+    if (!prevReg || !isRegionUnlocked(prevReg)) return false;
+
+    // Wait until full 10-world curriculum (+ regional packs for non-Kanto) has loaded
+    if (!CURRICULUM_READY) return false;
+    if (prevReg.id !== 'kanto' && !PACKS_READY) return false;
+
+    const prevSummary = getLeagueMasterySummary(prevReg.id);
+    return prevSummary.overallPct >= (reg.unlockPrevPct || 75);
+  }
+
+  function getRegionUnlockInfo(reg) {
+    const prevReg = DEX_REGIONS.find(r => r.id === reg.prevId) || DEX_REGIONS[0];
+    const targetPct = reg.unlockPrevPct || 75;
+    const prevUnlocked = isRegionUnlocked(prevReg);
+    const summary = getLeagueMasterySummary(prevReg.id);
+    const targetCount = Math.ceil(summary.totalItems * (targetPct / 100));
+    return {
+      prevReg,
+      prevUnlocked,
+      mastered: summary.totalMastered,
+      total: summary.totalItems,
+      pct: summary.overallPct,
+      targetPct,
+      targetCount
+    };
+  }
+
+  function syncUnlockedRegions(persist = true) {
+    if (!state) return [];
+    if (!Array.isArray(state.unlockedRegions)) state.unlockedRegions = ['kanto'];
+    if (!state.unlockedRegions.includes('kanto')) state.unlockedRegions.unshift('kanto');
+
+    let changed = false;
+    const newlyUnlocked = [];
+
+    // One-time grandfathering migration: NEVER re-lock regions already unlocked under old rules
+    if (!state.unlockedRegionsMigrated && ALL_DEX_POKEMON.length >= 151) {
+      const ownedTotal = getTotalOwnedCount();
+      const totalCorrect = state.totalCorrect || 0;
+      DEX_REGIONS.forEach(reg => {
+        if (reg.id === 'kanto' || state.unlockedRegions.includes(reg.id)) return;
+        const metLegacy = reg.legacyCaught > 0 && ownedTotal >= reg.legacyCaught && totalCorrect >= reg.legacyWords;
+        const hasLeagueProgress = Boolean(state.leagueWordStats?.[reg.id] && Object.keys(state.leagueWordStats[reg.id]).length > 0);
+        const ownsRegionMon = ALL_DEX_POKEMON.some(p =>
+          p.dex >= reg.lo && p.dex <= reg.hi &&
+          !p.isStarter && !STARTER_FAMILY_DEXES.has(p.dex) &&
+          Boolean(findOwnedEntry(p))
+        );
+        if (metLegacy || hasLeagueProgress || ownsRegionMon) {
+          state.unlockedRegions.push(reg.id);
+          changed = true;
+        }
+      });
+      state.unlockedRegionsMigrated = true;
+      changed = true;
+    }
+
+    // Check sequential 75% mastery unlocks
+    DEX_REGIONS.forEach(reg => {
+      if (state.unlockedRegions.includes(reg.id)) return;
+      if (isRegionUnlocked(reg)) {
+        state.unlockedRegions.push(reg.id);
+        newlyUnlocked.push(reg);
+        changed = true;
+      }
+    });
+
+    if (changed) {
+      rebuildPetPool();
+      if (persist) saveState();
+    }
+    return newlyUnlocked;
   }
 
   function getUnlockedPokemonPool() {
@@ -1415,6 +1606,7 @@
       ALL_DEX_POKEMON = fullList;
       fullList.forEach(p => { POKEMON_META[p.id] = { dex: p.dex, name: p.name }; });
       rebuildDexIndex();
+      syncUnlockedRegions(true);
       rebuildPetPool();
 
       updateHeader();
@@ -1430,7 +1622,10 @@
       const worlds = await res.json();
       if (Array.isArray(worlds) && worlds.length >= 4) {
         WORLDS = worlds;
+        CURRICULUM_READY = true;
+        syncUnlockedRegions(true);
         if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
+        if (!document.getElementById('view-dex').classList.contains('hidden')) renderDex();
       }
     } catch {}
   }
@@ -1440,7 +1635,10 @@
       const res = await fetch('/league_packs.json');
       if (!res.ok) return;
       LEAGUE_PACKS = await res.json();
+      PACKS_READY = true;
+      syncUnlockedRegions(true);
       if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
+      if (!document.getElementById('view-dex').classList.contains('hidden')) renderDex();
     } catch {}
   }
 
@@ -1533,6 +1731,7 @@
   const LEGACY_STARTER_TO_DEX = { pyrodino: 4, voltkid: 172, aquafin: 7, bulba: 1 };
 
   const STORAGE_KEY = 'phonicsmon_adventure_v1';
+  const AUTH_STORAGE_KEY = 'phonicsmon_auth_v1';
   const DEFAULT_STATE = {
     coins: 120,
     streak: 0,
@@ -1556,6 +1755,8 @@
     },
     evolvedByPartner: [], // dex numbers personally evolved by the user
     activeLeagueId: 'kanto',
+    unlockedRegions: ['kanto'], // permanently remembered unlocked regions (grandfathers legacy players!)
+    unlockedRegionsMigrated: false,
     leagueWordStats: { kanto: {} }, // { [regionId]: { [word]: { correct, wrong, needsReview } } }
     claimedRegionRewards: [], // regionIds whose 100% exclusive legendary has been claimed
     showPhoneticHelper: true,
@@ -1569,51 +1770,63 @@
     totalCorrect: 0,
     totalAttempts: 0,
     micCrits: 0,
-    capturePity: 0
+    capturePity: 0,
+    _updatedAt: 0
   };
+
+  function normalizeLoadedState(parsed) {
+    if (!parsed || typeof parsed !== 'object') return structuredClone(DEFAULT_STATE);
+    const loaded = { ...structuredClone(DEFAULT_STATE), ...parsed };
+    loaded.partnerProgress = { ...structuredClone(DEFAULT_STATE.partnerProgress), ...(parsed.partnerProgress || {}) };
+    loaded.partnerProgressByDex = { ...structuredClone(DEFAULT_STATE.partnerProgressByDex), ...(parsed.partnerProgressByDex || {}) };
+
+    // Migrate legacy starter progress cleanly into partnerProgressByDex
+    if (!parsed.partnerProgressByDex) {
+      Object.entries(LEGACY_STARTER_TO_DEX).forEach(([key, dex]) => {
+        const leg = loaded.partnerProgress[key];
+        if (leg) loaded.partnerProgressByDex[String(dex)] = { lv: leg.lv || 1, xp: leg.xp || 0 };
+      });
+    }
+    if (!parsed.activePartnerBaseDex) {
+      loaded.activePartnerBaseDex = LEGACY_STARTER_TO_DEX[loaded.starterId] || 4;
+    }
+    if (!Array.isArray(loaded.evolvedByPartner)) loaded.evolvedByPartner = [];
+    if (!Array.isArray(loaded.seenWorldLessons)) loaded.seenWorldLessons = [];
+    if (!Array.isArray(loaded.claimedRegionRewards)) loaded.claimedRegionRewards = [];
+    if (!Array.isArray(loaded.unlockedRegions) || !loaded.unlockedRegions.length) {
+      loaded.unlockedRegions = ['kanto'];
+    } else if (!loaded.unlockedRegions.includes('kanto')) {
+      loaded.unlockedRegions.unshift('kanto');
+    }
+    if (typeof loaded.unlockedRegionsMigrated !== 'boolean') loaded.unlockedRegionsMigrated = false;
+    if (typeof loaded.showPhoneticHelper !== 'boolean') loaded.showPhoneticHelper = true;
+    if (!loaded.activeLeagueId) loaded.activeLeagueId = 'kanto';
+    if (!loaded.leagueWordStats || typeof loaded.leagueWordStats !== 'object') {
+      loaded.leagueWordStats = { kanto: {} };
+      // Migrate existing global wordStats into kanto league so progress is preserved
+      Object.entries(loaded.wordStats || {}).forEach(([w, st]) => {
+        loaded.leagueWordStats.kanto[w] = {
+          correct: st.correct || 0,
+          wrong: st.wrong || 0,
+          needsReview: Boolean(st.needsReview || (st.wrong > 0 && st.wrong >= st.correct))
+        };
+      });
+    }
+    if (typeof loaded._updatedAt !== 'number') loaded._updatedAt = 0;
+
+    if (Array.isArray(loaded.collection)) {
+      loaded.collection = loaded.collection.map(m =>
+        POKEMON_META[m.id] ? { ...m, name: POKEMON_META[m.id].name } : m
+      );
+    }
+    return loaded;
+  }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(DEFAULT_STATE);
-      const parsed = JSON.parse(raw);
-      const loaded = { ...structuredClone(DEFAULT_STATE), ...parsed };
-      loaded.partnerProgress = { ...structuredClone(DEFAULT_STATE.partnerProgress), ...(parsed.partnerProgress || {}) };
-      loaded.partnerProgressByDex = { ...structuredClone(DEFAULT_STATE.partnerProgressByDex), ...(parsed.partnerProgressByDex || {}) };
-
-      // Migrate legacy starter progress cleanly into partnerProgressByDex
-      if (!parsed.partnerProgressByDex) {
-        Object.entries(LEGACY_STARTER_TO_DEX).forEach(([key, dex]) => {
-          const leg = loaded.partnerProgress[key];
-          if (leg) loaded.partnerProgressByDex[String(dex)] = { lv: leg.lv || 1, xp: leg.xp || 0 };
-        });
-      }
-      if (!parsed.activePartnerBaseDex) {
-        loaded.activePartnerBaseDex = LEGACY_STARTER_TO_DEX[loaded.starterId] || 4;
-      }
-      if (!Array.isArray(loaded.evolvedByPartner)) loaded.evolvedByPartner = [];
-      if (!Array.isArray(loaded.seenWorldLessons)) loaded.seenWorldLessons = [];
-      if (!Array.isArray(loaded.claimedRegionRewards)) loaded.claimedRegionRewards = [];
-      if (typeof loaded.showPhoneticHelper !== 'boolean') loaded.showPhoneticHelper = true;
-      if (!loaded.activeLeagueId) loaded.activeLeagueId = 'kanto';
-      if (!loaded.leagueWordStats || typeof loaded.leagueWordStats !== 'object') {
-        loaded.leagueWordStats = { kanto: {} };
-        // Migrate existing global wordStats into kanto league so progress is preserved
-        Object.entries(loaded.wordStats || {}).forEach(([w, st]) => {
-          loaded.leagueWordStats.kanto[w] = {
-            correct: st.correct || 0,
-            wrong: st.wrong || 0,
-            needsReview: Boolean(st.needsReview || (st.wrong > 0 && st.wrong >= st.correct))
-          };
-        });
-      }
-
-      if (Array.isArray(loaded.collection)) {
-        loaded.collection = loaded.collection.map(m =>
-          POKEMON_META[m.id] ? { ...m, name: POKEMON_META[m.id].name } : m
-        );
-      }
-      return loaded;
+      return normalizeLoadedState(JSON.parse(raw));
     } catch {
       return structuredClone(DEFAULT_STATE);
     }
@@ -1621,8 +1834,14 @@
 
   let state = loadState();
   rebuildPetPool();
-  function saveState() {
+  function saveState(opts = {}) {
+    if (!opts.skipTimestamp) {
+      state._updatedAt = Date.now();
+    }
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    if (!opts.skipCloud && typeof scheduleCloudSync === 'function') {
+      scheduleCloudSync();
+    }
   }
 
   function getEvolutionChain(baseDex) {
@@ -1920,6 +2139,7 @@
     battle.partnerHp = 100;
     battle.locked = false;
     battle.usedMicCrit = false;
+    battle.prevUnlockedCount = DEX_REGIONS.filter(r => isRegionUnlocked(r)).length;
 
     const activeRegName = DEX_REGIONS.find(r => r.id === (battle.leagueId || 'kanto'))?.name || '관동';
     document.getElementById('battle-world-badge').textContent =
@@ -2394,6 +2614,7 @@
         ? `⚡ 엄청난 발음! 크리티컬 2배 공격 (${dmg} 데미지)!`
         : `💥 정답! "${item.word}" (${item.meaning}) 공격으로 ${dmg} 데미지!`);
 
+      syncUnlockedRegions(false);
       saveState();
       updateHeader();
 
@@ -2649,9 +2870,11 @@
       });
     }
 
+    syncUnlockedRegions(false);
     rebuildPetPool();
     const nowUnlockedRegs = DEX_REGIONS.filter(r => isRegionUnlocked(r));
-    const newlyUnlockedReg = nowUnlockedRegs.length > prevUnlockedCount ? nowUnlockedRegs[nowUnlockedRegs.length - 1] : null;
+    const baseCount = typeof battle.prevUnlockedCount === 'number' ? battle.prevUnlockedCount : prevUnlockedCount;
+    const newlyUnlockedReg = nowUnlockedRegs.length > baseCount ? nowUnlockedRegs[nowUnlockedRegs.length - 1] : null;
 
     saveState();
     updateHeader();
@@ -3077,8 +3300,10 @@
         if (!reg) return;
         if (!isRegionUnlocked(reg)) {
           SFX.wrong();
-          const owned = getTotalOwnedCount();
-          subtitleEl.textContent = `🔒 ${reg.name} 해금 조건: 포획 ${owned}/${reg.unlockCaught} · 정답 ${state.totalCorrect || 0}/${reg.unlockWords}`;
+          const info = getRegionUnlockInfo(reg);
+          subtitleEl.textContent = info.prevUnlocked
+            ? `🔒 ${reg.name} 해금 조건: ${info.prevReg.name} 리그 ${info.targetPct}% 달성 (현재 ${info.pct}% · ${info.mastered}/${info.total})`
+            : `🔒 먼저 ${info.prevReg.name} 지방을 해금하고 ${info.targetPct}%를 달성해 주세요!`;
           return;
         }
         SFX.tap();
@@ -3274,29 +3499,37 @@
 
     // Full Pokédex Grid (Owned = full color + equippable, Uncaught = silhouette + '?')
     const mGrid = document.getElementById('dex-monsters-grid');
-    const lockBannerHtml = !activeUnlocked ? `
-      <div class="col-span-full bg-[var(--card)] border-2 border-amber-500/40 rounded-2xl p-4 space-y-2.5 text-left">
-        <div class="text-sm font-black">🔒 ${activeReg.name} 지방 해금 목표</div>
-        <div class="space-y-1">
-          <div class="flex justify-between text-xs font-bold">
-            <span>포켓몬 누적 포획</span>
-            <span class="tabular-nums">${ownedCount} / ${activeReg.unlockCaught} 마리</span>
+    let lockBannerHtml = '';
+    if (!activeUnlocked) {
+      const uInfo = getRegionUnlockInfo(activeReg);
+      const barPct = Math.min(100, Math.round((uInfo.pct / uInfo.targetPct) * 100));
+      lockBannerHtml = `
+        <div class="col-span-full bg-[var(--card)] border-2 border-amber-500/40 rounded-2xl p-4 space-y-2.5 text-left">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-sm font-black">🔒 ${activeReg.name} 지방 해금 목표</div>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">포획 수 무관 · 영어 실력으로 해금!</span>
           </div>
-          <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
-            <div class="h-full bg-emerald-500 rounded-full" style="width:${Math.min(100, Math.round((ownedCount / activeReg.unlockCaught) * 100))}%"></div>
-          </div>
+          ${uInfo.prevUnlocked ? `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold">
+                <span>${uInfo.prevReg.name} 리그 학습 달성률 (목표 ${uInfo.targetPct}%)</span>
+                <span class="tabular-nums">${uInfo.mastered} / ${uInfo.total} (${uInfo.pct}%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                <div class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width:${barPct}%"></div>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground)] pt-0.5">
+                ${uInfo.prevReg.name} 리그에서 총 ${uInfo.targetCount}문제를 마스터하면 ${activeReg.name} 지방이 바로 열려요! (100% 마스터 시 전설 한정 포켓몬 획득!)
+              </p>
+            </div>
+          ` : `
+            <p class="text-xs text-[var(--muted-foreground)]">
+              먼저 <b>${uInfo.prevReg.name} 지방</b>을 해금하고, ${uInfo.prevReg.name} 리그 달성률 <b>${uInfo.targetPct}%</b>를 채우면 열려요!
+            </p>
+          `}
         </div>
-        <div class="space-y-1">
-          <div class="flex justify-between text-xs font-bold">
-            <span>영어 파닉스 누적 정답</span>
-            <span class="tabular-nums">${state.totalCorrect || 0} / ${activeReg.unlockWords} 회</span>
-          </div>
-          <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
-            <div class="h-full bg-amber-500 rounded-full" style="width:${Math.min(100, Math.round(((state.totalCorrect || 0) / activeReg.unlockWords) * 100))}%"></div>
-          </div>
-        </div>
-      </div>
-    ` : '';
+      `;
+    }
 
     const filteredList = regionList
       .map(entry => ({ entry, owned: findOwnedEntry(entry), directEvo: isDirectlyEvolved(entry.dex) }))
@@ -3688,6 +3921,7 @@
       ? '너의 첫 번째 포켓몬을 골라줘!'
       : '파트너 포켓몬 선택 (포획한 1단계도 육성 가능!)';
     document.getElementById('btn-close-starter').classList.toggle('hidden', isOnboarding);
+    document.getElementById('btn-starter-cloud-login').classList.toggle('hidden', !isOnboarding || Boolean(cloudAuth?.token));
     renderStarterCards();
     starterModal.classList.remove('hidden');
   }
@@ -3705,9 +3939,434 @@
 
   document.getElementById('btn-close-starter').addEventListener('click', () => starterModal.classList.add('hidden'));
 
-  // Reset Save
+  document.getElementById('btn-starter-cloud-login').addEventListener('click', () => {
+    SFX.tap();
+    openCloudModal('login');
+  });
+
+  /* =========================================================
+     10. CLOUD LOGIN & CROSS-DEVICE AUTO-SYNC ENGINE
+     ========================================================= */
+  function loadAuth() {
+    try {
+      const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return (parsed && parsed.token && parsed.username) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  let cloudAuth = loadAuth();
+  let cloudModalMode = 'register'; // 'register' | 'login'
+  let cloudSyncTimer = null;
+  let cloudPendingSync = false;
+  let pendingLoginConflict = null;
+
+  function saveAuth(authObj) {
+    cloudAuth = authObj;
+    try {
+      if (authObj) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authObj));
+      else localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {}
+    updateCloudHeaderUI();
+  }
+
+  function formatSyncTime(ts) {
+    if (!ts) return '아직 기록 없음';
+    try {
+      const d = new Date(ts);
+      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    } catch {
+      return '';
+    }
+  }
+
+  function summarizeStateText(st, updatedAt) {
+    const mons = Array.isArray(st?.collection) ? st.collection.length : 0;
+    const correct = st?.totalCorrect || 0;
+    const coins = st?.coins || 0;
+    const regions = Array.isArray(st?.unlockedRegions) ? st.unlockedRegions.length : 1;
+    return `포켓몬 ${mons}마리 · 정답 ${correct}회<br>코인 ${coins} · 해금 ${regions}지방${updatedAt ? `<br><span class="text-[11px] opacity-75">저장: ${formatSyncTime(updatedAt)}</span>` : ''}`;
+  }
+
+  function hasMeaningfulProgress(st) {
+    if (!st) return false;
+    return Boolean((st.totalCorrect || 0) > 0 || (Array.isArray(st.collection) && st.collection.length > 1) || st.hasChosenStarter);
+  }
+
+  function updateCloudHeaderUI(status = 'idle') {
+    const btn = document.getElementById('btn-cloud-account');
+    const icon = document.getElementById('hdr-cloud-icon');
+    const label = document.getElementById('hdr-cloud-label');
+    if (!btn || !icon || !label) return;
+
+    if (!cloudAuth) {
+      btn.className = 'btn-press h-9 px-2.5 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-700 dark:text-sky-300 flex items-center gap-1 text-xs font-extrabold max-w-[106px]';
+      icon.textContent = '☁️';
+      label.textContent = '로그인';
+      return;
+    }
+
+    if (status === 'syncing') {
+      btn.className = 'btn-press h-9 px-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 flex items-center gap-1 text-xs font-extrabold max-w-[106px]';
+      icon.textContent = '🔄';
+      label.textContent = cloudAuth.username;
+    } else if (status === 'error') {
+      btn.className = 'btn-press h-9 px-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-700 dark:text-rose-300 flex items-center gap-1 text-xs font-extrabold max-w-[106px]';
+      icon.textContent = '⚠️';
+      label.textContent = cloudAuth.username;
+    } else {
+      btn.className = 'btn-press h-9 px-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 text-xs font-extrabold max-w-[106px]';
+      icon.textContent = '☁️';
+      label.textContent = cloudAuth.username;
+    }
+  }
+
+  function applyCloudState(cloudStateObj, updatedAt) {
+    const normalized = normalizeLoadedState(cloudStateObj);
+    normalized._updatedAt = Math.max(Number(updatedAt) || 0, normalized._updatedAt || 0, Date.now());
+    state = normalized;
+    syncUnlockedRegions(false);
+    rebuildPetPool();
+    saveState({ skipTimestamp: true, skipCloud: true });
+    updateHeader();
+    renderHome();
+    if (!document.getElementById('view-eggs').classList.contains('hidden')) renderEggShop();
+    if (!document.getElementById('view-dex').classList.contains('hidden')) renderDex();
+    if (state.hasChosenStarter) {
+      starterModal.classList.add('hidden');
+    }
+  }
+
+  function scheduleCloudSync() {
+    if (!cloudAuth?.token) return;
+    cloudPendingSync = true;
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      pushCloudState(false);
+    }, 1200);
+  }
+
+  async function pushCloudState(useKeepalive = false) {
+    if (!cloudAuth?.token) return false;
+    cloudPendingSync = false;
+    clearTimeout(cloudSyncTimer);
+    updateCloudHeaderUI('syncing');
+    try {
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${cloudAuth.token}`
+        },
+        body: JSON.stringify({ state, updatedAt: state._updatedAt || Date.now() }),
+        keepalive: useKeepalive
+      });
+      if (res.status === 401) {
+        saveAuth(null);
+        return false;
+      }
+      if (!res.ok) throw new Error('save failed');
+      const data = await res.json();
+      if (data.updatedAt) {
+        cloudAuth.lastSyncAt = data.updatedAt;
+        saveAuth(cloudAuth);
+      } else {
+        updateCloudHeaderUI('idle');
+      }
+      return true;
+    } catch {
+      updateCloudHeaderUI('error');
+      return false;
+    }
+  }
+
+  async function hydrateCloudState(silent = true) {
+    if (!cloudAuth?.token) return { ok: false };
+    updateCloudHeaderUI('syncing');
+    try {
+      const res = await fetch('/api/load', {
+        headers: { 'Authorization': `Bearer ${cloudAuth.token}` }
+      });
+      if (res.status === 401) {
+        saveAuth(null);
+        return { ok: false, expired: true };
+      }
+      if (!res.ok) throw new Error('load failed');
+      const data = await res.json();
+      const cloudTs = Number(data.updatedAt) || 0;
+      const localTs = Number(state._updatedAt) || 0;
+
+      if (data.state && cloudTs > localTs) {
+        applyCloudState(data.state, cloudTs);
+        cloudAuth.lastSyncAt = cloudTs;
+        saveAuth(cloudAuth);
+        return { ok: true, action: 'pulled' };
+      } else if (!data.state || localTs > cloudTs) {
+        const pushed = await pushCloudState(false);
+        return { ok: pushed, action: 'pushed' };
+      } else {
+        cloudAuth.lastSyncAt = cloudTs || Date.now();
+        saveAuth(cloudAuth);
+        return { ok: true, action: 'uptodate' };
+      }
+    } catch {
+      updateCloudHeaderUI('error');
+      return { ok: false };
+    }
+  }
+
+  // Flush pending cloud sync when switching apps or locking mobile screen
+  window.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && cloudPendingSync && cloudAuth?.token) {
+      pushCloudState(true);
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    if (cloudPendingSync && cloudAuth?.token) {
+      pushCloudState(true);
+    }
+  });
+
+  // Cloud Modal UI Logic
+  const cloudModal = document.getElementById('modal-cloud');
+
+  function setCloudAuthMode(mode) {
+    cloudModalMode = mode;
+    const regTab = document.getElementById('tab-cloud-register');
+    const logTab = document.getElementById('tab-cloud-login');
+    const hint = document.getElementById('cloud-auth-hint');
+    const submitBtn = document.getElementById('btn-cloud-submit');
+    const errEl = document.getElementById('cloud-auth-error');
+    errEl.classList.add('hidden');
+
+    if (mode === 'register') {
+      regTab.className = 'btn-press py-2 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]';
+      logTab.className = 'btn-press py-2 rounded-xl text-xs font-extrabold text-[var(--muted-foreground)]';
+      hint.textContent = '지금 이 폰에 모은 포켓몬·레벨·학습 기록을 그대로 서버에 저장해요! 나중에 다른 폰에서 같은 아이디로 로그인하면 바로 이어서 할 수 있어요.';
+      submitBtn.textContent = '☁️ 새 계정 만들고 현재 기록 저장하기';
+    } else {
+      logTab.className = 'btn-press py-2 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]';
+      regTab.className = 'btn-press py-2 rounded-xl text-xs font-extrabold text-[var(--muted-foreground)]';
+      hint.textContent = '이미 만들어둔 트레이너 아이디와 비밀번호를 입력하면, 서버에 저장된 기록을 이 폰으로 불러와 이어서 할 수 있어요!';
+      submitBtn.textContent = '🔑 로그인하고 기록 이어하기';
+    }
+  }
+
+  function renderCloudModal() {
+    const viewAuth = document.getElementById('cloud-view-auth');
+    const viewConflict = document.getElementById('cloud-view-conflict');
+    const viewActive = document.getElementById('cloud-view-active');
+    document.getElementById('cloud-auth-error').classList.add('hidden');
+    document.getElementById('cloud-active-msg').classList.add('hidden');
+
+    if (pendingLoginConflict) {
+      viewAuth.classList.add('hidden');
+      viewActive.classList.add('hidden');
+      viewConflict.classList.remove('hidden');
+      document.getElementById('conflict-cloud-summary').innerHTML = summarizeStateText(
+        pendingLoginConflict.state,
+        pendingLoginConflict.updatedAt
+      );
+      document.getElementById('conflict-local-summary').innerHTML = summarizeStateText(state, state._updatedAt);
+      return;
+    }
+
+    viewConflict.classList.add('hidden');
+    if (cloudAuth?.token) {
+      viewAuth.classList.add('hidden');
+      viewActive.classList.remove('hidden');
+      document.getElementById('cloud-active-user').textContent = cloudAuth.username;
+      const mons = Array.isArray(state.collection) ? state.collection.length : 0;
+      document.getElementById('cloud-active-stats').textContent =
+        `보유 포켓몬 ${mons}마리 · 누적 정답 ${state.totalCorrect || 0}회 · 코인 ${state.coins || 0}`;
+      document.getElementById('cloud-last-sync').textContent =
+        `최근 서버 저장: ${formatSyncTime(cloudAuth.lastSyncAt || state._updatedAt)}`;
+      document.getElementById('cloud-sync-badge').textContent = '자동 동기화 ON';
+    } else {
+      viewActive.classList.add('hidden');
+      viewAuth.classList.remove('hidden');
+      setCloudAuthMode(cloudModalMode);
+    }
+  }
+
+  function openCloudModal(preferredMode = null) {
+    pendingLoginConflict = null;
+    if (preferredMode) {
+      cloudModalMode = preferredMode;
+    } else if (!cloudAuth) {
+      // Default to 'register' if this phone already has progress, else 'login'
+      cloudModalMode = hasMeaningfulProgress(state) ? 'register' : 'login';
+    }
+    renderCloudModal();
+    cloudModal.classList.remove('hidden');
+  }
+
+  document.getElementById('btn-cloud-account').addEventListener('click', () => {
+    SFX.tap();
+    openCloudModal();
+  });
+  document.getElementById('btn-close-cloud').addEventListener('click', () => {
+    pendingLoginConflict = null;
+    cloudModal.classList.add('hidden');
+  });
+  document.getElementById('tab-cloud-register').addEventListener('click', () => {
+    SFX.tap();
+    setCloudAuthMode('register');
+  });
+  document.getElementById('tab-cloud-login').addEventListener('click', () => {
+    SFX.tap();
+    setCloudAuthMode('login');
+  });
+
+  document.getElementById('form-cloud-auth').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('cloud-username').value.trim();
+    const pin = document.getElementById('cloud-pin').value;
+    const errEl = document.getElementById('cloud-auth-error');
+    const submitBtn = document.getElementById('btn-cloud-submit');
+    errEl.classList.add('hidden');
+    submitBtn.disabled = true;
+    const origText = submitBtn.textContent;
+    submitBtn.textContent = '연결 중...';
+
+    try {
+      const endpoint = cloudModalMode === 'register' ? '/api/register' : '/api/login';
+      const payload = cloudModalMode === 'register'
+        ? { username, pin, state: { ...state, _updatedAt: Date.now() } }
+        : { username, pin };
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: '서버 응답을 읽을 수 없어요.' }));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || '요청에 실패했어요.');
+      }
+
+      document.getElementById('cloud-pin').value = '';
+      SFX.capture();
+
+      if (cloudModalMode === 'register') {
+        state._updatedAt = data.updatedAt || Date.now();
+        saveState({ skipTimestamp: true, skipCloud: true });
+        saveAuth({ token: data.token, username: data.username, lastSyncAt: data.updatedAt || Date.now() });
+        renderCloudModal();
+        const msg = document.getElementById('cloud-active-msg');
+        msg.textContent = '🎉 계정 생성 & 현재 기록 서버 백업 완료!';
+        msg.classList.remove('hidden');
+      } else {
+        const cloudHasData = Boolean(data.state && hasMeaningfulProgress(data.state));
+        const localHasData = hasMeaningfulProgress(state);
+
+        if (cloudHasData && localHasData) {
+          // Ask explicitly so neither phone's progress can ever be overwritten accidentally!
+          pendingLoginConflict = {
+            token: data.token,
+            username: data.username,
+            state: data.state,
+            updatedAt: data.updatedAt
+          };
+          renderCloudModal();
+        } else if (cloudHasData) {
+          saveAuth({ token: data.token, username: data.username, lastSyncAt: data.updatedAt });
+          applyCloudState(data.state, data.updatedAt);
+          renderCloudModal();
+          const msg = document.getElementById('cloud-active-msg');
+          msg.textContent = '🎉 서버에서 기존 기록을 성공적으로 불러왔어요!';
+          msg.classList.remove('hidden');
+        } else {
+          saveAuth({ token: data.token, username: data.username, lastSyncAt: Date.now() });
+          await pushCloudState(false);
+          renderCloudModal();
+          const msg = document.getElementById('cloud-active-msg');
+          msg.textContent = '✅ 로그인 완료! 현재 기기 기록을 서버에 저장했어요.';
+          msg.classList.remove('hidden');
+        }
+      }
+    } catch (err) {
+      SFX.wrong();
+      errEl.textContent = err.message || '서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
+      errEl.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
+    }
+  });
+
+  document.getElementById('btn-conflict-use-cloud').addEventListener('click', () => {
+    if (!pendingLoginConflict) return;
+    SFX.capture();
+    const c = pendingLoginConflict;
+    pendingLoginConflict = null;
+    saveAuth({ token: c.token, username: c.username, lastSyncAt: c.updatedAt });
+    applyCloudState(c.state, c.updatedAt);
+    renderCloudModal();
+    const msg = document.getElementById('cloud-active-msg');
+    msg.textContent = '📥 서버에 저장된 기록으로 이어서 시작합니다!';
+    msg.classList.remove('hidden');
+  });
+
+  document.getElementById('btn-conflict-use-local').addEventListener('click', async () => {
+    if (!pendingLoginConflict) return;
+    SFX.capture();
+    const c = pendingLoginConflict;
+    pendingLoginConflict = null;
+    saveAuth({ token: c.token, username: c.username, lastSyncAt: Date.now() });
+    state._updatedAt = Date.now();
+    saveState({ skipTimestamp: true, skipCloud: true });
+    await pushCloudState(false);
+    renderCloudModal();
+    const msg = document.getElementById('cloud-active-msg');
+    msg.textContent = '📤 지금 폰의 기록을 서버에 저장했어요!';
+    msg.classList.remove('hidden');
+  });
+
+  document.getElementById('btn-cloud-sync-now').addEventListener('click', async () => {
+    SFX.tap();
+    const msg = document.getElementById('cloud-active-msg');
+    msg.textContent = '🔄 서버와 기록을 맞추는 중...';
+    msg.classList.remove('hidden');
+    const result = await hydrateCloudState(false);
+    renderCloudModal();
+    msg.classList.remove('hidden');
+    if (!result.ok) {
+      msg.textContent = result.expired
+        ? '⚠️ 로그인이 만료되어 다시 로그인이 필요해요.'
+        : '⚠️ 서버 연결에 실패했어요. 인터넷 연결을 확인해 주세요.';
+    } else if (result.action === 'pulled') {
+      msg.textContent = '📥 다른 기기의 최신 기록을 불러왔어요!';
+    } else if (result.action === 'pushed') {
+      msg.textContent = '📤 현재 기기의 최신 기록을 서버에 저장했어요!';
+    } else {
+      msg.textContent = '✅ 이미 최신 상태로 동기화되어 있어요!';
+    }
+  });
+
+  document.getElementById('btn-cloud-logout').addEventListener('click', async () => {
+    SFX.tap();
+    if (cloudPendingSync) {
+      await pushCloudState(false);
+    }
+    if (cloudAuth?.token) {
+      fetch('/api/logout', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${cloudAuth.token}` }
+      }).catch(() => {});
+    }
+    saveAuth(null);
+    cloudModalMode = 'login';
+    renderCloudModal();
+  });
+
+  // Reset Save (logs out locally first so cloud backup is NEVER accidentally overwritten!)
   document.getElementById('btn-reset-save').addEventListener('click', () => {
-    if (confirm('모은 몬스터와 학습 기록을 처음부터 다시 시작할까요?')) {
+    if (confirm('이 기기의 몬스터와 학습 기록을 처음부터 다시 시작할까요?\n(클라우드 계정의 서버 백업은 안전하게 유지되며, 자동 로그아웃됩니다.)')) {
+      saveAuth(null);
       localStorage.removeItem(STORAGE_KEY);
       state = loadState();
       updateHeader();
@@ -3725,10 +4384,12 @@
 
   // Boot
   updateHeader();
+  updateCloudHeaderUI();
   showView('worlds');
   hydrateFullPokedex();
   hydrateCurriculum();
   hydrateLeaguePacks();
+  hydrateCloudState(true);
   if (!state.hasChosenStarter) {
     openStarterModal(true);
   }

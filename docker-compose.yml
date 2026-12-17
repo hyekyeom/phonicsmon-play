@@ -1,9 +1,17 @@
 services:
   phonicsmon:
-    image: nginx:alpine
+    image: node:22-alpine
     container_name: phonicsmon-play
     restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.js"]
+    environment:
+      - PORT=8080
+      - PUBLIC_DIR=/app/public
+      - DATA_DIR=/app/data
     ports:
-      - "8082:80"
+      - "8082:8080"
     volumes:
-      - ./public:/usr/share/nginx/html:ro
+      - ./public:/app/public:ro
+      - ./server.js:/app/server.js:ro
+      - ./data:/app/data

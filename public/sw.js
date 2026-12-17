@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phonicsmon-v16';
+const CACHE_NAME = 'phonicsmon-v17';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg', '/pokedex_ko.json', '/curriculum.json', '/league_packs.json'];
 
 self.addEventListener('install', (event) => {
@@ -19,6 +19,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  try {
+    if (new URL(event.request.url).pathname.startsWith('/api/')) return;
+  } catch {}
   event.respondWith(
     fetch(event.request)
       .then((res) => {
