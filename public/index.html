@@ -2367,6 +2367,8 @@
 
     const item = pickNextWord();
     battle.currentWord = item;
+    battle.micAttempts = 0;
+    updateMicUI(false);
 
     const worldMode = battle.isWeaknessMode ? (item._origWorldMode || null) : battle.world.worldMode;
     const isSentence = battle.isWeaknessMode ? Boolean(item._origIsSentence) : Boolean(battle.world.isSentenceWorld);
@@ -2575,7 +2577,8 @@
       state.totalCorrect += 1;
       state.streak += 1;
       if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-      if (isMicCrit) {
+      const isMic = Boolean(isMicCrit);
+      if (isMic) {
         state.micCrits += 1;
         battle.usedMicCrit = true;
       }
@@ -2589,10 +2592,14 @@
       const streakBonus = Math.min(20, state.streak * 3);
       const modeMult = (battle.questionMode === 'sentence_order' || Boolean(item.question)) ? 1.5 : 1;
       const rawDmg = Math.round((baseDmg + streakBonus) * modeMult);
-      const dmg = isMicCrit ? rawDmg * 2 : rawDmg;
+      const micMult = (isMicCrit === true || isMicCrit === 'perfect') ? 2.0
+        : isMicCrit === 'great' ? 1.75
+        : isMicCrit === 'effort' ? 1.5
+        : 1.0;
+      const dmg = Math.round(rawDmg * micMult);
 
       battle.enemyHp = Math.max(0, battle.enemyHp - dmg);
-      isMicCrit ? SFX.crit() : SFX.hit();
+      isMic ? SFX.crit() : SFX.hit();
       speakEnglish(item.word, 0.9);
 
       // Animate lunge + enemy hit + floating damage
@@ -2602,7 +2609,11 @@
       pArt.classList.add('anim-lunge');
       eArt.classList.remove('anim-float');
       eArt.classList.add('anim-hit');
-      showDamageFloat(isMicCrit ? `⚡ CRIT -${dmg}!` : `-${dmg}!`, isMicCrit ? 'text-amber-500' : 'text-rose-500');
+      const dmgFloatText = (isMicCrit === true || isMicCrit === 'perfect') ? `⚡ PERFECT -${dmg}!`
+        : isMicCrit === 'great' ? `🎵 GREAT -${dmg}!`
+        : isMicCrit === 'effort' ? `👏 NICE -${dmg}!`
+        : `-${dmg}!`;
+      showDamageFloat(dmgFloatText, isMic ? 'text-amber-500' : 'text-rose-500');
 
       setTimeout(() => {
         pArt.classList.remove('anim-lunge'); pArt.classList.add('anim-float');
@@ -2610,9 +2621,14 @@
       }, 450);
 
       updateBattleBars();
-      setBattleLog(isMicCrit
-        ? `⚡ 엄청난 발음! 크리티컬 2배 공격 (${dmg} 데미지)!`
-        : `💥 정답! "${item.word}" (${item.meaning}) 공격으로 ${dmg} 데미지!`);
+      const logMsg = (isMicCrit === true || isMicCrit === 'perfect')
+        ? `🌟 억양·발음 완벽! 크리티컬 2배 공격 (${dmg} 데미지)!`
+        : isMicCrit === 'great'
+          ? `🎵 멋진 억양과 리듬! 파닉스 파워 공격 (${dmg} 데미지)!`
+          : isMicCrit === 'effort'
+            ? `👏 끝까지 자신 있게 읽었어요! 용기 보너스 공격 (${dmg} 데미지)!`
+            : `💥 정답! "${item.word}" (${item.meaning}) 공격으로 ${dmg} 데미지!`;
+      setBattleLog(logMsg);
 
       syncUnlockedRegions(false);
       saveState();
@@ -2920,8 +2936,218 @@
   }
 
   /* =========================================================
-     6. WEB SPEECH RECOGNITION (MIC CRITICAL HIT)
+     6. WEB SPEECH RECOGNITION (INTONATION-FIRST KID CRIT)
      ========================================================= */
+  const SPEECH_NUM_WORDS = {
+    '0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four',
+    '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine',
+    '10': 'ten', '11': 'eleven', '12': 'twelve', '13': 'thirteen',
+    '14': 'fourteen', '15': 'fifteen', '16': 'sixteen', '17': 'seventeen',
+    '18': 'eighteen', '19': 'nineteen', '20': 'twenty', '100': 'one hundred',
+    '1st': 'first', '2nd': 'second', '3rd': 'third'
+  };
+
+  const SPEECH_HOMOPHONE_GROUPS = [
+    ['see', 'sea', 'c'], ['bee', 'be', 'b'], ['sun', 'son'], ['one', 'won'],
+    ['for', 'four'], ['to', 'too', 'two'], ['meat', 'meet'], ['tail', 'tale'],
+    ['sail', 'sale'], ['mail', 'male'], ['night', 'knight'], ['right', 'write'],
+    ['blue', 'blew'], ['red', 'read'], ['wood', 'would'], ['hear', 'here'],
+    ['wait', 'weight'], ['road', 'rode'], ['way', 'weigh'], ['no', 'know'],
+    ['new', 'knew'], ['our', 'hour'], ['by', 'buy', 'bye'], ['hi', 'high'],
+    ['dear', 'deer'], ['bear', 'bare'], ['pair', 'pear'], ['plane', 'plain'],
+    ['weak', 'week'], ['steel', 'steal'], ['piece', 'peace'], ['peek', 'peak'],
+    ['not', 'knot'], ['made', 'maid'], ['ate', 'eight'], ['heal', 'heel'],
+    ['hole', 'whole'], ['main', 'mane'], ['rain', 'reign'], ['great', 'grate'],
+    ['thrown', 'throne'], ['ship', 'sheep'], ['chip', 'cheap'], ['sit', 'seat'],
+    ['hit', 'heat'], ['fit', 'feet'], ['bin', 'bean'], ['grin', 'green'],
+    ['slip', 'sleep'], ['rich', 'reach'], ['bit', 'beat'], ['rip', 'reap'],
+    ['pikachu', 'pika', 'peekachu'], ['eevee', 'evie', 'ivy', 'eb'],
+    ['squirtle', 'squirrel'], ['lugia', 'luigi'], ['mewtwo', 'mewto'],
+    ['pokemon', 'pokeman'], ['pokeball', 'pokeballs'], ['pokedex', 'pokedox']
+  ];
+  const SPEECH_HOMOPHONE_MAP = {};
+  SPEECH_HOMOPHONE_GROUPS.forEach((grp, idx) => {
+    const canon = `h${idx}`;
+    grp.forEach(w => { SPEECH_HOMOPHONE_MAP[w] = canon; });
+  });
+
+  function getIntonationGuide(wordRaw) {
+    const w = String(wordRaw || '').trim();
+    if (!w) return '🎵 발음이 완벽하지 않아도 괜찮아요! 억양과 리듬을 살려 읽어봐요!';
+    if (w.endsWith('?')) return '🎵 억양 가이드: 문장 끝을 ↗ 부드럽게 올려서 읽어봐요!';
+    if (w.endsWith('!')) return '🎵 억양 가이드: 감정을 실어 ⚡ 신나고 힘차게 읽어봐요!';
+    if (w.includes(' ')) return '🎵 억양 가이드: 끊어 읽지 말고 리듬을 타며 끝을 ↘ 내려 읽어봐요!';
+    if (w.length >= 6) return '🎵 억양 가이드: 앞부분에 살짝 강세(힘)를 주어 리듬감 있게 읽어봐요!';
+    return '🎵 억양 가이드: 완벽한 발음보다 리듬이 중요해요! 자신 있게 읽어봐요!';
+  }
+
+  function normalizeSpeechText(raw) {
+    let s = String(raw || '').toLowerCase();
+    s = s.replace(/100%/g, 'one hundred percent');
+    s = s.replace(/\b(100|20|1[0-9]|[0-9]|1st|2nd|3rd)\b/g, m => SPEECH_NUM_WORDS[m] || m);
+    s = s.replace(/['’]/g, '');
+    s = s.replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+
+  // Korean-learner friendly phonetic key (gently tolerates f/p, v/b, r/l, th/s, z/j, sh/ch, vowel drift)
+  function toKidPhonetic(word) {
+    let s = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (!s) return '';
+    s = s
+      .replace(/^kn/, 'n')
+      .replace(/^wr/, 'l')
+      .replace(/ph/g, 'p')
+      .replace(/gh/g, '')
+      .replace(/wh/g, 'w')
+      .replace(/tch|ch|sh/g, 's')
+      .replace(/th/g, 's')
+      .replace(/ck|qu|q/g, 'k')
+      .replace(/c(?=[eiy])/g, 's')
+      .replace(/c/g, 'k')
+      .replace(/dge|ge$/g, 'j')
+      .replace(/x/g, 'ks')
+      .replace(/f/g, 'p')
+      .replace(/v/g, 'b')
+      .replace(/r/g, 'l')
+      .replace(/z/g, 'j');
+    if (s.length > 2 && s.endsWith('e') && !s.endsWith('ee')) {
+      s = s.slice(0, -1);
+    }
+    s = s
+      .replace(/ee|ea|ie|ey|y/g, 'i')
+      .replace(/oo|ou|ew|ue/g, 'u')
+      .replace(/ai|ay|ae|ei|e/g, 'a')
+      .replace(/oa|ow|aw|au/g, 'o')
+      .replace(/(.)\1+/g, '$1');
+    return s;
+  }
+
+  function levenshteinDist(a, b) {
+    if (a === b) return 0;
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    const prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      let diag = prev[0];
+      prev[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const temp = prev[j];
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + cost);
+        diag = temp;
+      }
+    }
+    return prev[n];
+  }
+
+  function strSimilarity(a, b) {
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    const maxLen = Math.max(a.length, b.length);
+    return Math.max(0, 1 - levenshteinDist(a, b) / maxLen);
+  }
+
+  function scoreWordPair(spokenWord, targetWord) {
+    if (!spokenWord || !targetWord) return { raw: 0, phon: 0, exact: false };
+    if (spokenWord === targetWord) return { raw: 1, phon: 1, exact: true };
+    if (SPEECH_HOMOPHONE_MAP[spokenWord] && SPEECH_HOMOPHONE_MAP[spokenWord] === SPEECH_HOMOPHONE_MAP[targetWord]) {
+      return { raw: 1, phon: 1, exact: true };
+    }
+    const rawSim = strSimilarity(spokenWord, targetWord);
+    const pS = toKidPhonetic(spokenWord);
+    const pT = toKidPhonetic(targetWord);
+    const phonSim = pS === pT ? 1 : strSimilarity(pS, pT);
+    const phonDist = levenshteinDist(pS, pT);
+    // Boost forgivingly for 3-4 letter phonics words within edit distance 1 (avoid matching 1-2 letter stop words)
+    const shortBoost = (pT.length >= 3 && pT.length <= 4 && phonDist <= 1 && Math.abs(pS.length - pT.length) <= 1) ? 0.72 : 0;
+    return { raw: rawSim, phon: Math.max(phonSim, rawSim, shortBoost), exact: false };
+  }
+
+  function evaluateKidSpeech(rawTranscripts, targetRaw, attemptNum = 1) {
+    const targetClean = normalizeSpeechText(targetRaw);
+    const targetWords = targetClean.split(/\s+/).filter(Boolean);
+    const cleanedList = [...new Set(rawTranscripts.map(normalizeSpeechText).filter(Boolean))];
+    const displayFirst = rawTranscripts.find(t => t && t.trim()) || '';
+
+    if (!cleanedList.length || !targetWords.length) {
+      return { passed: false, tier: null, displayText: displayFirst, score: 0 };
+    }
+
+    // Single-word evaluation
+    if (targetWords.length === 1) {
+      const targetW = targetWords[0];
+      let bestRaw = 0;
+      let bestPhon = 0;
+      let anyExact = false;
+
+      cleanedList.forEach(t => {
+        // Test full phrase (handles compound words split by spaces) AND each spoken token ("a cat" -> "cat")
+        const candidates = [t.replace(/\s+/g, ''), ...t.split(/\s+/)];
+        candidates.forEach(cand => {
+          const sc = scoreWordPair(cand, targetW);
+          if (sc.exact) anyExact = true;
+          if (sc.raw > bestRaw) bestRaw = sc.raw;
+          if (sc.phon > bestPhon) bestPhon = sc.phon;
+        });
+      });
+
+      if (anyExact || bestRaw >= 0.82) {
+        return { passed: true, tier: 'perfect', displayText: displayFirst, score: 1 };
+      }
+      if (bestPhon >= 0.55) {
+        return { passed: true, tier: 'great', displayText: displayFirst, score: bestPhon };
+      }
+      // 2nd+ attempt effort grace: if child keeps trying and hits partial phonetic match, encourage them!
+      if (attemptNum >= 2 && bestPhon >= 0.40) {
+        return { passed: true, tier: 'effort', displayText: displayFirst, score: bestPhon };
+      }
+      return { passed: false, tier: null, displayText: displayFirst, score: bestPhon };
+    }
+
+    // Sentence / Story evaluation — prioritizes rhythm & overall flow over rigid per-letter accent!
+    let bestRatio = 0;
+    let bestFlow = 0;
+
+    cleanedList.forEach(t => {
+      const spokenWords = t.split(/\s+/).filter(Boolean);
+      const spokenJoinedPairs = [];
+      for (let i = 0; i < spokenWords.length - 1; i++) {
+        spokenJoinedPairs.push(spokenWords[i] + spokenWords[i + 1]);
+      }
+      const allSpokenTokens = [...spokenWords, ...spokenJoinedPairs];
+
+      let hits = 0;
+      targetWords.forEach(tw => {
+        const bestTok = allSpokenTokens.reduce((mx, sw) => Math.max(mx, scoreWordPair(sw, tw).phon), 0);
+        if (bestTok >= 0.55) hits += 1;
+      });
+
+      const ratio = hits / targetWords.length;
+      const flow = Math.min(1, spokenWords.length / targetWords.length);
+      if (ratio > bestRatio || (ratio === bestRatio && flow > bestFlow)) {
+        bestRatio = ratio;
+        bestFlow = flow;
+      }
+    });
+
+    const minHits = targetWords.length <= 3 ? 1 : 2;
+    const hitCount = Math.round(bestRatio * targetWords.length);
+
+    if (bestRatio >= 0.70 && bestFlow >= 0.50) {
+      return { passed: true, tier: 'perfect', displayText: displayFirst, score: bestRatio };
+    }
+    if (bestRatio >= 0.40 && hitCount >= minHits && bestFlow >= 0.45) {
+      return { passed: true, tier: 'great', displayText: displayFirst, score: bestRatio };
+    }
+    // 2nd+ attempt rhythm/intonation effort grace: spoke through the sentence with >=28% phonetic hits
+    if (attemptNum >= 2 && bestRatio >= 0.28 && bestFlow >= 0.45) {
+      return { passed: true, tier: 'effort', displayText: displayFirst, score: bestRatio };
+    }
+    return { passed: false, tier: null, displayText: displayFirst, score: bestRatio };
+  }
+
   function stopMicIfRunning() {
     if (battle.recognition && battle.isListening) {
       try { battle.recognition.stop(); } catch {}
@@ -2934,16 +3160,17 @@
     const btn = document.getElementById('btn-mic-attack');
     const label = document.getElementById('mic-label');
     const status = document.getElementById('mic-status');
+    const guide = getIntonationGuide(battle.currentWord?.word);
     if (listening) {
       btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
       btn.classList.add('bg-rose-500', 'hover:bg-rose-600');
-      label.textContent = '듣고 있어요! 영어로 크게 읽어주세요...';
-      status.textContent = statusText || '마이크에 대고 또박또박 말해보세요!';
+      label.textContent = '듣고 있어요! 억양을 살려 읽어주세요...';
+      status.textContent = statusText || guide;
     } else {
       btn.classList.remove('bg-rose-500', 'hover:bg-rose-600');
       btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-      label.textContent = '소리 내어 읽고 크리티컬 2배 공격!';
-      status.textContent = statusText || '마이크가 어렵다면 아래 보기 카드를 터치해도 공격할 수 있어요!';
+      label.textContent = '소리 내어 읽고 크리티컬 공격! 🎵';
+      status.textContent = statusText || guide;
     }
   }
 
@@ -2961,48 +3188,73 @@
 
     const rec = new SR();
     rec.lang = 'en-US';
-    rec.interimResults = false;
-    rec.maxAlternatives = 3;
+    rec.interimResults = true;
+    rec.maxAlternatives = 8;
     battle.recognition = rec;
     battle.isListening = true;
     updateMicUI(true);
 
-    rec.onresult = (e) => {
+    let collectedTranscripts = [];
+    let handled = false;
+
+    const finalizeSpeech = () => {
+      if (handled) return;
+      handled = true;
       battle.isListening = false;
-      const transcripts = [];
-      for (let i = 0; i < e.results[0].length; i++) {
-        transcripts.push(e.results[0][i].transcript.toLowerCase().replace(/[^a-z\s]/g, '').trim());
-      }
-      const targetClean = battle.currentWord.word.toLowerCase().replace(/[^a-z\s]/g, '').trim();
-      const targetWords = targetClean.split(/\s+/);
+      battle.micAttempts = (battle.micAttempts || 0) + 1;
 
-      // Kid-friendly matching: exact, contains, or >=60% words matched for sentences
-      const matched = transcripts.some(t => {
-        if (!t) return false;
-        if (t === targetClean || t.includes(targetClean) || targetClean.includes(t)) return true;
-        if (targetWords.length > 1) {
-          const hitCount = targetWords.filter(tw => t.includes(tw)).length;
-          return hitCount >= Math.ceil(targetWords.length * 0.6);
-        }
-        // Forgiving edit distance 1 for short words (e.g. ship/sheep)
-        return Math.abs(t.length - targetClean.length) <= 1 && t[0] === targetClean[0];
-      });
-
-      if (matched) {
-        updateMicUI(false, `🎤 인식 성공: "${transcripts[0]}" → 크리티컬 히트!`);
-        handleAnswer(true, true);
+      const evalRes = evaluateKidSpeech(collectedTranscripts, battle.currentWord?.word || '', battle.micAttempts);
+      if (evalRes.passed) {
+        const msg = evalRes.tier === 'perfect'
+          ? `🌟 완벽해요! "${evalRes.displayText}" → 2배 크리티컬!`
+          : evalRes.tier === 'great'
+            ? `🎵 멋진 억양과 리듬! "${evalRes.displayText}" → 크리티컬 공격!`
+            : `👏 자신 있게 잘 읽었어요! "${evalRes.displayText}" → 용기 보너스 공격!`;
+        updateMicUI(false, msg);
+        handleAnswer(true, evalRes.tier);
       } else {
-        updateMicUI(false, `🎤 "${transcripts[0] || '...'}"로 들렸어요! 다시 읽거나 아래 카드를 눌러보세요.`);
+        const heard = evalRes.displayText ? `"${evalRes.displayText}"로 들렸어요! ` : '';
+        updateMicUI(false, `🎤 ${heard}리듬을 살려 한 번 더 크게 읽어볼까요? (아래 카드 터치도 가능!)`);
         SFX.wrong();
       }
     };
 
+    rec.onresult = (e) => {
+      if (handled) return;
+      const latestAlts = [];
+      let isFinal = false;
+      for (let r = 0; r < e.results.length; r++) {
+        const res = e.results[r];
+        if (res.isFinal) isFinal = true;
+        for (let i = 0; i < res.length; i++) {
+          const txt = (res[i].transcript || '').trim();
+          if (txt) {
+            latestAlts.push(txt);
+            collectedTranscripts.push(txt);
+          }
+        }
+      }
+      if (!isFinal && latestAlts.length) {
+        updateMicUI(true, `🎤 듣는 중: "${latestAlts[0]}"...`);
+      }
+      if (isFinal) {
+        finalizeSpeech();
+      }
+    };
+
     rec.onerror = () => {
+      if (handled) return;
       battle.isListening = false;
-      updateMicUI(false, '마이크 권한이 없거나 소리가 작아요. 아래 카드를 터치해도 공격할 수 있어요!');
+      if (collectedTranscripts.length) {
+        finalizeSpeech();
+      } else {
+        updateMicUI(false, '마이크 권한이 없거나 소리가 작아요. 아래 카드를 터치해도 공격할 수 있어요!');
+      }
     };
     rec.onend = () => {
-      if (battle.isListening) {
+      if (!handled && collectedTranscripts.length) {
+        finalizeSpeech();
+      } else if (battle.isListening) {
         battle.isListening = false;
         updateMicUI(false);
       }
