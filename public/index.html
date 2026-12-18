@@ -1615,6 +1615,26 @@
     } catch {}
   }
 
+  function migrateLegacyWordStats(items) {
+    if (!state || !Array.isArray(items)) return false;
+    let changed = false;
+    items.forEach(item => {
+      if (!item || !item.legacyWord || !item.word || item.legacyWord === item.word) return;
+      if (state.wordStats && state.wordStats[item.legacyWord] && !state.wordStats[item.word]) {
+        state.wordStats[item.word] = { ...state.wordStats[item.legacyWord] };
+        changed = true;
+      }
+      Object.values(state.leagueWordStats || {}).forEach(regMap => {
+        if (regMap && regMap[item.legacyWord] && !regMap[item.word]) {
+          regMap[item.word] = { ...regMap[item.legacyWord] };
+          changed = true;
+        }
+      });
+    });
+    if (changed) saveState({ skipCloud: true });
+    return changed;
+  }
+
   async function hydrateCurriculum() {
     try {
       const res = await fetch('/curriculum.json');
@@ -1622,6 +1642,7 @@
       const worlds = await res.json();
       if (Array.isArray(worlds) && worlds.length >= 4) {
         WORLDS = worlds;
+        worlds.forEach(w => migrateLegacyWordStats(w.words));
         CURRICULUM_READY = true;
         syncUnlockedRegions(true);
         if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
@@ -1635,6 +1656,9 @@
       const res = await fetch('/league_packs.json');
       if (!res.ok) return;
       LEAGUE_PACKS = await res.json();
+      Object.values(LEAGUE_PACKS || {}).forEach(pack => {
+        Object.values(pack?.worlds || {}).forEach(ws => migrateLegacyWordStats(ws));
+      });
       PACKS_READY = true;
       syncUnlockedRegions(true);
       if (!document.getElementById('view-worlds').classList.contains('hidden')) renderHome();
@@ -2296,6 +2320,13 @@
     document.getElementById('b-log').textContent = msg;
   }
 
+  function getSentenceCount(item) {
+    if (!item) return 1;
+    if (typeof item.sentenceCount === 'number') return item.sentenceCount;
+    const matches = String(item.word || '').match(/[.!?]+/g);
+    return matches ? matches.length : 1;
+  }
+
   function pickNextWord() {
     if (battle.isWeaknessMode) {
       let pool = getWeakWords();
@@ -2313,6 +2344,28 @@
     // Strongly prioritize un-mastered / needsReview items so reaching 100% feels fair and smooth!
     const leagueId = battle.leagueId || state.activeLeagueId || 'kanto';
     const unmastered = filtered.filter(item => !isWordMasteredInLeague(leagueId, item.word));
+
+    // Champion League: start with 1-sentence stories, then blend in 2-sentence stories as the child progresses!
+    if (battle.world.id === 'champion') {
+      const allOneSent = pool.filter(item => getSentenceCount(item) === 1);
+      const masteredOneCount = allOneSent.filter(item => isWordMasteredInLeague(leagueId, item.word)).length;
+      const oneSentProgress = allOneSent.length ? (masteredOneCount / allOneSent.length) : 1;
+      const unm1 = unmastered.filter(item => getSentenceCount(item) === 1);
+      const unm2 = unmastered.filter(item => getSentenceCount(item) >= 2);
+      const isBossStage = (battle.stageIdx % 3) === 2;
+
+      if (unm1.length && unm2.length) {
+        if (oneSentProgress < 0.55) {
+          return unm1[Math.floor(Math.random() * unm1.length)];
+        }
+        const twoSentChance = isBossStage ? 0.55 : 0.35;
+        const bucket = Math.random() < twoSentChance ? unm2 : unm1;
+        return bucket[Math.floor(Math.random() * bucket.length)];
+      }
+      if (unm1.length) return unm1[Math.floor(Math.random() * unm1.length)];
+      if (unm2.length) return unm2[Math.floor(Math.random() * unm2.length)];
+    }
+
     if (unmastered.length && Math.random() < 0.85) {
       return unmastered[Math.floor(Math.random() * unmastered.length)];
     }
@@ -2543,7 +2596,10 @@
       renderSpellingChoices(item);
       setTimeout(() => speakEnglish(item.word, 0.85), 250);
     } else {
-      modeLabel.textContent = item.question ? '🏆 스토리 독해 챌린지' : '📖 짧은 문장 읽기 챌린지';
+      const sentCnt = getSentenceCount(item);
+      modeLabel.textContent = item.question
+        ? (sentCnt >= 2 ? '🏆 스토리 독해 (2문장 도전!)' : '🏆 스토리 독해 (1문장)')
+        : '📖 짧은 문장 읽기 챌린지';
       step1.textContent = '① 단어를 하나씩 눌러 문장을 따라 읽어보세요!';
       if (item.question) {
         storyQEl.textContent = item.question;

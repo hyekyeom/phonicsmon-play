@@ -2622,7 +2622,7 @@
     "name": "챔피언 리그",
     "badgeName": "챔피언 트로피",
     "badgeIcon": "🏆",
-    "subtitle": "2~3문장 영어 스토리 읽고 내용 맞히기",
+    "subtitle": "1문장부터 시작해 2문장까지 스토리 독해 도전!",
     "tag": "8단계 · 스토리 독해",
     "icon": "🏆",
     "accentBg": "bg-rose-500/15 text-rose-600 dark:text-rose-400",
@@ -2645,20 +2645,18 @@
     ],
     "words": [
       {
-        "word": "A red dragon flies over the lake. It sees a big fish.",
+        "word": "A red dragon sees a big fish in the lake.",
         "chunks": [
           "A",
           "red",
           "dragon",
-          "flies",
-          "over",
-          "the",
-          "lake.",
-          "It",
           "sees",
           "a",
           "big",
-          "fish."
+          "fish",
+          "in",
+          "the",
+          "lake."
         ],
         "question": "❓ 드래곤은 호수에서 무엇을 보았나요?",
         "meaning": "큰 물고기 (big fish)",
@@ -2669,24 +2667,22 @@
           "파란 보트 (blue boat)",
           "하얀 토끼 (white rabbit)",
           "황금 동전 (gold coin)"
-        ]
+        ],
+        "legacyWord": "A red dragon flies over the lake. It sees a big fish.",
+        "sentenceCount": 1
       },
       {
-        "word": "The boy rides a train in the rain. He reads a comic book.",
+        "word": "The boy reads a comic book on the train.",
         "chunks": [
           "The",
           "boy",
-          "rides",
-          "a",
-          "train",
-          "in",
-          "the",
-          "rain.",
-          "He",
           "reads",
           "a",
           "comic",
-          "book."
+          "book",
+          "on",
+          "the",
+          "train."
         ],
         "question": "❓ 소년은 기차 안에서 무엇을 하고 있나요?",
         "meaning": "만화책을 읽고 있어요",
@@ -2697,19 +2693,16 @@
           "케이크를 먹고 있어요",
           "드럼을 치고 있어요",
           "잠을 자고 있어요"
-        ]
+        ],
+        "legacyWord": "The boy rides a train in the rain. He reads a comic book.",
+        "sentenceCount": 1
       },
       {
-        "word": "A blue robot walks to the park. It finds a gold coin under a tree.",
+        "word": "A blue robot finds a gold coin under a tree.",
         "chunks": [
           "A",
           "blue",
           "robot",
-          "walks",
-          "to",
-          "the",
-          "park.",
-          "It",
           "finds",
           "a",
           "gold",
@@ -2727,15 +2720,13 @@
           "빨간 모자 (red hat)",
           "큰 뼈다귀 (big bone)",
           "장난감 로켓 (toy rocket)"
-        ]
+        ],
+        "legacyWord": "A blue robot walks to the park. It finds a gold coin under a tree.",
+        "sentenceCount": 1
       },
       {
-        "word": "It is snowing outside. The girl puts on her warm coat and plays in the snow.",
+        "word": "The girl puts on her warm coat to play in the snow.",
         "chunks": [
-          "It",
-          "is",
-          "snowing",
-          "outside.",
           "The",
           "girl",
           "puts",
@@ -2743,8 +2734,8 @@
           "her",
           "warm",
           "coat",
-          "and",
-          "plays",
+          "to",
+          "play",
           "in",
           "the",
           "snow."
@@ -2758,23 +2749,22 @@
           "수영복",
           "왕관과 반지",
           "우주 헬멧"
-        ]
+        ],
+        "legacyWord": "It is snowing outside. The girl puts on her warm coat and plays in the snow.",
+        "sentenceCount": 1
       },
       {
-        "word": "A green turtle swims near the beach. A friendly shark waves hello.",
+        "word": "A friendly shark waves hello to a green turtle.",
         "chunks": [
-          "A",
-          "green",
-          "turtle",
-          "swims",
-          "near",
-          "the",
-          "beach.",
           "A",
           "friendly",
           "shark",
           "waves",
-          "hello."
+          "hello",
+          "to",
+          "a",
+          "green",
+          "turtle."
         ],
         "question": "❓ 초록 거북이에게 인사한 동물은 누구인가요?",
         "meaning": "친절한 상어 (shark)",
@@ -2785,22 +2775,18 @@
           "작은 꿀벌 (bee)",
           "빨간 여우 (fox)",
           "호랑이 (tiger)"
-        ]
+        ],
+        "legacyWord": "A green turtle swims near the beach. A friendly shark waves hello.",
+        "sentenceCount": 1
       },
       {
-        "word": "The rocket flies to a far planet. Inside the ship, a cat sleeps on a bed.",
+        "word": "Inside the ship, a cute cat sleeps on a bed.",
         "chunks": [
-          "The",
-          "rocket",
-          "flies",
-          "to",
-          "a",
-          "far",
-          "planet.",
           "Inside",
           "the",
           "ship,",
           "a",
+          "cute",
           "cat",
           "sleeps",
           "on",
@@ -2816,27 +2802,23 @@
           "로켓을 운전하고 있어요",
           "사과를 먹고 있어요",
           "게임을 하고 있어요"
-        ]
+        ],
+        "legacyWord": "The rocket flies to a far planet. Inside the ship, a cat sleeps on a bed.",
+        "sentenceCount": 1
       },
       {
-        "word": "My friend has a cute rabbit. Every day, it eats a red apple in the house.",
+        "word": "My friend's cute rabbit eats a red apple every day.",
         "chunks": [
           "My",
-          "friend",
-          "has",
-          "a",
+          "friend's",
           "cute",
-          "rabbit.",
-          "Every",
-          "day,",
-          "it",
+          "rabbit",
           "eats",
           "a",
           "red",
           "apple",
-          "in",
-          "the",
-          "house."
+          "every",
+          "day."
         ],
         "question": "❓ 친구의 토끼는 매일 무엇을 먹나요?",
         "meaning": "빨간 사과 (red apple)",
@@ -2847,16 +2829,13 @@
           "감자칩 (chip)",
           "옥수수 (corn)",
           "생선 (fish)"
-        ]
+        ],
+        "legacyWord": "My friend has a cute rabbit. Every day, it eats a red apple in the house.",
+        "sentenceCount": 1
       },
       {
-        "word": "Look at the night sky! A bright moon shines over the dark castle.",
+        "word": "A bright moon shines over the dark castle at night.",
         "chunks": [
-          "Look",
-          "at",
-          "the",
-          "night",
-          "sky!",
           "A",
           "bright",
           "moon",
@@ -2864,7 +2843,9 @@
           "over",
           "the",
           "dark",
-          "castle."
+          "castle",
+          "at",
+          "night."
         ],
         "question": "❓ 어두운 성 위에서 무엇이 빛나고 있나요?",
         "meaning": "밝은 달 (bright moon)",
@@ -2875,24 +2856,24 @@
           "뜨거운 태양 (hot sun)",
           "하얀 구름 (white cloud)",
           "작은 새 (bird)"
-        ]
+        ],
+        "legacyWord": "Look at the night sky! A bright moon shines over the dark castle.",
+        "sentenceCount": 1
       },
       {
-        "word": "A brave trainer walks into the cave. He finds a glowing blue stone.",
+        "word": "A brave trainer finds a glowing blue stone in the cave.",
         "chunks": [
           "A",
           "brave",
           "trainer",
-          "walks",
-          "into",
-          "the",
-          "cave.",
-          "He",
           "finds",
           "a",
           "glowing",
           "blue",
-          "stone."
+          "stone",
+          "in",
+          "the",
+          "cave."
         ],
         "question": "❓ 용감한 트레이너는 동굴에서 무엇을 발견했나요?",
         "meaning": "빛나는 파란 돌 (blue stone)",
@@ -2903,21 +2884,18 @@
           "황금 열쇠 (gold key)",
           "빨간 사과 (red apple)",
           "커다란 케이크 (big cake)"
-        ]
+        ],
+        "legacyWord": "A brave trainer walks into the cave. He finds a glowing blue stone.",
+        "sentenceCount": 1
       },
       {
-        "word": "Pikachu is hungry after the battle. Its friend gives it a sweet red berry.",
+        "word": "A friend gives hungry Pikachu a sweet red berry.",
         "chunks": [
-          "Pikachu",
-          "is",
-          "hungry",
-          "after",
-          "the",
-          "battle.",
-          "Its",
+          "A",
           "friend",
           "gives",
-          "it",
+          "hungry",
+          "Pikachu",
           "a",
           "sweet",
           "red",
@@ -2932,7 +2910,9 @@
           "차가운 물 (cold water)",
           "큰 뼈다귀 (big bone)",
           "초록 모자 (green hat)"
-        ]
+        ],
+        "legacyWord": "Pikachu is hungry after the battle. Its friend gives it a sweet red berry.",
+        "sentenceCount": 1
       },
       {
         "word": "A small turtle wants to cross the river. A strong duck helps it swim safely.",
@@ -2962,7 +2942,8 @@
           "빠른 여우 (fast fox)",
           "졸린 곰 (sleepy bear)",
           "하얀 고래 (white whale)"
-        ]
+        ],
+        "sentenceCount": 2
       },
       {
         "word": "Today is a sunny day. Two friends fly a bright kite at the green park.",
@@ -2992,7 +2973,8 @@
           "눈사람을 만들고 있어요",
           "배를 타고 있어요",
           "만화책을 읽고 있어요"
-        ]
+        ],
+        "sentenceCount": 2
       }
     ]
   },
