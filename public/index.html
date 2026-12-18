@@ -1703,15 +1703,112 @@
     defeat:  () => { [392, 349, 311, 261].forEach((f, i) => playTone(f, 0.18, 'sawtooth', 0.11, i * 0.13)); }
   };
 
-  function speakEnglish(text, rate = 0.88) {
-    if (state.muted || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const clean = text.replace(/✨/g, '').trim();
-    const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = 'en-US';
-    utter.rate = rate;
-    utter.pitch = 1.05;
-    window.speechSynthesis.speak(utter);
+  // Dual-engine English TTS:
+  // 1) Server-cached native English MP3 (/api/tts) — immune to Android/iOS/Kakao/Samsung Web Speech bugs & mic conflicts
+  // 2) Mobile-hardened Web Speech synthesis fallback (offline / error fallback)
+  const ttsAudio = new Audio();
+  ttsAudio.preload = 'auto';
+  let activeUtterance = null;
+  let cachedEnVoice = null;
+  let speakSeqId = 0;
+
+  function pickEnglishVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      cachedEnVoice =
+        voices.find(v => /^en[-_]US$/i.test(v.lang) && /Google|Samantha|Aaron|Alex|Natural|Jenny|Aria/i.test(v.name)) ||
+        voices.find(v => /^en[-_]US$/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null;
+      return cachedEnVoice;
+    } catch {
+      return null;
+    }
+  }
+  if ('speechSynthesis' in window) {
+    pickEnglishVoice();
+    window.speechSynthesis.onvoiceschanged = pickEnglishVoice;
+  }
+
+  function speakViaBrowserSynth(clean, rate) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      const synth = window.speechSynthesis;
+      if (synth.paused) synth.resume();
+      const needsCancel = synth.speaking || synth.pending;
+      if (needsCancel) synth.cancel();
+
+      const doSpeak = () => {
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'en-US';
+        utter.rate = Math.min(1.2, Math.max(0.55, rate));
+        utter.pitch = 1.03;
+        const v = cachedEnVoice || pickEnglishVoice();
+        if (v) utter.voice = v;
+        activeUtterance = utter; // prevent mobile GC cutoff
+        utter.onend = () => { if (activeUtterance === utter) activeUtterance = null; };
+        utter.onerror = () => { if (activeUtterance === utter) activeUtterance = null; };
+        synth.speak(utter);
+      };
+
+      if (needsCancel) {
+        setTimeout(doSpeak, 60);
+      } else {
+        doSpeak();
+      }
+    } catch {}
+  }
+
+  function speakEnglish(text, rate = 0.88, opts = {}) {
+    const clean = String(text || '').replace(/✨/g, '').trim();
+    if (!clean) return;
+
+    // If user explicitly tapped a Listen button while muted, unmute so sound plays immediately!
+    if (opts.userInitiated && state.muted) {
+      state.muted = false;
+      saveState();
+      updateHeader();
+    }
+    if (state.muted) return;
+
+    // Release active mic session first so iOS/Android returns audio focus to speaker
+    if (typeof battle !== 'undefined' && battle && battle.isListening && typeof stopMicIfRunning === 'function') {
+      stopMicIfRunning();
+    }
+
+    const seq = ++speakSeqId;
+    if ('speechSynthesis' in window) {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
+    }
+
+    // Play cached native English MP3 synchronously within click gesture (works on iOS/Android/Kakao/Samsung)
+    const isSlow = rate < 0.72;
+    const url = `/api/tts?text=${encodeURIComponent(clean)}&slow=${isSlow ? '1' : '0'}`;
+    let fellBack = false;
+    const triggerFallback = () => {
+      if (fellBack || seq !== speakSeqId) return;
+      fellBack = true;
+      speakViaBrowserSynth(clean, rate);
+    };
+
+    try {
+      ttsAudio.pause();
+      ttsAudio.onerror = triggerFallback;
+      ttsAudio.src = url;
+      ttsAudio.playbackRate = isSlow ? 0.92 : Math.min(1.12, Math.max(0.82, rate + 0.08));
+      const playPromise = ttsAudio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(triggerFallback);
+      }
+    } catch {
+      triggerFallback();
+    }
   }
 
   // Phonetic chunk pronunciation helper so single chunks sound natural
@@ -3186,6 +3283,12 @@
       return;
     }
 
+    // Stop any playing TTS before capturing mic audio
+    try { ttsAudio.pause(); } catch {}
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+
     const rec = new SR();
     rec.lang = 'en-US';
     rec.interimResults = true;
@@ -4003,11 +4106,11 @@
     }
   });
   document.getElementById('btn-speak-normal').addEventListener('click', () => {
-    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.88);
+    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.88, { userInitiated: true });
   });
   document.getElementById('btn-big-listen').addEventListener('click', () => {
     SFX.tap();
-    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.84);
+    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.84, { userInitiated: true });
   });
   document.getElementById('btn-order-clear').addEventListener('click', () => {
     if (battle.locked) return;
@@ -4030,7 +4133,7 @@
     handleAnswer(isCorrect, false, null);
   });
   document.getElementById('btn-speak-slow').addEventListener('click', () => {
-    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.58);
+    if (battle.currentWord) speakEnglish(battle.currentWord.word, 0.58, { userInitiated: true });
   });
   document.getElementById('btn-show-tip').addEventListener('click', () => {
     SFX.tap();

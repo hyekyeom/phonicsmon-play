@@ -9,8 +9,10 @@ const PORT = Number(process.env.PORT || 8080);
 const PUBLIC_DIR = path.resolve(process.env.PUBLIC_DIR || path.join(__dirname, 'public'));
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const USERS_DIR = path.join(DATA_DIR, 'users');
+const TTS_DIR = path.join(DATA_DIR, 'tts');
 
 fs.mkdirSync(USERS_DIR, { recursive: true });
+fs.mkdirSync(TTS_DIR, { recursive: true });
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -234,6 +236,95 @@ function serveStatic(req, res, pathname) {
   fs.createReadStream(target).pipe(res);
 }
 
+const ttsInFlight = new Map();
+
+function sanitizeTtsText(raw) {
+  return String(raw || '')
+    .replace(/✨/g, '')
+    .replace(/[^a-zA-Z0-9\s.,!?'"-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 260);
+}
+
+function splitTtsChunks(text, maxLen = 175) {
+  if (text.length <= maxLen) return [text];
+  const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+  const chunks = [];
+  let cur = '';
+  for (const s of sentences) {
+    const part = s.trim();
+    if (!part) continue;
+    if ((cur ? `${cur} ${part}` : part).length <= maxLen) {
+      cur = cur ? `${cur} ${part}` : part;
+    } else {
+      if (cur) chunks.push(cur);
+      if (part.length <= maxLen) {
+        cur = part;
+      } else {
+        const words = part.split(/\s+/);
+        let wBuf = '';
+        for (const w of words) {
+          if ((wBuf ? `${wBuf} ${w}` : w).length <= maxLen) {
+            wBuf = wBuf ? `${wBuf} ${w}` : w;
+          } else {
+            if (wBuf) chunks.push(wBuf);
+            wBuf = w;
+          }
+        }
+        cur = wBuf;
+      }
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
+
+async function fetchTtsBuffer(text, slow) {
+  const key = crypto.createHash('sha256').update(`${slow ? 'slow' : 'norm'}:${text.toLowerCase()}`).digest('hex');
+  const filePath = path.join(TTS_DIR, `${key}.mp3`);
+  if (fs.existsSync(filePath)) {
+    const stat = fs.statSync(filePath);
+    if (stat.size > 100) return fs.readFileSync(filePath);
+  }
+  if (ttsInFlight.has(key)) return ttsInFlight.get(key);
+
+  const job = (async () => {
+    const speed = slow ? '0.35' : '1';
+    const parts = splitTtsChunks(text, 175);
+    const buffers = [];
+    for (const part of parts) {
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed=${speed}&q=${encodeURIComponent(part)}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      try {
+        const resp = await fetch(url, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36' },
+          signal: controller.signal
+        });
+        if (!resp.ok) throw new Error(`TTS upstream ${resp.status}`);
+        const buf = Buffer.from(await resp.arrayBuffer());
+        if (buf.length < 100) throw new Error('TTS empty payload');
+        buffers.push(buf);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    const combined = Buffer.concat(buffers);
+    const tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmp, combined);
+    fs.renameSync(tmp, filePath);
+    return combined;
+  })();
+
+  ttsInFlight.set(key, job);
+  try {
+    return await job;
+  } finally {
+    ttsInFlight.delete(key);
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = urlObj.pathname;
@@ -243,6 +334,21 @@ const server = http.createServer(async (req, res) => {
     try {
       if (req.method === 'GET' && pathname === '/api/health') {
         return sendJson(res, 200, { ok: true, service: 'phonicsmon-play' });
+      }
+
+      if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/api/tts') {
+        const text = sanitizeTtsText(urlObj.searchParams.get('text') || '');
+        const slow = urlObj.searchParams.get('slow') === '1';
+        if (!text) return sendJson(res, 400, { ok: false, error: 'text required' });
+        const mp3 = await fetchTtsBuffer(text, slow);
+        res.writeHead(200, {
+          'Content-Type': 'audio/mpeg',
+          'Content-Length': mp3.length,
+          'Accept-Ranges': 'bytes',
+          'Cache-Control': 'public, max-age=604800'
+        });
+        if (req.method === 'HEAD') return res.end();
+        return res.end(mp3);
       }
 
       if (req.method === 'POST' && pathname === '/api/register') {
