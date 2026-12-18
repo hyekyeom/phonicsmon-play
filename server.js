@@ -281,7 +281,7 @@ function splitTtsChunks(text, maxLen = 175) {
 }
 
 async function fetchTtsBuffer(text, slow) {
-  const key = crypto.createHash('sha256').update(`${slow ? 'slow' : 'norm'}:${text.toLowerCase()}`).digest('hex');
+  const key = crypto.createHash('sha256').update(`${slow ? 'slow2' : 'norm'}:${text.toLowerCase()}`).digest('hex');
   const filePath = path.join(TTS_DIR, `${key}.mp3`);
   if (fs.existsSync(filePath)) {
     const stat = fs.statSync(filePath);
@@ -290,7 +290,7 @@ async function fetchTtsBuffer(text, slow) {
   if (ttsInFlight.has(key)) return ttsInFlight.get(key);
 
   const job = (async () => {
-    const speed = slow ? '0.35' : '1';
+    const speed = slow ? '0.24' : '1';
     const parts = splitTtsChunks(text, 175);
     const buffers = [];
     for (const part of parts) {
