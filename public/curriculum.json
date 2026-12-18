@@ -2915,22 +2915,18 @@
         "sentenceCount": 1
       },
       {
-        "word": "A small turtle wants to cross the river. A strong duck helps it swim safely.",
+        "word": "A strong duck helps a small turtle cross the river safely.",
         "chunks": [
-          "A",
-          "small",
-          "turtle",
-          "wants",
-          "to",
-          "cross",
-          "the",
-          "river.",
           "A",
           "strong",
           "duck",
           "helps",
-          "it",
-          "swim",
+          "a",
+          "small",
+          "turtle",
+          "cross",
+          "the",
+          "river",
           "safely."
         ],
         "question": "❓ 작은 거북이가 강을 건너도록 도와준 친구는?",
@@ -2943,16 +2939,12 @@
           "졸린 곰 (sleepy bear)",
           "하얀 고래 (white whale)"
         ],
-        "sentenceCount": 2
+        "sentenceCount": 1,
+        "legacyWord": "A small turtle wants to cross the river. A strong duck helps it swim safely."
       },
       {
-        "word": "Today is a sunny day. Two friends fly a bright kite at the green park.",
+        "word": "Two friends fly a bright kite at the green park today.",
         "chunks": [
-          "Today",
-          "is",
-          "a",
-          "sunny",
-          "day.",
           "Two",
           "friends",
           "fly",
@@ -2962,7 +2954,8 @@
           "at",
           "the",
           "green",
-          "park."
+          "park",
+          "today."
         ],
         "question": "❓ 두 친구는 공원에서 무엇을 하고 있나요?",
         "meaning": "밝은 연을 날리고 있어요",
@@ -2974,7 +2967,8 @@
           "배를 타고 있어요",
           "만화책을 읽고 있어요"
         ],
-        "sentenceCount": 2
+        "sentenceCount": 1,
+        "legacyWord": "Today is a sunny day. Two friends fly a bright kite at the green park."
       }
     ]
   },
